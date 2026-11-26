@@ -1,33 +1,509 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class PSV_Admin {
- private static $instance; public static function instance(){return self::$instance?:self::$instance=new self();}
- private function __construct(){add_action('admin_menu',[$this,'menu']);add_action('admin_init',[$this,'settings']);add_action('admin_post_psv_moderate',[$this,'moderate']);}
- public function menu(){add_menu_page('PDF Smart Viewer','PDF Smart Viewer','manage_options','psv-settings',[$this,'page'],'dashicons-pdf',59);add_submenu_page('psv-settings','Comentários','Comentários','moderate_comments','psv-comments',[$this,'comments_page']);}
- public function settings(){register_setting('psv_settings_group','psv_settings',['sanitize_callback'=>[$this,'sanitize']]);}
- public function sanitize($in){update_option('psv_pdf_index_enabled',empty($in['pdf_index_enabled'])?0:1);return ['google_client_id'=>sanitize_text_field($in['google_client_id']??''),'auto_detect'=>empty($in['auto_detect'])?0:1,'pdf_index_enabled'=>empty($in['pdf_index_enabled'])?0:1];}
- public function page(){
-  if(!current_user_can('manage_options'))return;$o=get_option('psv_settings',[]); ?>
-  <div class="wrap"><h1>PDF Smart Viewer</h1><form method="post" action="options.php"><?php settings_fields('psv_settings_group'); ?>
-  <table class="form-table">
-  <tr><th>Detecção automática</th><td><label><input type="checkbox" name="psv_settings[auto_detect]" value="1" <?php checked(!empty($o['auto_detect'])); ?>> Abrir automaticamente no Lightbox links que apontam para arquivos .pdf</label><p class="description">Links com a classe <code>psv-ignore</code> serão ignorados. Links com <code>target="_blank"</code> também são ignorados.</p></td></tr>
-  <tr><th>Indexação de PDFs</th><td><label><input type="checkbox" name="psv_settings[pdf_index_enabled]" value="1" <?php checked(get_option('psv_pdf_index_enabled',1)); ?>> Indexar texto de PDFs e incluí-los na pesquisa padrão do WordPress</label><p class="description">Armazena o texto extraído em wp_posts.post_content e controle em wp_postmeta. Requer pdftotext (Poppler). PDFs digitalizados sem camada textual não são extraídos; OCR não está incluído.</p></td></tr>
-  <tr><th>Google OAuth Client ID</th><td><input class="regular-text" name="psv_settings[google_client_id]" value="<?php echo esc_attr($o['google_client_id']??''); ?>" placeholder="xxxx.apps.googleusercontent.com"><p class="description">Configure Google Drive API e as origens JavaScript autorizadas no Google Cloud.</p></td></tr>
-  </table><?php submit_button('Salvar configurações'); ?></form>
-  <hr><h2>Indexação e pesquisa de PDFs</h2><p>Indexação usa o attachment da mídia, sem tabela adicional. Textos somente são gravados se post_content estiver vazio ou já pertencer ao indexador.</p><p><button type="button" class="button button-primary" id="psv-index-start">Indexar / Reindexar PDFs existentes</button> <button type="button" class="button" id="psv-index-refresh">Atualizar status</button></p><div id="psv-index-status" aria-live="polite">Status não carregado.</div><div style="margin-top:12px;background:#ddd;height:18px;max-width:600px"><div id="psv-index-progress" style="height:18px;width:0%;background:#2271b1"></div></div><p id="psv-index-log"></p><hr><h2>Gerador de shortcode</h2><p>Informe a URL do PDF e copie o shortcode gerado.</p>
-  <p><input id="psv-shortcode-url" class="regular-text" type="url" placeholder="https://seusite.com/documento.pdf"> <button type="button" class="button" id="psv-generate">Gerar shortcode</button></p><input id="psv-shortcode-output" class="large-text code" readonly><p>Exemplo: <code>[pdf_viewer url="https://seusite.com/documento.pdf" title="Visualizar PDF"]</code></p>
-  <h2>Integrações</h2><p><strong>Shortcode:</strong> <code>[pdf_viewer id="123"]</code></p><p><strong>HTML:</strong> <code>&lt;pdf-smart-viewer src="https://site.com/arquivo.pdf" title="Documento"&gt;&lt;/pdf-smart-viewer&gt;</code></p><p><strong>Div HTML:</strong> <code>&lt;div class="pdf-smart-viewer" data-pdf="https://site.com/arquivo.pdf" data-title="Documento"&gt;&lt;/div&gt;</code></p><p><strong>PHP:</strong> <code>echo do_shortcode('[pdf_viewer id="123"]');</code></p>
-  <p>O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site.</p></div>
-  <script>document.getElementById('psv-generate').addEventListener('click',function(){var u=document.getElementById('psv-shortcode-url').value;if(!u)return;document.getElementById('psv-shortcode-output').value='[pdf_viewer url="'+u.replace(/"/g,'&quot;')+'" title="Visualizar PDF"]';document.getElementById('psv-shortcode-output').select();});
-(function(){var btn=document.getElementById('psv-index-start'),refresh=document.getElementById('psv-index-refresh'),status=document.getElementById('psv-index-status'),bar=document.getElementById('psv-index-progress'),log=document.getElementById('psv-index-log'),busy=false;function post(action,data){data=data||{};data.action=action;data._ajax_nonce='<?php echo esc_js(wp_create_nonce("psv_index_nonce")); ?>';return fetch('<?php echo esc_js(admin_url("admin-ajax.php")); ?>',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data)}).then(function(r){return r.json();});}function show(s){status.textContent='PDFs: '+s.total+' | Indexados: '+s.indexed+' | Sem texto: '+s.no_text+' | Erros: '+s.errors+' | Pendentes: '+s.pending;bar.style.width=(s.total?Math.round((s.indexed+s.no_text+s.errors)/s.total*100):0)+'%';}function refreshStatus(){post('psv_index_status').then(function(r){if(r.success)show(r.data);else status.textContent='Falha ao obter status.';});}refresh.addEventListener('click',refreshStatus);btn.addEventListener('click',function(){if(busy)return;busy=true;btn.disabled=true;var offset=0;log.textContent='Indexação iniciada…';function step(){post('psv_index_batch',{offset:offset,limit:10}).then(function(r){if(!r.success)throw Error('Falha no lote');var d=r.data;offset=d.next;log.textContent='Lote processado: '+d.processed+' | posição '+offset+' de '+d.total;refreshStatus();if(d.processed===0||offset>=d.total){busy=false;btn.disabled=false;log.textContent='Indexação concluída.';refreshStatus();return;}step();}).catch(function(e){busy=false;btn.disabled=false;log.textContent='Erro: '+e.message;});}step();});refreshStatus();})();</script>
- <?php }
- public function comments_page(){
-  if(!current_user_can('moderate_comments'))return;global $wpdb;$rows=$wpdb->get_results("SELECT * FROM ".PSV_Core::table()." ORDER BY created_at DESC LIMIT 500");
-  echo '<div class="wrap"><h1>Comentários dos PDFs</h1><p>Comentários e respostas aguardam aprovação.</p><table class="widefat striped"><thead><tr><th>Documento</th><th>Página</th><th>Autor</th><th>Comentário</th><th>Data</th><th>Ações</th></tr></thead><tbody>';
-  foreach($rows as $r){echo '<tr><td><a target="_blank" rel="noopener" href="'.esc_url($r->document_url).'">Abrir PDF</a></td><td>'.absint($r->page_number).'</td><td>'.esc_html($r->author_name).'<br>'.esc_html($r->author_email).'</td><td>'.($r->parent_id?'<em>Resposta</em><br>':'').esc_html($r->comment_text).'</td><td>'.esc_html($r->created_at).'</td><td>';
-   foreach(['approved'=>'Aprovar','rejected'=>'Rejeitar','delete'=>'Excluir'] as $status=>$label){echo '<form style="display:inline-block;margin:2px" method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="psv_moderate"><input type="hidden" name="id" value="'.absint($r->id).'"><input type="hidden" name="status" value="'.esc_attr($status).'">';wp_nonce_field('psv_moderate_'.$r->id);submit_button($label,'small');echo '</form>';}
-   echo '</td></tr>';
-  }if(!$rows)echo '<tr><td colspan="6">Nenhum comentário.</td></tr>';echo '</tbody></table></div>';
- }
- public function moderate(){if(!current_user_can('moderate_comments'))wp_die('Acesso negado.');$id=absint($_POST['id']??0);check_admin_referer('psv_moderate_'.$id);$s=sanitize_key($_POST['status']??'');global $wpdb;if($s==='delete')$wpdb->delete(PSV_Core::table(),['id'=>$id],['%d']);elseif(in_array($s,['approved','rejected'],true))$wpdb->update(PSV_Core::table(),['status'=>$s],['id'=>$id],['%s'],['%d']);wp_safe_redirect(admin_url('admin.php?page=psv-comments'));exit;}
+    private static $instance;
+
+    public static function instance() {
+        if (!self::$instance) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
+
+    private function __construct() {
+        add_action('admin_menu', array($this, 'menu'));
+        add_action('admin_init', array($this, 'settings'));
+        add_action('admin_enqueue_scripts', array($this, 'enqueue_admin_media'));
+        add_action('admin_post_psv_moderate', array($this, 'moderate'));
+        add_filter('wp_privacy_personal_data_exporters', array($this, 'register_privacy_exporter'));
+        add_filter('wp_privacy_personal_data_erasers', array($this, 'register_privacy_eraser'));
+        add_action('admin_init', array($this, 'add_privacy_policy_content'));
+    }
+
+    /**
+     * Register the plugin's personal-data exporter with WordPress privacy tools.
+     */
+    public function register_privacy_exporter($exporters) {
+        $exporters['pdf-smart-viewer'] = array(
+            'exporter_friendly_name' => __('PDF Smart Viewer comments', 'pdf-smart-viewer'),
+            'callback' => array($this, 'export_personal_data'),
+        );
+        return $exporters;
+    }
+
+    /**
+     * Export comments associated with the supplied email address in batches.
+     */
+    public function export_personal_data($email_address, $page = 1) {
+        global $wpdb;
+
+        $email_address = sanitize_email($email_address);
+        if (!is_email($email_address)) {
+            return array('data' => array(), 'done' => true);
+        }
+        $page = max(1, absint($page));
+        $per_page = 50;
+        $table = PSV_Core::table();
+        $rows = $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT id, document_url, page_number, author_name, author_email, comment_text, status, created_at
+                FROM {$table}
+                WHERE author_email = %s
+                ORDER BY id ASC
+                LIMIT %d OFFSET %d",
+                $email_address,
+                $per_page,
+                ($page - 1) * $per_page
+            ),
+            ARRAY_A
+        );
+
+        $data = array();
+        foreach ((array) $rows as $row) {
+            $data[] = array(
+                'group_id' => 'pdf-smart-viewer-comments',
+                'group_label' => __('PDF Smart Viewer comments', 'pdf-smart-viewer'),
+                'item_id' => 'psv-comment-' . absint($row['id']),
+                'data' => array(
+                    array('name' => __('Document URL', 'pdf-smart-viewer'), 'value' => $row['document_url']),
+                    array('name' => __('Page', 'pdf-smart-viewer'), 'value' => (string) $row['page_number']),
+                    array('name' => __('Name', 'pdf-smart-viewer'), 'value' => $row['author_name']),
+                    array('name' => __('Email', 'pdf-smart-viewer'), 'value' => $row['author_email']),
+                    array('name' => __('Comment', 'pdf-smart-viewer'), 'value' => $row['comment_text']),
+                    array('name' => __('Moderation status', 'pdf-smart-viewer'), 'value' => $row['status']),
+                    array('name' => __('Date', 'pdf-smart-viewer'), 'value' => $row['created_at']),
+                ),
+            );
+        }
+
+        return array(
+            'data' => $data,
+            'done' => count($rows) < $per_page,
+        );
+    }
+
+    /**
+     * Register the plugin's personal-data eraser with WordPress privacy tools.
+     */
+    public function register_privacy_eraser($erasers) {
+        $erasers['pdf-smart-viewer'] = array(
+            'eraser_friendly_name' => __('PDF Smart Viewer comments', 'pdf-smart-viewer'),
+            'callback' => array($this, 'erase_personal_data'),
+        );
+        return $erasers;
+    }
+
+    /**
+     * Remove comments belonging to an email address and detach surviving replies.
+     */
+    public function erase_personal_data($email_address, $page = 1) {
+        global $wpdb;
+
+        $email_address = sanitize_email($email_address);
+        if (!is_email($email_address)) {
+            return array(
+                'items_removed' => false,
+                'items_retained' => false,
+                'messages' => array(),
+                'done' => true,
+            );
+        }
+        $table = PSV_Core::table();
+
+        // Delete in small batches. Since each batch is removed, the next call
+        // can safely fetch the next first page without skipping rows.
+        $ids = $wpdb->get_col(
+            $wpdb->prepare(
+                "SELECT id FROM {$table} WHERE author_email = %s ORDER BY id ASC LIMIT 50",
+                $email_address
+            )
+        );
+
+        if (!$ids) {
+            return array(
+                'items_removed' => false,
+                'items_retained' => false,
+                'messages' => array(),
+                'done' => true,
+            );
+        }
+
+        $ids = array_map('absint', $ids);
+        $id_list = implode(',', $ids);
+        $updated = $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE {$table} SET parent_id = 0 WHERE parent_id IN ({$id_list}) AND author_email <> %s",
+                $email_address
+            )
+        );
+        if (false === $updated) {
+            return array(
+                'items_removed' => false,
+                'items_retained' => true,
+                'messages' => array(__('Não foi possível atualizar as respostas vinculadas aos comentários.', 'pdf-smart-viewer')),
+                'done' => true,
+            );
+        }
+
+        $removed = $wpdb->query("DELETE FROM {$table} WHERE id IN ({$id_list})");
+        if (false === $removed) {
+            return array(
+                'items_removed' => false,
+                'items_retained' => true,
+                'messages' => array(__('Não foi possível excluir todos os comentários deste endereço de e-mail.', 'pdf-smart-viewer')),
+                'done' => count($ids) < 50,
+            );
+        }
+
+        return array(
+            'items_removed' => $removed > 0,
+            'items_retained' => false,
+            'messages' => array(),
+            'done' => count($ids) < 50,
+        );
+    }
+
+    /**
+     * Explain the personal data and external services used by this plugin.
+     */
+    public function add_privacy_policy_content() {
+        if (!function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        $content = '<p>' . esc_html__(
+            'O PDF Smart Viewer armazena nome, endereço de e-mail, texto do comentário, URL do documento, número da página, situação da moderação e data de envio dos comentários. O e-mail é utilizado para moderação e não é exibido publicamente. Um registro temporário antispam, com duração de um minuto, é gerado a partir do endereço IP do visitante. Os comentários ficam armazenados no banco de dados deste site até que um administrador os exclua ou o responsável pelo site solicite sua remoção.',
+            'pdf-smart-viewer'
+        ) . '</p>';
+        $content .= '<p>' . esc_html__(
+            'Se a integração com o Google Drive estiver configurada, o visitante poderá optar por conectar-se ao Google e enviar o PDF selecionado para sua própria conta do Drive. A conexão é iniciada somente pelo visitante e está sujeita às políticas de privacidade do Google. Os arquivos PDF são processados no navegador; arquivos hospedados em outro domínio precisam permitir CORS.',
+            'pdf-smart-viewer'
+        ) . '</p>';
+        $content .= '<p>' . esc_html__(
+            'Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem.',
+            'pdf-smart-viewer'
+        ) . '</p>';
+
+        wp_add_privacy_policy_content(
+            __('PDF Smart Viewer', 'pdf-smart-viewer'),
+            wp_kses_post($content)
+        );
+    }
+
+    public function menu() {
+        add_menu_page(
+            __('PDF Smart Viewer', 'pdf-smart-viewer'),
+            __('PDF Smart Viewer', 'pdf-smart-viewer'),
+            'manage_options',
+            'psv-settings',
+            array($this, 'page'),
+            'dashicons-pdf',
+            59
+        );
+
+        add_submenu_page(
+            'psv-settings',
+            __('Comentários', 'pdf-smart-viewer'),
+            __('Comentários', 'pdf-smart-viewer'),
+            'moderate_comments',
+            'psv-comments',
+            array($this, 'comments_page')
+        );
+    }
+
+    public function settings() {
+        register_setting(
+            'psv_settings_group',
+            'psv_settings',
+            array('sanitize_callback' => array($this, 'sanitize'))
+        );
+    }
+
+    public function sanitize($input) {
+        $input = is_array($input) ? wp_unslash($input) : array();
+
+        return array(
+            'google_client_id' => isset($input['google_client_id']) && is_scalar($input['google_client_id'])
+                ? sanitize_text_field((string) $input['google_client_id'])
+                : '',
+            'auto_detect' => empty($input['auto_detect']) ? 0 : 1,
+            'openai_api_key' => !empty($input['openai_api_key']) && is_scalar($input['openai_api_key']) ? sanitize_text_field((string) $input['openai_api_key']) : (get_option('psv_settings', array())['openai_api_key'] ?? ''),
+        );
+    }
+
+    public function enqueue_admin_media($hook) {
+        if ('toplevel_page_psv-settings' === $hook) {
+            wp_enqueue_media();
+        }
+    }
+
+    public function page() {
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
+        $options = get_option('psv_settings', array());
+        ?>
+        <div class="wrap">
+            <h1><?php echo esc_html__('PDF Smart Viewer', 'pdf-smart-viewer'); ?></h1>
+
+            <form method="post" action="options.php">
+                <?php settings_fields('psv_settings_group'); ?>
+
+                <table class="form-table">
+                    <tr>
+                        <th scope="row"><?php echo esc_html__('Detecção automática', 'pdf-smart-viewer'); ?></th>
+                        <td>
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="psv_settings[auto_detect]"
+                                    value="1"
+                                    <?php checked(!empty($options['auto_detect'])); ?>
+                                >
+                                <?php echo esc_html__('Abrir automaticamente no Lightbox links que apontam para arquivos .pdf', 'pdf-smart-viewer'); ?>
+                            </label>
+                            <p class="description">
+                                <?php echo esc_html__('Links com a classe psv-ignore e links com target="_blank" serão ignorados.', 'pdf-smart-viewer'); ?>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            <label for="psv-google-client-id">
+                                <?php echo esc_html__('Google OAuth Client ID', 'pdf-smart-viewer'); ?>
+                            </label>
+                        </th>
+                        <td>
+                            <input
+                                id="psv-google-client-id"
+                                class="regular-text"
+                                name="psv_settings[google_client_id]"
+                                value="<?php echo esc_attr($options['google_client_id'] ?? ''); ?>"
+                                placeholder="xxxx.apps.googleusercontent.com"
+                            >
+                            <p class="description">
+                                <?php echo esc_html__('Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud.', 'pdf-smart-viewer'); ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="psv-openai-key">Chave da API OpenAI</label></th>
+                        <td>
+                            <input id="psv-openai-key" class="regular-text" type="password" autocomplete="new-password" name="psv_settings[openai_api_key]" value="" placeholder="<?php echo !empty($options['openai_api_key']) ? esc_attr__('Chave configurada — informe outra para substituir', 'pdf-smart-viewer') : esc_attr__('Opcional', 'pdf-smart-viewer'); ?>">
+                            <p class="description">Opcional. A chave é armazenada no servidor e nunca é enviada ao navegador. O uso da API pode gerar custos na sua conta OpenAI. Deixe em branco para manter a chave atual.</p>
+                        </td>
+                    </tr>
+                </table>
+
+                <?php submit_button(__('Salvar configurações', 'pdf-smart-viewer')); ?>
+            </form>
+
+            <hr>
+
+            <h2><?php echo esc_html__('Gerador visual de shortcode', 'pdf-smart-viewer'); ?></h2>
+            <p><?php echo esc_html__('Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código.', 'pdf-smart-viewer'); ?></p>
+            <p><button type="button" class="button" id="psv-select-pdf"><?php echo esc_html__('Selecionar PDF da biblioteca', 'pdf-smart-viewer'); ?></button> <span id="psv-selected-pdf" aria-live="polite"></span></p>
+            <input type="hidden" id="psv-shortcode-url">
+            <table class="form-table"><tbody>
+                <tr><th><label for="psv-builder-title">Título do botão</label></th><td><input id="psv-builder-title" class="regular-text" value="Visualizar PDF"></td></tr>
+                <tr><th><label for="psv-builder-height">Altura do visualizador</label></th><td><input id="psv-builder-height" type="number" min="300" max="2000" value="700"> px</td></tr>
+                <tr><th>Recursos opcionais</th><td>
+                    <label><input type="checkbox" id="psv-builder-comments" checked> Comentários</label><br>
+                    <label><input type="checkbox" id="psv-builder-download" checked> Download</label><br>
+                    <label><input type="checkbox" id="psv-builder-ai" checked> Assistente de IA (requer chave configurada)</label><br>
+                    <label><input type="checkbox" id="psv-builder-qr" checked> QR Code</label>
+                </td></tr>
+            </tbody></table>
+            <p><button type="button" class="button button-primary" id="psv-generate"><?php echo esc_html__('Gerar shortcode', 'pdf-smart-viewer'); ?></button></p>
+            <input id="psv-shortcode-output" class="large-text code" readonly aria-label="Shortcode gerado">
+            <p><button type="button" class="button" id="psv-copy-shortcode"><?php echo esc_html__('Copiar shortcode', 'pdf-smart-viewer'); ?></button></p>
+
+            <h2><?php echo esc_html__('Integrações', 'pdf-smart-viewer'); ?></h2>
+            <p><strong><?php echo esc_html__('Shortcode:', 'pdf-smart-viewer'); ?></strong> <code>[pdf_viewer id="123"]</code></p>
+            <p><strong>HTML:</strong> <code>&lt;pdf-smart-viewer src="https://site.com/arquivo.pdf" title="Documento"&gt;&lt;/pdf-smart-viewer&gt;</code></p>
+            <p><strong><?php echo esc_html__('Div HTML:', 'pdf-smart-viewer'); ?></strong> <code>&lt;div class="pdf-smart-viewer" data-pdf="https://site.com/arquivo.pdf" data-title="Documento"&gt;&lt;/div&gt;</code></p>
+            <p><strong>PHP:</strong> <code>echo do_shortcode('[pdf_viewer id="123"]');</code></p>
+
+            <p>
+                <?php echo esc_html__('O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site.', 'pdf-smart-viewer'); ?>
+            </p>
+        </div>
+
+        <script>
+        (function () {
+            'use strict';
+            var selectButton = document.getElementById('psv-select-pdf');
+            var urlField = document.getElementById('psv-shortcode-url');
+            var output = document.getElementById('psv-shortcode-output');
+            var mediaFrame;
+            if (selectButton && window.wp && wp.media) {
+                selectButton.addEventListener('click', function () {
+                    if (!mediaFrame) {
+                        mediaFrame = wp.media({ title: 'Selecionar PDF', button: { text: 'Usar este PDF' }, library: { type: 'application/pdf' }, multiple: false });
+                        mediaFrame.on('select', function () {
+                            var item = mediaFrame.state().get('selection').first().toJSON();
+                            if (!item || !item.url || !/\.pdf(?:$|[?#])/i.test(item.url)) {
+                                window.alert('Selecione um arquivo PDF válido.');
+                                return;
+                            }
+                            urlField.value = item.url;
+                            document.getElementById('psv-selected-pdf').textContent = item.filename || item.url;
+                        });
+                    }
+                    mediaFrame.open();
+                });
+            }
+            var generate = document.getElementById('psv-generate');
+            if (generate) generate.addEventListener('click', function () {
+                var url = urlField.value.trim();
+                if (!url) { window.alert('Selecione um PDF da biblioteca de mídia.'); return; }
+                var title = document.getElementById('psv-builder-title').value.trim() || 'Visualizar PDF';
+                var height = Math.min(2000, Math.max(300, parseInt(document.getElementById('psv-builder-height').value, 10) || 700));
+                var attrs = ['url="' + url.replace(/"/g, '&quot;') + '"', 'title="' + title.replace(/"/g, '&quot;') + '"', 'height="' + height + '"'];
+                attrs.push('comments="' + (document.getElementById('psv-builder-comments').checked ? 'yes' : 'no') + '"');
+                attrs.push('download="' + (document.getElementById('psv-builder-download').checked ? 'yes' : 'no') + '"');
+                attrs.push('ai="' + (document.getElementById('psv-builder-ai').checked ? 'yes' : 'no') + '"');
+                attrs.push('qrcode="' + (document.getElementById('psv-builder-qr').checked ? 'yes' : 'no') + '"');
+                output.value = '[pdf_viewer ' + attrs.join(' ') + ']';
+                output.select();
+            });
+            var copy = document.getElementById('psv-copy-shortcode');
+            if (copy) copy.addEventListener('click', function () {
+                if (!output.value) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(output.value);
+                } else {
+                    output.select();
+                    document.execCommand('copy');
+                }
+            });
+        })();
+        </script>
+        <?php
+    }
+
+    public function comments_page() {
+        if (!current_user_can('moderate_comments')) {
+            return;
+        }
+
+        global $wpdb;
+
+        $table = PSV_Core::table();
+        $rows = $wpdb->get_results(
+            "SELECT * FROM {$table} ORDER BY created_at DESC LIMIT 500"
+        );
+        ?>
+        <div class="wrap">
+            <h1><?php echo esc_html__('Comentários dos PDFs', 'pdf-smart-viewer'); ?></h1>
+            <p><?php echo esc_html__('Comentários e respostas aguardam aprovação.', 'pdf-smart-viewer'); ?></p>
+
+            <table class="widefat striped">
+                <thead>
+                    <tr>
+                        <th><?php echo esc_html__('Documento', 'pdf-smart-viewer'); ?></th>
+                        <th><?php echo esc_html__('Página', 'pdf-smart-viewer'); ?></th>
+                        <th><?php echo esc_html__('Autor', 'pdf-smart-viewer'); ?></th>
+                        <th><?php echo esc_html__('Comentário', 'pdf-smart-viewer'); ?></th>
+                        <th><?php echo esc_html__('Data', 'pdf-smart-viewer'); ?></th>
+                        <th><?php echo esc_html__('Ações', 'pdf-smart-viewer'); ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($rows) : ?>
+                        <?php foreach ($rows as $row) : ?>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="<?php echo esc_url($row->document_url); ?>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <?php echo esc_html__('Abrir PDF', 'pdf-smart-viewer'); ?>
+                                    </a>
+                                </td>
+                                <td><?php echo esc_html(absint($row->page_number)); ?></td>
+                                <td>
+                                    <?php echo esc_html($row->author_name); ?><br>
+                                    <?php echo esc_html($row->author_email); ?>
+                                </td>
+                                <td>
+                                    <?php if (!empty($row->parent_id)) : ?>
+                                        <em><?php echo esc_html__('Resposta', 'pdf-smart-viewer'); ?></em><br>
+                                    <?php endif; ?>
+                                    <?php echo esc_html($row->comment_text); ?>
+                                </td>
+                                <td><?php echo esc_html($row->created_at); ?></td>
+                                <td>
+                                    <?php
+                                    $actions = array(
+                                        'approved' => __('Aprovar', 'pdf-smart-viewer'),
+                                        'rejected' => __('Rejeitar', 'pdf-smart-viewer'),
+                                        'delete' => __('Excluir', 'pdf-smart-viewer'),
+                                    );
+                                    ?>
+
+                                    <?php foreach ($actions as $status => $label) : ?>
+                                        <form
+                                            style="display:inline-block;margin:2px"
+                                            method="post"
+                                            action="<?php echo esc_url(admin_url('admin-post.php')); ?>"
+                                        >
+                                            <input type="hidden" name="action" value="psv_moderate">
+                                            <input type="hidden" name="id" value="<?php echo esc_attr(absint($row->id)); ?>">
+                                            <input type="hidden" name="status" value="<?php echo esc_attr($status); ?>">
+                                            <?php wp_nonce_field('psv_moderate_' . absint($row->id)); ?>
+                                            <?php submit_button($label, 'small'); ?>
+                                        </form>
+                                    <?php endforeach; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else : ?>
+                        <tr>
+                            <td colspan="6"><?php echo esc_html__('Nenhum comentário.', 'pdf-smart-viewer'); ?></td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php
+    }
+
+    public function moderate() {
+        if (!current_user_can('moderate_comments')) {
+            wp_die(esc_html__('Acesso negado.', 'pdf-smart-viewer'));
+        }
+
+        $raw_id = isset($_POST['id']) ? wp_unslash($_POST['id']) : 0;
+        $id = is_scalar($raw_id) ? absint($raw_id) : 0;
+        check_admin_referer('psv_moderate_' . $id);
+
+        $raw_status = isset($_POST['status']) ? wp_unslash($_POST['status']) : '';
+        $status = is_scalar($raw_status) ? sanitize_key((string) $raw_status) : '';
+
+        global $wpdb;
+        $table = PSV_Core::table();
+
+        if ('delete' === $status) {
+            $wpdb->delete($table, array('id' => $id), array('%d'));
+        } elseif (in_array($status, array('approved', 'rejected'), true)) {
+            $wpdb->update(
+                $table,
+                array('status' => $status),
+                array('id' => $id),
+                array('%s'),
+                array('%d')
+            );
+        }
+
+        wp_safe_redirect(admin_url('admin.php?page=psv-comments'));
+        exit;
+    }
 }

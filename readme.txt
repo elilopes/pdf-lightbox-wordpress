@@ -3,10 +3,11 @@ Contributors: pdfsmartviewer
 Tags: pdf, lightbox, viewer, google drive, comments
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.4.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-PDF Lightbox com miniaturas, zoom, busca, impressão, download, comentários públicos moderados, respostas, anotações particulares, favoritos, histórico, links para páginas e Google Drive.
+PDF Lightbox com sumário por marcadores, acessibilidade, modo de leitura, assistente de IA opcional, QR Code, gerador visual de shortcode, miniaturas, zoom, busca, comentários moderados, anotações, favoritos, histórico e Google Drive.
 
 == Instalação ==
 Instale o ZIP em Plugins > Adicionar novo > Enviar plugin e ative.
@@ -35,6 +36,12 @@ Ative Google Drive API no Google Cloud, configure OAuth Client ID Web, adicione 
 Comentários públicos são moderados no painel. O nome é exibido; o e-mail não. Há limitação simples de frequência por IP. Respostas também passam por moderação.
 
 == Recursos ==
+Sumário inteligente: identifica marcadores internos (bookmarks/outlines) do PDF e cria navegação hierárquica por capítulos e seções. PDFs sem marcadores exibem uma mensagem informativa.
+Acessibilidade: modo escuro, alto contraste, foco visível e atalhos de teclado (setas/PgUp/PgDn para páginas, +/- para zoom, Ctrl/Cmd+F para busca, D para modo escuro, C para contraste, R para modo de leitura, Esc para fechar).
+Modo de leitura: oculta painéis e controles secundários para ampliar a área de leitura; o botão de alternância e o botão fechar permanecem disponíveis.
+Assistente de IA opcional: resumo, explicação de termos e perguntas sobre o documento. Requer chave OpenAI configurada em PDF Smart Viewer > configurações. O texto extraído no navegador é enviado ao serviço OpenAI; PDFs digitalizados precisam de OCR. Há limite de 24.000 caracteres por solicitação e limitação de uma solicitação por IP a cada minuto.
+QR Code opcional: cria código de acesso por meio do serviço externo api.qrserver.com. O endereço do documento é enviado a esse serviço; use somente com documentos cujo compartilhamento por URL seja apropriado.
+Gerador visual de shortcode: seleciona PDF da biblioteca de mídia, configura altura, comentários, download, IA e QR Code e gera shortcode copiável.
 Miniaturas reais, zoom, navegação, rotação, busca textual, download, impressão, tela cheia, favoritos, marcadores, anotações locais, histórico local, link compartilhável de página, comentários e respostas.
 
 == Limitações e observações ==
@@ -42,11 +49,36 @@ Anotações e favoritos são armazenados localmente no navegador, não sincroniz
 A busca funciona em PDFs com camada de texto; PDFs digitalizados precisam de OCR.
 O botão de impressão abre o PDF original em outra aba.
 O PDF deve ser acessível ao navegador. URLs externas precisam de CORS para renderização e upload ao Drive.
-PDF.js é carregado por CDN; para ambientes restritos, hospede os arquivos localmente.
+A biblioteca PDF.js ainda é carregada por CDN. Para publicação no diretório oficial do WordPress, essa dependência precisa ser distribuída localmente, com sua licença e arquivos de atribuição incluídos.
 O link compartilhado utiliza os parâmetros ?pdf=URL& page=N na URL atual; a página deve ter o plugin carregado.
 Teste OAuth, CORS, cache e compatibilidade no ambiente de homologação antes de produção.
 
+== Privacidade ==
+Ao desinstalar o plugin, os dados e configurações próprios do PDF Smart Viewer são removidos do banco de dados. O plugin armazena nome, e-mail, conteúdo do comentário, URL do documento, página, estado de moderação e data no banco de dados do site. O e-mail não é exibido publicamente. Um transient antispam temporário utiliza um hash do endereço IP por até 60 segundos. O plugin disponibiliza as ferramentas de exportação e exclusão de dados pessoais do WordPress.
+
+A integração opcional com Google Drive só carrega o serviço de autenticação quando o visitante escolhe essa função. O Google processa a autenticação e o envio conforme seus próprios termos. O PDF é processado no navegador; documentos hospedados em outro domínio precisam permitir CORS.
+
 == Changelog ==
+= 1.4.0 =
+* Sumário hierárquico com navegação por marcadores internos do PDF.
+* Modo escuro, alto contraste, atalhos de teclado e modo de leitura.
+* Assistente de IA opcional com proxy server-side, chave não exposta ao navegador, limite de conteúdo e rate limiting.
+* QR Code opcional para compartilhamento rápido, com aviso sobre serviço externo.
+* Gerador visual de shortcode com seleção de PDF na biblioteca de mídia e configuração de recursos e altura.
+
+= 1.3.0 =
+* Integração com as ferramentas de exportação e exclusão de dados pessoais do WordPress.
+* Inclusão das informações de privacidade e tratamento de dados.
+* Respostas limitadas a comentários principais, impedindo encadeamento ilimitado.
+* Limite de segurança na resposta da API e tratamento explícito de erros de banco de dados.
+* Carregamento dos recursos do painel administrativo somente no wp-admin.
+* Detecção de elementos HTML personalizados para carregamento condicional dos recursos.
+
+= 1.2.0 =
+* Exportação do texto dos PDFs para DOCX diretamente no Lightbox.
+* Respostas dos comentários recolhidas por padrão, com expansão individual.
+* Verificações de requisitos, arquivos essenciais e instalação da tabela; falhas de bootstrap e ativação são tratadas sem interromper o WordPress.
+
 = 1.1.0 =
 * Detecção automática de links PDF opcional.
 * Tag HTML customizada e integração por DIV.
@@ -56,14 +88,3 @@ Teste OAuth, CORS, cache e compatibilidade no ambiente de homologação antes de
 * Compartilhamento de página específica.
 * Respostas e moderação aprovar/rejeitar/excluir.
 * Melhorias de interface responsiva.
-
-= Indexação de PDFs (1.2.0) =
-
-A indexação usa exclusivamente o registro de attachment em wp_posts e metadados em wp_postmeta; não cria tabela de indexação adicional.
-- Texto extraído: wp_posts.post_content (somente se vazio inicialmente ou já controlado pelo plugin).
-- Metadados: _psv_pdf_hash, _psv_pdf_indexed_at, _psv_pdf_index_status, _psv_pdf_page_count, _psv_pdf_extractor e marcador _psv_pdf_index_owned.
-- PDFs enviados/alterados são agendados para extração automática (WP-Cron).
-- Painel permite processamento manual em lotes e reindexação de anexos existentes.
-- Pesquisa do frontend inclui attachments PDF e busca em título/conteúdo junto aos resultados regulares.
-- Extrator Poppler pdftotext deve estar instalado no servidor. OCR de PDFs sem texto não está incluído.
-- Se o attachment tiver post_content preexistente que não seja gerenciado pelo plugin, o indexador não sobrescreve.
