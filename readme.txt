@@ -3,7 +3,7 @@ Contributors: pdfsmartviewer
 Tags: pdf, lightbox, viewer, google drive, comments
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Miniaturas reais, zoom, navegação, rotação, busca textual, download, impress
 
 == Limitações e observações ==
 Anotações e favoritos são armazenados localmente no navegador, não sincronizados entre dispositivos. As anotações desta versão são notas privadas por página, não marcações visuais sobre o texto do PDF.
-A busca funciona em PDFs com camada de texto; PDFs digitalizados precisam de OCR.
+A indexação usa pdftotext em PDFs textuais e OCR Tesseract (pdftoppm + Tesseract) em PDFs digitalizados. Requer Poppler, Tesseract, traineddata por+eng (ou idiomas configurados) e PHP proc_open. Limite de 200 páginas por arquivo.
 O botão de impressão abre o PDF original em outra aba.
 O PDF deve ser acessível ao navegador. URLs externas precisam de CORS para renderização e upload ao Drive.
 A biblioteca PDF.js ainda é carregada por CDN. Para publicação no diretório oficial do WordPress, essa dependência precisa ser distribuída localmente, com sua licença e arquivos de atribuição incluídos.
@@ -59,7 +59,10 @@ Ao desinstalar o plugin, os dados e configurações próprios do PDF Smart Viewe
 A integração opcional com Google Drive só carrega o serviço de autenticação quando o visitante escolhe essa função. O Google processa a autenticação e o envio conforme seus próprios termos. O PDF é processado no navegador; documentos hospedados em outro domínio precisam permitir CORS.
 
 == Changelog ==
-= 1.4.0 =
+= 1.5.0 =
+* Indexação de PDFs na Biblioteca de Mídia integrada à pesquisa padrão do WordPress.
+* OCR Tesseract para PDFs digitalizados, com configuração de idiomas e executáveis.
+* Indexação automática e processamento manual em lotes AJAX.
 * Sumário hierárquico com navegação por marcadores internos do PDF.
 * Modo escuro, alto contraste, atalhos de teclado e modo de leitura.
 * Assistente de IA opcional com proxy server-side, chave não exposta ao navegador, limite de conteúdo e rate limiting.

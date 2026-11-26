@@ -232,6 +232,10 @@ class PSV_Admin {
                 : '',
             'auto_detect' => empty($input['auto_detect']) ? 0 : 1,
             'openai_api_key' => !empty($input['openai_api_key']) && is_scalar($input['openai_api_key']) ? sanitize_text_field((string) $input['openai_api_key']) : (get_option('psv_settings', array())['openai_api_key'] ?? ''),
+            'ocr_languages' => isset($input['ocr_languages']) ? preg_replace('/[^a-zA-Z0-9_+]/', '', (string) $input['ocr_languages']) : 'por+eng',
+            'pdftotext_path' => isset($input['pdftotext_path']) ? sanitize_text_field((string) $input['pdftotext_path']) : '',
+            'pdftoppm_path' => isset($input['pdftoppm_path']) ? sanitize_text_field((string) $input['pdftoppm_path']) : '',
+            'tesseract_path' => isset($input['tesseract_path']) ? sanitize_text_field((string) $input['tesseract_path']) : '',
         );
     }
 
@@ -299,6 +303,14 @@ class PSV_Admin {
                             <p class="description">Opcional. A chave é armazenada no servidor e nunca é enviada ao navegador. O uso da API pode gerar custos na sua conta OpenAI. Deixe em branco para manter a chave atual.</p>
                         </td>
                     </tr>
+                    <tr><th><?php echo esc_html__('OCR de PDFs digitalizados', 'pdf-smart-viewer'); ?></th><td>
+                    <p><?php echo esc_html__('Configure Tesseract + Poppler. O idioma padrão é por+eng.', 'pdf-smart-viewer'); ?></p>
+                    <input class="regular-text" name="psv_settings[ocr_languages]" value="<?php echo esc_attr($options['ocr_languages'] ?? 'por+eng'); ?>" aria-label="Idiomas Tesseract">
+                    <?php foreach(array('pdftotext','pdftoppm','tesseract') as $bin): ?>
+                    <p><label><?php echo esc_html($bin); ?> — <?php echo esc_html__('caminho absoluto opcional', 'pdf-smart-viewer'); ?><br><input class="regular-text" name="psv_settings[<?php echo esc_attr($bin); ?>_path]" value="<?php echo esc_attr($options[$bin.'_path'] ?? ''); ?>"></label></p>
+                    <?php endforeach; ?>
+                    <p class="description"><?php echo esc_html__('Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF.', 'pdf-smart-viewer'); ?></p>
+                    </td></tr>
                 </table>
 
                 <?php submit_button(__('Salvar configurações', 'pdf-smart-viewer')); ?>
@@ -306,6 +318,10 @@ class PSV_Admin {
 
             <hr>
 
+            <h2><?php echo esc_html__('Indexação de PDFs', 'pdf-smart-viewer'); ?></h2>
+            <p><?php echo esc_html__('Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente.', 'pdf-smart-viewer'); ?></p>
+            <p><button type="button" class="button button-primary" id="psv-index-start"><?php echo esc_html__('Indexar PDFs pendentes', 'pdf-smart-viewer'); ?></button> <span id="psv-index-status" role="status"></span></p>
+            <script>(function(){var b=document.getElementById('psv-index-start'),s=document.getElementById('psv-index-status');if(!b)return;b.addEventListener('click',function(){b.disabled=true;function next(){var p=new URLSearchParams({action:'psv_index_batch',nonce:'<?php echo esc_js(wp_create_nonce('psv_index_batch')); ?>'});fetch(ajaxurl,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(function(r){return r.json()}).then(function(r){if(!r.success)throw new Error('Falha ao indexar.');s.textContent='Processados: '+r.data.processed+' | Pendentes: '+r.data.remaining;if(r.data.done||!r.data.processed){b.disabled=false;return;}setTimeout(next,300)}).catch(function(e){s.textContent=e.message;b.disabled=false})}next()})})();</script><hr>
             <h2><?php echo esc_html__('Gerador visual de shortcode', 'pdf-smart-viewer'); ?></h2>
             <p><?php echo esc_html__('Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código.', 'pdf-smart-viewer'); ?></p>
             <p><button type="button" class="button" id="psv-select-pdf"><?php echo esc_html__('Selecionar PDF da biblioteca', 'pdf-smart-viewer'); ?></button> <span id="psv-selected-pdf" aria-live="polite"></span></p>

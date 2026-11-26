@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PDF Smart Viewer
  * Description: Visualizador PDF com sumário, acessibilidade, IA opcional, QR Code, comentários, miniaturas e gerador visual de shortcode.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: PDF Smart Viewer
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PSV_VERSION')) {
-    define('PSV_VERSION', '1.4.0');
+    define('PSV_VERSION', '1.5.0');
 }
 if (!defined('PSV_FILE')) {
     define('PSV_FILE', __FILE__);
@@ -60,6 +60,7 @@ if (!$psv_php_ok || !$psv_wp_ok) {
 
 $psv_required_files = array(
     'includes/class-psv-core.php',
+    'includes/class-psv-indexer.php',
     'includes/class-psv-rest.php',
     'includes/class-psv-elementor.php',
 );
@@ -80,6 +81,7 @@ foreach ($psv_required_files as $psv_relative_file) {
 
 try {
     require_once PSV_PATH . 'includes/class-psv-core.php';
+    require_once PSV_PATH . 'includes/class-psv-indexer.php';
     require_once PSV_PATH . 'includes/class-psv-rest.php';
     require_once PSV_PATH . 'includes/class-psv-elementor.php';
     if (is_admin()) {
@@ -122,6 +124,7 @@ add_action('plugins_loaded', function () {
     try {
         if (class_exists('PSV_Core')) {
             PSV_Core::instance();
+            PSV_Indexer::instance();
         }
         if (class_exists('PSV_REST')) {
             PSV_REST::instance();

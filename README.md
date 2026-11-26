@@ -12,15 +12,15 @@
 
 PDF Smart Viewer is a WordPress plugin that opens PDF documents in a responsive Lightbox with page navigation, thumbnails, zoom, text search, comments, bookmarks, reading history, document outlines, accessibility options, Google Drive integration, and a visual shortcode builder.
 
-This repository currently contains the **1.2.0** codebase. PDF text indexing is implemented in `includes/class-psv-indexer.php`.
+This repository currently contains the **1.5.0** codebase. PDF text indexing is implemented in `includes/class-psv-indexer.php`.
 
 ## Requirements
 
 - WordPress 6.0 or later.
 - PHP 7.4 or later.
 - A publicly accessible PDF URL for browser-based viewing. Cross-origin PDFs must allow the site's origin through CORS.
-- **Poppler `pdftotext`** installed and executable on the web server to extract text for search indexing.
-- PHP `proc_open` enabled for extraction. The server must also permit the indexer to locate or use the `pdftotext` executable.
+- Poppler (`pdftotext` and `pdftoppm`) and Tesseract OCR installed and executable on the server.
+- PHP `proc_open` enabled, plus Tesseract traineddata for the configured languages (default `por+eng`).
 
 ## PDF text indexing
 
@@ -39,7 +39,7 @@ The indexer reuses the native WordPress attachment record. It does **not** creat
 | `wp_postmeta._psv_pdf_indexed_at` | Date and time of the last successful text extraction. |
 | `wp_postmeta._psv_pdf_index_status` | Processing state, such as `indexed`, `no_text`, `processing`, `error`, or `missing_extractor`. |
 | `wp_postmeta._psv_pdf_page_count` | Optional page-count metadata; it may not be populated by the current implementation. |
-| `wp_postmeta._psv_pdf_extractor` | Extraction method (currently `pdftotext`). |
+| `wp_postmeta._psv_pdf_extractor` | Extraction method (`pdftotext` or `tesseract_ocr`). |
 | `wp_postmeta._psv_pdf_index_owned` | Ownership marker indicating that the plugin populated `post_content`. |
 
 The indexer protects existing attachment content. If `post_content` already contains text and is not marked as content managed by this plugin, indexing skips that attachment instead of overwriting its content.
@@ -61,7 +61,7 @@ This feature indexes **PDF attachments in the WordPress Media Library**. It does
 ### Extraction limitations and troubleshooting
 
 - The server administrator must install Poppler and make `pdftotext` available to the PHP process. If it cannot be found or executed, the index status is reported as `missing_extractor`.
-- PDFs containing selectable text can be indexed. Image-only or scanned PDFs generally produce no extracted text; OCR is **not** included.
+- Selectable text is extracted with `pdftotext`; scanned/image-only PDFs use `pdftoppm` to render pages and Tesseract OCR to recognize text (maximum 200 pages per PDF).
 - The indexer only processes files whose resolved path is inside the WordPress uploads directory.
 - If a PDF is replaced, its SHA-256 hash changes and it can be re-indexed.
 - If an attachment already has content not owned by the indexer, that content is preserved and the PDF is skipped.
@@ -81,7 +81,7 @@ See [readme.txt](readme.txt) for additional installation and usage information.
 
 - `pdf-smart-viewer.php`: plugin bootstrap and component initialization.
 - `includes/class-psv-core.php`: shortcodes, Gutenberg block, viewer assets, and PDF URL validation.
-- `includes/class-psv-indexer.php`: PDF discovery, text extraction, hash checks, batch processing, metadata, and frontend search integration.
+- `includes/class-psv-indexer.php`: PDF extraction, Tesseract OCR fallback, hash checks, batch processing, metadata, and frontend search integration.
 - `includes/class-psv-admin.php`: settings, indexing controls and status, shortcode generator, and comment moderation.
 - `includes/class-psv-rest.php`: REST endpoints used by viewer features.
 - `includes/class-psv-elementor.php`: Elementor widget integration.
@@ -159,8 +159,8 @@ Este recurso indexa **anexos PDF presentes na Biblioteca de Mídia do WordPress*
 
 ### Limitações da extração e solução de problemas
 
-- O administrador do servidor precisa instalar o Poppler e disponibilizar o executável `pdftotext` para o processo PHP. Se o executável não for localizado ou não puder ser executado, o status será `missing_extractor`.
-- PDFs que contêm texto selecionável podem ser indexados. PDFs digitalizados ou compostos apenas por imagens geralmente não produzem texto extraído; o OCR **não está incluído**.
+- O administrador precisa instalar Poppler (`pdftotext` e `pdftoppm`), Tesseract e os dados de idioma. O padrão é `por+eng`; caminhos absolutos dos executáveis podem ser definidos nas configurações.
+- PDFs que contêm texto selecionável podem ser indexados. PDFs digitalizados ou compostos apenas por imagens são processados com OCR Tesseract após renderização pelo Poppler (limite de 200 páginas).
 - O indexador processa somente arquivos cujo caminho real esteja dentro do diretório de uploads do WordPress.
 - Se um PDF for substituído, seu hash SHA-256 será alterado e o arquivo poderá ser reindexado.
 - Se o anexo já possuir conteúdo que não seja de propriedade do indexador, esse conteúdo será preservado e o PDF será ignorado.
@@ -180,7 +180,7 @@ Consulte o arquivo [readme.txt](readme.txt) para informações adicionais de ins
 
 - `pdf-smart-viewer.php`: inicialização do plugin e dos componentes.
 - `includes/class-psv-core.php`: shortcodes, bloco Gutenberg, recursos do visualizador e validação de URLs PDF.
-- `includes/class-psv-indexer.php`: localização de PDFs, extração de texto, verificação de hashes, processamento em lotes, metadados e integração com a pesquisa do frontend.
+- `includes/class-psv-indexer.php`: extração de PDFs, OCR Tesseract, hashes, lotes, metadados e pesquisa do frontend.
 - `includes/class-psv-admin.php`: configurações, controles e status da indexação, gerador de shortcode e moderação de comentários.
 - `includes/class-psv-rest.php`: endpoints REST utilizados pelos recursos do visualizador.
 - `includes/class-psv-elementor.php`: integração com o widget Elementor.
