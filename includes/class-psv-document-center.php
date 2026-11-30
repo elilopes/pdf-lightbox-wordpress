@@ -11,7 +11,7 @@ final class PSV_Document_Center {
     public function menu() {
         add_menu_page(__('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'), __('Documentos e QR Codes','pdf-smart-viewer'), 'upload_files', 'psv-documents', array($this,'render'), 'dashicons-media-document', 59);
     }
-    public function assets($hook) { if ('pdf-smart-viewer_page_psv-documents' === $hook) { wp_enqueue_media(); } }
+    public function assets($hook) { if ('toplevel_page_psv-documents' === $hook) { wp_enqueue_media(); } }
     private function qr_url($url,$size,$format='png') {
         return add_query_arg(array('size'=>absint($size).'x'.absint($size),'data'=>$url,'format'=>$format,'margin'=>10),'https://api.qrserver.com/v1/create-qr-code/');
     }
