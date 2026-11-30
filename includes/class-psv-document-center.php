@@ -9,17 +9,17 @@ final class PSV_Document_Center {
         add_action('admin_enqueue_scripts', array($this, 'assets'));
     }
     public function menu() {
-        add_submenu_page('psv-settings', __('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'), __('Documentos e QR Codes','pdf-smart-viewer'), 'manage_options', 'psv-documents', array($this,'render'));
+        add_menu_page(__('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'), __('Documentos e QR Codes','pdf-smart-viewer'), 'upload_files', 'psv-documents', array($this,'render'), 'dashicons-media-document', 59);
     }
     public function assets($hook) { if ('pdf-smart-viewer_page_psv-documents' === $hook) { wp_enqueue_media(); } }
     private function qr_url($url,$size,$format='png') {
         return add_query_arg(array('size'=>absint($size).'x'.absint($size),'data'=>$url,'format'=>$format,'margin'=>10),'https://api.qrserver.com/v1/create-qr-code/');
     }
     public function save() {
-        if (!current_user_can('manage_options')) { wp_die(esc_html__('Acesso negado.','pdf-smart-viewer')); }
+        if (!current_user_can('upload_files')) { wp_die(esc_html__('Acesso negado.','pdf-smart-viewer')); }
         check_admin_referer('psv_save_document_config');
         $id = isset($_POST['attachment_id']) ? absint($_POST['attachment_id']) : 0;
-        if (!$id || get_post_mime_type($id) !== 'application/pdf') { wp_die(esc_html__('Selecione um PDF válido.','pdf-smart-viewer')); }
+        if (!$id || get_post_mime_type($id) !== 'application/pdf' || !current_user_can('edit_post', $id)) { wp_die(esc_html__('Selecione um PDF válido.','pdf-smart-viewer')); }
         $width = isset($_POST['width']) ? sanitize_text_field(wp_unslash($_POST['width'])) : '100%';
         if (!preg_match('/^(100%|[0-9]{2,4}px)$/',$width)) { $width='100%'; }
         $mode = isset($_POST['mode']) ? sanitize_key(wp_unslash($_POST['mode'])) : 'lightbox';
