@@ -115,6 +115,7 @@ final class PSV_Core {
         add_action('wp_enqueue_scripts', array($this, 'maybe_enqueue_assets'), 20);
         add_shortcode('pdf_viewer', array($this, 'shortcode'));
         add_shortcode('pdf_lightbox', array($this, 'button_shortcode'));
+        add_shortcode('psv_qrcode', array($this, 'qrcode_shortcode'));
         add_action('init', array($this, 'register_block'));
         add_filter('script_loader_tag', array($this, 'script_tag'), 10, 3);
     }
@@ -264,6 +265,18 @@ final class PSV_Core {
         </span>
         <?php
         return ob_get_clean();
+    }
+
+    /** Render a QR image for a public PDF attachment. */
+    public function qrcode_shortcode($atts) {
+        $atts = shortcode_atts(array('id' => 0, 'size' => 240, 'align' => 'center', 'alt' => 'QR Code do documento'), (array) $atts, 'psv_qrcode');
+        $id = absint($atts['id']);
+        $url = $id ? wp_get_attachment_url($id) : '';
+        if (!$url || get_post_mime_type($id) !== 'application/pdf') { return ''; }
+        $size = min(1000, max(100, absint($atts['size'])));
+        $qr_url = add_query_arg(array('size' => $size . 'x' . $size, 'data' => $url, 'format' => 'png', 'margin' => 10), 'https://api.qrserver.com/v1/create-qr-code/');
+        $align = in_array($atts['align'], array('left', 'center', 'right'), true) ? $atts['align'] : 'center';
+        return '<div class="psv-qr-code" style="text-align:' . esc_attr($align) . '"><a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer"><img src="' . esc_url($qr_url) . '" width="' . esc_attr($size) . '" height="' . esc_attr($size) . '" alt="' . esc_attr(sanitize_text_field($atts['alt'])) . '" loading="lazy" decoding="async"></a></div>';
     }
 
     public function button_shortcode($atts) {
