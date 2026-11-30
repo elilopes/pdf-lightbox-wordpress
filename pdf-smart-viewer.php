@@ -86,6 +86,7 @@ try {
     require_once PSV_PATH . 'includes/class-psv-elementor.php';
     if (is_admin()) {
         require_once PSV_PATH . 'includes/class-psv-admin.php';
+        require_once PSV_PATH . 'includes/class-psv-document-center.php';
     }
     delete_option('psv_bootstrap_error');
 } catch (Throwable $error) {
@@ -131,6 +132,7 @@ add_action('plugins_loaded', function () {
         }
         if (is_admin() && class_exists('PSV_Admin')) {
             PSV_Admin::instance();
+            if (class_exists('PSV_Document_Center')) { PSV_Document_Center::instance(); }
         }
         if (class_exists('PSV_Elementor')) {
             PSV_Elementor::instance();
