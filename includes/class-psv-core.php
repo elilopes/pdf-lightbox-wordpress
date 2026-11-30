@@ -214,6 +214,7 @@ final class PSV_Core {
             'ai' => 'yes',
             'qrcode' => 'yes',
             'height' => 700,
+            'width' => '100%',
         ), (array) $atts, 'pdf_viewer');
 
         $url = isset($atts['url']) ? $atts['url'] : '';
@@ -241,14 +242,15 @@ final class PSV_Core {
             'yes' === $atts['button'],
             'yes' === $atts['ai'],
             'yes' === $atts['qrcode'],
-            min(2000, max(300, absint($atts['height'])))
+            min(2000, max(300, absint($atts['height']))),
+            preg_match('/^(100%|[0-9]{2,4}px)$/', (string) $atts['width']) ? (string) $atts['width'] : '100%'
         );
     }
 
-    private function launcher($url, $key, $title, $comments = true, $download = true, $button = true, $ai = true, $qrcode = true, $height = 700) {
+    private function launcher($url, $key, $title, $comments = true, $download = true, $button = true, $ai = true, $qrcode = true, $height = 700, $width = '100%') {
         ob_start();
         ?>
-        <span class="psv-launcher"
+        <span class="psv-launcher" style="display:inline-block;width:<?php echo esc_attr($width); ?>;max-width:100%"
             data-psv-url="<?php echo esc_url($url); ?>"
             data-psv-key="<?php echo esc_attr($key); ?>"
             data-psv-title="<?php echo esc_attr($title); ?>"
