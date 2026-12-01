@@ -674,67 +674,67 @@ msgid "Date"
 msgstr "Date"
 
 msgid "Visualizar PDF"
-msgstr "Открыть PDF"
+msgstr "Visualizar PDF"
 
 msgid "Configurações"
-msgstr "Настройки"
+msgstr "Configurações"
 
 msgid "Configure a URL do PDF."
-msgstr "Укажите URL PDF."
+msgstr "Configure a URL do PDF."
 
 msgid "Botão:"
-msgstr "Кнопка:"
+msgstr "Botão:"
 
 msgid "Lightbox"
-msgstr "Лайтбокс"
+msgstr "Lightbox"
 
 msgid "Link para PDF"
-msgstr "Ссылка на PDF"
+msgstr "Link para PDF"
 
 msgid "Automático"
-msgstr "Автоматически"
+msgstr "Automático"
 
 msgid "Claro"
-msgstr "Светлая"
+msgstr "Claro"
 
 msgid "Escuro"
-msgstr "Тёмная"
+msgstr "Escuro"
 
 msgid "Exibir"
-msgstr "Показать"
+msgstr "Exibir"
 
 msgid "Ocultar"
-msgstr "Скрыть"
+msgstr "Ocultar"
 
 msgid "Baixar PNG"
-msgstr "Скачать PNG"
+msgstr "Baixar PNG"
 
 msgid "Abrir / baixar SVG"
-msgstr "Открыть / скачать SVG"
+msgstr "Abrir / baixar SVG"
 
 msgid "Copiar link de compartilhamento"
-msgstr "Копировать ссылку для общего доступа"
+msgstr "Copiar link de compartilhamento"
 
 msgid "Imprimir QR Code"
-msgstr "Распечатать QR-код"
+msgstr "Imprimir QR Code"
 
 msgid "Copiar shortcode do QR"
-msgstr "Копировать шорткод QR-кода"
+msgstr "Copiar shortcode do QR"
 
 msgid "Selecionar PDF"
-msgstr "Выбрать PDF"
+msgstr "Selecionar PDF"
 
 msgid "Usar PDF"
-msgstr "Использовать PDF"
+msgstr "Usar PDF"
 
 msgid "Selecione um PDF."
-msgstr "Выберите PDF."
+msgstr "Selecione um PDF."
 
 msgid "Copie o link"
-msgstr "Скопируйте ссылку"
+msgstr "Copie o link"
 
 msgid "Copie o link:"
-msgstr "Скопируйте ссылку:"
+msgstr "Copie o link:"
 
 msgid "Página "
-msgstr "Страница "
+msgstr "Página "
