@@ -665,67 +665,67 @@ msgid "Date"
 msgstr "तारीख"
 
 msgid "Visualizar PDF"
-msgstr "查看 PDF"
+msgstr "PDF देखें"
 
 msgid "Configurações"
-msgstr "设置"
+msgstr "सेटिंग्स"
 
 msgid "Configure a URL do PDF."
-msgstr "配置 PDF URL。"
+msgstr "PDF URL कॉन्फ़िगर करें।"
 
 msgid "Botão:"
-msgstr "按钮："
+msgstr "बटन:"
 
 msgid "Lightbox"
-msgstr "灯箱"
+msgstr "लाइटबॉक्स"
 
 msgid "Link para PDF"
-msgstr "PDF 链接"
+msgstr "PDF लिंक"
 
 msgid "Automático"
-msgstr "自动"
+msgstr "स्वचालित"
 
 msgid "Claro"
-msgstr "浅色"
+msgstr "हल्का"
 
 msgid "Escuro"
-msgstr "深色"
+msgstr "गहरा"
 
 msgid "Exibir"
-msgstr "显示"
+msgstr "दिखाएं"
 
 msgid "Ocultar"
-msgstr "隐藏"
+msgstr "छिपाएं"
 
 msgid "Baixar PNG"
-msgstr "下载 PNG"
+msgstr "PNG डाउनलोड करें"
 
 msgid "Abrir / baixar SVG"
-msgstr "打开 / 下载 SVG"
+msgstr "SVG खोलें / डाउनलोड करें"
 
 msgid "Copiar link de compartilhamento"
-msgstr "复制分享链接"
+msgstr "साझा करने का लिंक कॉपी करें"
 
 msgid "Imprimir QR Code"
-msgstr "打印二维码"
+msgstr "QR कोड प्रिंट करें"
 
 msgid "Copiar shortcode do QR"
-msgstr "复制二维码短代码"
+msgstr "QR शॉर्टकोड कॉपी करें"
 
 msgid "Selecionar PDF"
-msgstr "选择 PDF"
+msgstr "PDF चुनें"
 
 msgid "Usar PDF"
-msgstr "使用 PDF"
+msgstr "PDF उपयोग करें"
 
 msgid "Selecione um PDF."
-msgstr "请选择 PDF。"
+msgstr "PDF चुनें।"
 
 msgid "Copie o link"
-msgstr "复制链接"
+msgstr "लिंक कॉपी करें"
 
 msgid "Copie o link:"
-msgstr "复制链接："
+msgstr "लिंक कॉपी करें:"
 
 msgid "Página "
-msgstr "页面 "
+msgstr "पृष्ठ "
