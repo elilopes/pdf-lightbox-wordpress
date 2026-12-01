@@ -243,10 +243,13 @@ class PSV_REST {
                 return new WP_Error('psv_audio_provider', __('A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API.', 'pdf-smart-viewer'), array('status' => 502));
             }
         } else {
-            $url = add_query_arg('key', $api_key, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent');
+            $url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
             $response = wp_remote_post($url, array(
                 'timeout' => 90,
-                'headers' => array('Content-Type' => 'application/json'),
+                'headers' => array(
+                    'Content-Type' => 'application/json',
+                    'x-goog-api-key' => $api_key,
+                ),
                 'body' => wp_json_encode(array(
                     'contents' => array(array('parts' => array(array('text' => 'Leia o texto a seguir em português brasileiro, com voz natural, ritmo claro e sem acrescentar comentários: ' . $text)))),
                     'generationConfig' => array(
