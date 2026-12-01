@@ -474,3 +474,192 @@ msgstr "页面链接已复制。"
 
 msgid "Digite sua pergunta sobre o documento…"
 msgstr "请输入关于文档的问题…"
+
+msgid "Detecção automática"
+msgstr "自动检测"
+
+msgid "Abrir automaticamente no Lightbox links que apontam para arquivos .pdf"
+msgstr "自动在灯箱中打开指向 .pdf 文件的链接"
+
+msgid "Links com a classe psv-ignore e links com target=\"_blank\" serão ignorados."
+msgstr "带有 psv-ignore 类和 target=\"_blank\" 的链接将被忽略。"
+
+msgid "Google OAuth Client ID"
+msgstr "Google OAuth 客户端 ID"
+
+msgid "Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud."
+msgstr "在 Google Cloud 中配置 Google Drive API 和已获授权的 JavaScript 来源。"
+
+msgid "OCR de PDFs digitalizados"
+msgstr "扫描版 PDF 的 OCR"
+
+msgid "Configure Tesseract + Poppler. O idioma padrão é por+eng."
+msgstr "配置 Tesseract + Poppler。默认语言为 por+eng。"
+
+msgid "Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF."
+msgstr "需要启用 PHP proc_open 并安装相应语言的 traineddata 文件。每个 PDF 的 OCR 仅处理前 200 页。"
+
+msgid "Indexação de PDFs"
+msgstr "PDF 索引"
+
+msgid "Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente."
+msgstr "逐个文件为现有 PDF 建立索引；新附件会自动加入计划。"
+
+msgid "Indexar PDFs pendentes"
+msgstr "为待处理 PDF 建立索引"
+
+msgid "Gerador visual de shortcode"
+msgstr "可视化短代码生成器"
+
+msgid "Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código."
+msgstr "从媒体库中选择 PDF，无需编写代码即可配置功能。"
+
+msgid "Selecionar PDF da biblioteca"
+msgstr "从媒体库选择 PDF"
+
+msgid "Gerar shortcode"
+msgstr "生成短代码"
+
+msgid "Integrações"
+msgstr "集成"
+
+msgid "Comentários dos PDFs"
+msgstr "PDF 评论"
+
+msgid "Comentários e respostas aguardam aprovação."
+msgstr "评论和回复需要审核。"
+
+msgid "Página"
+msgstr "页面"
+
+msgid "Autor"
+msgstr "作者"
+
+msgid "Ações"
+msgstr "操作"
+
+msgid "Resposta"
+msgstr "回复"
+
+msgid "Aprovar"
+msgstr "批准"
+
+msgid "Rejeitar"
+msgstr "拒绝"
+
+msgid "Excluir"
+msgstr "删除"
+
+msgid "Nenhum comentário."
+msgstr "暂无评论。"
+
+msgid "Endereço do PDF inválido."
+msgstr "PDF 地址无效。"
+
+msgid "Código de segurança inválido. Atualize a página e tente novamente."
+msgstr "安全令牌无效。请刷新页面后重试。"
+
+msgid "O assistente de IA não está configurado pelo administrador."
+msgstr "管理员尚未配置 AI 助手。"
+
+msgid "Aguarde um minuto antes de fazer outra solicitação ao assistente."
+msgstr "请等待一分钟后再向助手发送请求。"
+
+msgid "Solicitação inválida."
+msgstr "请求无效。"
+
+msgid "O conteúdo enviado é inválido ou excede o limite permitido."
+msgstr "提交的内容无效或超出允许的限制。"
+
+msgid "Informe uma pergunta ou termo com até 1.000 caracteres."
+msgstr "请输入不超过 1,000 个字符的问题或术语。"
+
+msgid "Não foi possível conectar ao serviço de IA."
+msgstr "无法连接到 AI 服务。"
+
+msgid "O serviço de IA não conseguiu processar esta solicitação."
+msgstr "AI 服务无法处理此请求。"
+
+msgid "A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer."
+msgstr "MP3 生成功能已禁用。请在 PDF Smart Viewer 管理中心配置 OpenAI TTS 或 Gemini TTS 密钥。"
+
+msgid "O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3."
+msgstr "摘要为空或超过生成 MP3 的 4,000 字符限制。"
+
+msgid "Aguarde um minuto antes de gerar outro arquivo de áudio."
+msgstr "请等待一分钟后再生成其他音频文件。"
+
+msgid "Não foi possível conectar ao serviço OpenAI de áudio."
+msgstr "无法连接到 OpenAI 音频服务。"
+
+msgid "A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API."
+msgstr "OpenAI 无法生成 MP3。请检查 API 密钥和额度。"
+
+msgid "Não foi possível conectar ao serviço Gemini de áudio."
+msgstr "无法连接到 Gemini 音频服务。"
+
+msgid "O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS."
+msgstr "Gemini 无法生成音频。请检查密钥和 TTS 模型是否可用。"
+
+msgid "O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3."
+msgstr "服务器必须启用 proc_open 并安装 FFmpeg，才能将 Gemini 音频转换为 MP3。"
+
+msgid "Não foi possível preparar os arquivos temporários de áudio."
+msgstr "无法准备临时音频文件。"
+
+msgid "Não foi possível gravar o áudio temporário."
+msgstr "无法写入临时音频。"
+
+msgid "Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3."
+msgstr "无法启动 FFmpeg 将 Gemini 音频转换为 MP3。"
+
+msgid "Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor."
+msgstr "无法将 Gemini 音频转换为 MP3。请确认服务器已安装带有 libmp3lame 的 FFmpeg。"
+
+msgid "Documento inválido."
+msgstr "文档无效。"
+
+msgid "Não foi possível consultar os comentários."
+msgstr "无法获取评论。"
+
+msgid "Não foi possível carregar os comentários."
+msgstr "无法加载评论。"
+
+msgid "O código de segurança expirou. Estamos atualizando; tente enviar novamente."
+msgstr "安全令牌已过期。正在刷新，请重试提交。"
+
+msgid "Aguarde 60 segundos antes de enviar outro comentário."
+msgstr "请等待 60 秒后再提交另一条评论。"
+
+msgid "Preencha corretamente todos os campos."
+msgstr "请正确填写所有字段。"
+
+msgid "Comentário original inválido."
+msgstr "原始评论无效。"
+
+msgid "Erro ao registrar comentário."
+msgstr "保存评论时出错。"
+
+msgid "Comentário enviado e aguardando moderação."
+msgstr "评论已提交，等待审核。"
+
+msgid "PDF Smart Viewer"
+msgstr "PDF Smart Viewer"
+
+msgid "URL do PDF"
+msgstr "PDF URL"
+
+msgid "Texto do botão"
+msgstr "按钮文本"
+
+msgid "PDF Smart Viewer comments"
+msgstr "PDF Smart Viewer 评论"
+
+msgid "Document URL"
+msgstr "文档 URL"
+
+msgid "Moderation status"
+msgstr "审核状态"
+
+msgid "Date"
+msgstr "日期"
