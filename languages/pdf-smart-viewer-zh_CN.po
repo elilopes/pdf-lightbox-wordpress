@@ -729,3 +729,27 @@ msgstr "复制链接："
 
 msgid "Página "
 msgstr "页面 "
+
+msgid "Page"
+msgstr "页面"
+
+msgid "Name"
+msgstr "姓名"
+
+msgid "Email"
+msgstr "电子邮件"
+
+msgid "Comment"
+msgstr "评论"
+
+msgid "Opcional"
+msgstr "可选"
+
+msgid "caminho absoluto opcional"
+msgstr "可选绝对路径"
+
+msgid "Não foi possível atualizar as respostas vinculadas aos comentários."
+msgstr "无法更新与评论关联的回复。"
+
+msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
+msgstr "无法删除与此电子邮件地址关联的所有评论。"
