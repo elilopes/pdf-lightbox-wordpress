@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.9.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=1; plural=0;\\n"
 
 msgid "Documentos, Shortcodes e QR Codes"
 msgstr "文档、短代码和二维码"
@@ -762,3 +762,12 @@ msgstr "如果已配置 Google 云端硬盘集成，访客可以选择连接 Goo
 
 msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr "如果管理员启用了 AI 助手，从 PDF 提取的文本和访客的问题将发送到 OpenAI API，以生成摘要、解释或答复。此功能取决于网站负责人配置的 API 密钥，并受服务提供商条款和政策约束。请求二维码时，文档分享地址会发送到外部 api.qrserver.com 服务以生成图像。"
+
+msgid "Preferências armazenadas por documento. Tema e sumário ainda dependem de suporte correspondente no visualizador."
+msgstr "偏好设置按文档保存。主题和目录功能仍取决于查看器的相应支持。"
+
+msgid "O QR Code aponta para a URL pública do PDF. O endereço é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr "二维码指向 PDF 的公开 URL。该地址会发送到外部 api.qrserver.com 服务以生成图像。"
+
+msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
+msgstr "将以下短代码粘贴到页面、文章、Gutenberg 或 Elementor 中。"
