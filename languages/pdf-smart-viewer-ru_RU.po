@@ -665,67 +665,67 @@ msgid "Date"
 msgstr "Дата"
 
 msgid "Visualizar PDF"
-msgstr "PDF देखें"
+msgstr "Открыть PDF"
 
 msgid "Configurações"
-msgstr "सेटिंग्स"
+msgstr "Настройки"
 
 msgid "Configure a URL do PDF."
-msgstr "PDF URL कॉन्फ़िगर करें।"
+msgstr "Укажите URL PDF."
 
 msgid "Botão:"
-msgstr "बटन:"
+msgstr "Кнопка:"
 
 msgid "Lightbox"
-msgstr "लाइटबॉक्स"
+msgstr "Лайтбокс"
 
 msgid "Link para PDF"
-msgstr "PDF लिंक"
+msgstr "Ссылка на PDF"
 
 msgid "Automático"
-msgstr "स्वचालित"
+msgstr "Автоматически"
 
 msgid "Claro"
-msgstr "हल्का"
+msgstr "Светлая"
 
 msgid "Escuro"
-msgstr "गहरा"
+msgstr "Тёмная"
 
 msgid "Exibir"
-msgstr "दिखाएं"
+msgstr "Показать"
 
 msgid "Ocultar"
-msgstr "छिपाएं"
+msgstr "Скрыть"
 
 msgid "Baixar PNG"
-msgstr "PNG डाउनलोड करें"
+msgstr "Скачать PNG"
 
 msgid "Abrir / baixar SVG"
-msgstr "SVG खोलें / डाउनलोड करें"
+msgstr "Открыть / скачать SVG"
 
 msgid "Copiar link de compartilhamento"
-msgstr "साझा करने का लिंक कॉपी करें"
+msgstr "Копировать ссылку для общего доступа"
 
 msgid "Imprimir QR Code"
-msgstr "QR कोड प्रिंट करें"
+msgstr "Распечатать QR-код"
 
 msgid "Copiar shortcode do QR"
-msgstr "QR शॉर्टकोड कॉपी करें"
+msgstr "Копировать шорткод QR-кода"
 
 msgid "Selecionar PDF"
-msgstr "PDF चुनें"
+msgstr "Выбрать PDF"
 
 msgid "Usar PDF"
-msgstr "PDF उपयोग करें"
+msgstr "Использовать PDF"
 
 msgid "Selecione um PDF."
-msgstr "PDF चुनें।"
+msgstr "Выберите PDF."
 
 msgid "Copie o link"
-msgstr "लिंक कॉपी करें"
+msgstr "Скопируйте ссылку"
 
 msgid "Copie o link:"
-msgstr "लिंक कॉपी करें:"
+msgstr "Скопируйте ссылку:"
 
 msgid "Página "
-msgstr "पृष्ठ "
+msgstr "Страница "
