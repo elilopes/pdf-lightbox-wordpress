@@ -738,3 +738,27 @@ msgstr "Copie o link:"
 
 msgid "Página "
 msgstr "Página "
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Comment"
+msgstr "Comment"
+
+msgid "Opcional"
+msgstr "Opcional"
+
+msgid "caminho absoluto opcional"
+msgstr "caminho absoluto opcional"
+
+msgid "Não foi possível atualizar as respostas vinculadas aos comentários."
+msgstr "Não foi possível atualizar as respostas vinculadas aos comentários."
+
+msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
+msgstr "Não foi possível excluir todos os comentários deste endereço de e-mail."
