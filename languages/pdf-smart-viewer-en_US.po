@@ -483,3 +483,192 @@ msgstr "Page link copied."
 
 msgid "Digite sua pergunta sobre o documento…"
 msgstr "Enter your question about the document…"
+
+msgid "Detecção automática"
+msgstr "Detecção automática"
+
+msgid "Abrir automaticamente no Lightbox links que apontam para arquivos .pdf"
+msgstr "Abrir automaticamente no Lightbox links que apontam para arquivos .pdf"
+
+msgid "Links com a classe psv-ignore e links com target=\"_blank\" serão ignorados."
+msgstr "Links com a classe psv-ignore e links com target=\"_blank\" serão ignorados."
+
+msgid "Google OAuth Client ID"
+msgstr "Google OAuth Client ID"
+
+msgid "Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud."
+msgstr "Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud."
+
+msgid "OCR de PDFs digitalizados"
+msgstr "OCR de PDFs digitalizados"
+
+msgid "Configure Tesseract + Poppler. O idioma padrão é por+eng."
+msgstr "Configure Tesseract + Poppler. O idioma padrão é por+eng."
+
+msgid "Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF."
+msgstr "Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF."
+
+msgid "Indexação de PDFs"
+msgstr "Indexação de PDFs"
+
+msgid "Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente."
+msgstr "Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente."
+
+msgid "Indexar PDFs pendentes"
+msgstr "Indexar PDFs pendentes"
+
+msgid "Gerador visual de shortcode"
+msgstr "Gerador visual de shortcode"
+
+msgid "Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código."
+msgstr "Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código."
+
+msgid "Selecionar PDF da biblioteca"
+msgstr "Selecionar PDF da biblioteca"
+
+msgid "Gerar shortcode"
+msgstr "Gerar shortcode"
+
+msgid "Integrações"
+msgstr "Integrações"
+
+msgid "Comentários dos PDFs"
+msgstr "Comentários dos PDFs"
+
+msgid "Comentários e respostas aguardam aprovação."
+msgstr "Comentários e respostas aguardam aprovação."
+
+msgid "Página"
+msgstr "Página"
+
+msgid "Autor"
+msgstr "Autor"
+
+msgid "Ações"
+msgstr "Ações"
+
+msgid "Resposta"
+msgstr "Resposta"
+
+msgid "Aprovar"
+msgstr "Aprovar"
+
+msgid "Rejeitar"
+msgstr "Rejeitar"
+
+msgid "Excluir"
+msgstr "Excluir"
+
+msgid "Nenhum comentário."
+msgstr "Nenhum comentário."
+
+msgid "Endereço do PDF inválido."
+msgstr "Endereço do PDF inválido."
+
+msgid "Código de segurança inválido. Atualize a página e tente novamente."
+msgstr "Código de segurança inválido. Atualize a página e tente novamente."
+
+msgid "O assistente de IA não está configurado pelo administrador."
+msgstr "O assistente de IA não está configurado pelo administrador."
+
+msgid "Aguarde um minuto antes de fazer outra solicitação ao assistente."
+msgstr "Aguarde um minuto antes de fazer outra solicitação ao assistente."
+
+msgid "Solicitação inválida."
+msgstr "Solicitação inválida."
+
+msgid "O conteúdo enviado é inválido ou excede o limite permitido."
+msgstr "O conteúdo enviado é inválido ou excede o limite permitido."
+
+msgid "Informe uma pergunta ou termo com até 1.000 caracteres."
+msgstr "Informe uma pergunta ou termo com até 1.000 caracteres."
+
+msgid "Não foi possível conectar ao serviço de IA."
+msgstr "Não foi possível conectar ao serviço de IA."
+
+msgid "O serviço de IA não conseguiu processar esta solicitação."
+msgstr "O serviço de IA não conseguiu processar esta solicitação."
+
+msgid "A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer."
+msgstr "A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer."
+
+msgid "O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3."
+msgstr "O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3."
+
+msgid "Aguarde um minuto antes de gerar outro arquivo de áudio."
+msgstr "Aguarde um minuto antes de gerar outro arquivo de áudio."
+
+msgid "Não foi possível conectar ao serviço OpenAI de áudio."
+msgstr "Não foi possível conectar ao serviço OpenAI de áudio."
+
+msgid "A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API."
+msgstr "A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API."
+
+msgid "Não foi possível conectar ao serviço Gemini de áudio."
+msgstr "Não foi possível conectar ao serviço Gemini de áudio."
+
+msgid "O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS."
+msgstr "O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS."
+
+msgid "O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3."
+msgstr "O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3."
+
+msgid "Não foi possível preparar os arquivos temporários de áudio."
+msgstr "Não foi possível preparar os arquivos temporários de áudio."
+
+msgid "Não foi possível gravar o áudio temporário."
+msgstr "Não foi possível gravar o áudio temporário."
+
+msgid "Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3."
+msgstr "Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3."
+
+msgid "Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor."
+msgstr "Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor."
+
+msgid "Documento inválido."
+msgstr "Documento inválido."
+
+msgid "Não foi possível consultar os comentários."
+msgstr "Não foi possível consultar os comentários."
+
+msgid "Não foi possível carregar os comentários."
+msgstr "Não foi possível carregar os comentários."
+
+msgid "O código de segurança expirou. Estamos atualizando; tente enviar novamente."
+msgstr "O código de segurança expirou. Estamos atualizando; tente enviar novamente."
+
+msgid "Aguarde 60 segundos antes de enviar outro comentário."
+msgstr "Aguarde 60 segundos antes de enviar outro comentário."
+
+msgid "Preencha corretamente todos os campos."
+msgstr "Preencha corretamente todos os campos."
+
+msgid "Comentário original inválido."
+msgstr "Comentário original inválido."
+
+msgid "Erro ao registrar comentário."
+msgstr "Erro ao registrar comentário."
+
+msgid "Comentário enviado e aguardando moderação."
+msgstr "Comentário enviado e aguardando moderação."
+
+msgid "PDF Smart Viewer"
+msgstr "PDF Smart Viewer"
+
+msgid "URL do PDF"
+msgstr "URL do PDF"
+
+msgid "Texto do botão"
+msgstr "Texto do botão"
+
+msgid "PDF Smart Viewer comments"
+msgstr "PDF Smart Viewer comments"
+
+msgid "Document URL"
+msgstr "Document URL"
+
+msgid "Moderation status"
+msgstr "Moderation status"
+
+msgid "Date"
+msgstr "Date"
