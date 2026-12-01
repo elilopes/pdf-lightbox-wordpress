@@ -771,3 +771,24 @@ msgstr "QR-код ведёт на общедоступный URL PDF. Адрес
 
 msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
 msgstr "Вставьте приведённый ниже шорткод на страницы, в записи, Gutenberg или Elementor."
+
+msgid "Chave configurada — informe outra para substituir"
+msgstr "Ключ настроен — введите другой для замены"
+
+msgid "Shortcode:"
+msgstr "Шорткод:"
+
+msgid "Div HTML:"
+msgstr "HTML-блок div:"
+
+msgid "O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site."
+msgstr "PDF должен быть общедоступным; если он размещён на другом домене, необходимо разрешить CORS для домена сайта."
+
+msgid "Data"
+msgstr "Дата"
+
+msgid "Não foi possível abrir este PDF. Verifique o endereço e as permissões."
+msgstr "Не удалось открыть этот PDF. Проверьте адрес и разрешения."
+
+msgid "PDF inválido."
+msgstr "Недействительный PDF."
