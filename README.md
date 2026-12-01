@@ -195,7 +195,7 @@ Consulte o arquivo [readme.txt](readme.txt) para informações adicionais de ins
 
 ## Resumo em áudio
 
-O assistente de IA pode gerar um resumo textual do PDF. Após a geração, o leitor oferece **Ouvir resumo** e **Parar áudio**, usando a síntese de voz do navegador em `pt-BR`, além de **Baixar resumo em MP3**. A geração do arquivo usa a API OpenAI Text-to-Speech (`tts-1`, voz `alloy`) por uma rota REST protegida por nonce; a chave permanece no servidor. O MP3 é entregue ao navegador para download e não é armazenado permanentemente no WordPress. É necessário configurar uma chave OpenAI com acesso à API de áudio, e o uso pode gerar custos.
+O assistente de IA pode gerar um resumo textual do PDF. Após a geração, o leitor oferece **Ouvir resumo** e **Parar áudio**, usando a síntese de voz do navegador em `pt-BR), além de **Baixar resumo em MP3**. Na central **Documentos e QR Codes**, administradores podem configurar uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech, selecionar o provedor preferencial e verificar o estado do recurso. Se nenhuma chave TTS estiver configurada, o botão de download MP3 fica oculto e a API bloqueia a geração. As chaves ficam no servidor e nunca são expostas ao navegador. A OpenAI gera MP3 diretamente; o Gemini retorna áudio PCM, convertido para MP3 pelo FFmpeg com `libmp3lame` (o servidor precisa ter `proc_open` e FFmpeg instalados para usar Gemini). O arquivo é entregue ao navegador e não fica armazenado permanentemente no WordPress. O uso das APIs pode gerar custos.
 
 ## Privacidade e serviços externos
 
