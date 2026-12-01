@@ -771,3 +771,24 @@ msgstr "二维码指向 PDF 的公开 URL。该地址会发送到外部 api.qrse
 
 msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
 msgstr "将以下短代码粘贴到页面、文章、Gutenberg 或 Elementor 中。"
+
+msgid "Chave configurada — informe outra para substituir"
+msgstr "密钥已配置 — 输入新密钥以替换"
+
+msgid "Shortcode:"
+msgstr "短代码："
+
+msgid "Div HTML:"
+msgstr "HTML div："
+
+msgid "O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site."
+msgstr "PDF 必须可公开访问；如果托管在其他域名上，则必须允许来自本站域名的 CORS 请求。"
+
+msgid "Data"
+msgstr "日期"
+
+msgid "Não foi possível abrir este PDF. Verifique o endereço e as permissões."
+msgstr "无法打开此 PDF。请检查地址和权限。"
+
+msgid "PDF inválido."
+msgstr "无效的 PDF。"
