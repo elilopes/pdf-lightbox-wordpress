@@ -251,6 +251,7 @@
     }
 
     function cancelCurrentDocument() {
+        stopSummaryAudio();
         sessionId += 1;
         renderId += 1;
 
