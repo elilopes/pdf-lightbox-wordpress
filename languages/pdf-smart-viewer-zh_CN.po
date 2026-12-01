@@ -4,7 +4,7 @@ msgstr ""
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Documentos, Shortcodes e QR Codes"
 msgstr "文档、短代码和二维码"
