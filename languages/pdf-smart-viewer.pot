@@ -769,3 +769,24 @@ msgstr ""
 msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr ""
 
+msgid "Chave configurada — informe outra para substituir"
+msgstr ""
+
+msgid "Shortcode:"
+msgstr ""
+
+msgid "Div HTML:"
+msgstr ""
+
+msgid "O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site."
+msgstr ""
+
+msgid "Data"
+msgstr ""
+
+msgid "Não foi possível abrir este PDF. Verifique o endereço e as permissões."
+msgstr ""
+
+msgid "PDF inválido."
+msgstr ""
+
