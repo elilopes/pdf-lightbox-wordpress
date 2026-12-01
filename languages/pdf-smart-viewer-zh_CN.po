@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer 1.9.0\\n"
+"Language: zh_CN\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Documentos, Shortcodes e QR Codes"
+msgstr "文档、短代码和二维码"
+
+msgid "Documentos e QR Codes"
+msgstr "文档和二维码"
+
+msgid "Acesso negado."
+msgstr "访问被拒绝。"
+
+msgid "Selecione um PDF válido."
+msgstr "请选择有效的 PDF 文件。"
+
+msgid "Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code."
+msgstr "配置 PDF 文档、生成短代码，并通过二维码分享访问链接。"
+
+msgid "Configurações de áudio salvas."
+msgstr "音频设置已保存。"
+
+msgid "Configuração de voz para resumo em MP3"
+msgstr "MP3 摘要语音设置"
+
+msgid "Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador."
+msgstr "配置 OpenAI Text-to-Speech 或 Gemini Text-to-Speech API 密钥。密钥仅存储在服务器上，不会发送到浏览器。"
+
+msgid "A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado."
+msgstr "Gemini MP3 音频生成使用 FFmpeg，因此服务器/网站必须启用 `proc_open`，并安装带有 `libmp3lame` 的 FFmpeg。"
+
+msgid "OpenAI Text-to-Speech API Key"
+msgstr "OpenAI Text-to-Speech API 密钥"
+
+msgid "Google Gemini Text-to-Speech API Key"
+msgstr "Google Gemini Text-to-Speech API 密钥"
+
+msgid "Chave configurada — informe outra apenas para substituir"
+msgstr "密钥已配置 — 仅在需要替换时输入新密钥"
+
+msgid "Cole sua chave OpenAI"
+msgstr "粘贴 OpenAI 密钥"
+
+msgid "Cole sua chave Gemini"
+msgstr "粘贴 Gemini 密钥"
+
+msgid "Chave OpenAI configurada."
+msgstr "OpenAI 密钥已配置。"
+
+msgid "Chave Gemini configurada."
+msgstr "Gemini 密钥已配置。"
+
+msgid "Remover esta chave"
+msgstr "删除此密钥"
+
+msgid "Provedor preferencial"
+msgstr "首选服务提供商"
+
+msgid "Automático (OpenAI primeiro; Gemini como alternativa)"
+msgstr "自动（优先 OpenAI；Gemini 作为备用）"
+
+msgid "Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático."
+msgstr "如果只配置了一个密钥，将自动使用该密钥。如果两个密钥都已配置，请选择服务提供商或保留自动模式。"
+
+msgid "Salvar configurações de áudio"
+msgstr "保存音频设置"
+
+msgid "Situação do MP3:"
+msgstr "MP3 状态："
+
+msgid "Ativo — provedor selecionado: %s"
+msgstr "已启用 — 当前服务提供商：%s"
+
+msgid "Desativado — nenhuma chave TTS configurada."
+msgstr "已禁用 — 尚未配置 TTS 密钥。"
+
+msgid "Configurações salvas."
+msgstr "设置已保存。"
+
+msgid "Selecionar documento PDF"
+msgstr "选择 PDF 文档"
+
+msgid "Escolher na Biblioteca de Mídia"
+msgstr "从媒体库中选择"
+
+msgid "Nenhum PDF selecionado."
+msgstr "未选择 PDF。"
+
+msgid "Configurações do visualizador"
+msgstr "查看器设置"
+
+msgid "Título"
+msgstr "标题"
+
+msgid "Dimensões"
+msgstr "尺寸"
+
+msgid "Largura"
+msgstr "宽度"
+
+msgid "Altura"
+msgstr "高度"
+
+msgid "Modo de visualização"
+msgstr "显示模式"
+
+msgid "Tema e sumário"
+msgstr "主题和目录"
+
+msgid "Tema"
+msgstr "主题"
+
+msgid "Sumário"
+msgstr "目录"
+
+msgid "QR Code"
+msgstr "二维码"
+
+msgid "Tamanho da imagem"
+msgstr "图像尺寸"
+
+msgid "Ferramentas"
+msgstr "工具"
+
+msgid "Comentários"
+msgstr "评论"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Assistente de IA"
+msgstr "AI 助手"
+
+msgid "Salvar configurações"
+msgstr "保存设置"
+
+msgid "Shortcode"
+msgstr "短代码"
+
+msgid "Copiar shortcode"
+msgstr "复制短代码"
+
+msgid "Prévia"
+msgstr "预览"
+
+msgid "QR Code e compartilhamento"
+msgstr "二维码和分享"
+
+msgid "QR Code do documento"
+msgstr "文档二维码"
+
+msgid "Inserir QR Code em páginas"
+msgstr "在页面中插入二维码"
+
+msgid "Link público:"
+msgstr "公开链接："
+
+msgid "Documentos cadastrados"
+msgstr "已登记的文档"
+
+msgid "Documento"
+msgstr "文档"
+
+msgid "Ação"
+msgstr "操作"
+
+msgid "Gerenciar"
+msgstr "管理"
+
+msgid "Nenhum PDF encontrado."
+msgstr "未找到 PDF 文件。"
+
