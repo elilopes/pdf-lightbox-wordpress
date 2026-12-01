@@ -136,6 +136,7 @@
                     <div class="psv-ai-audio" hidden>
                         <button type="button" data-a="ai-audio-play">▶ Ouvir resumo</button>
                         <button type="button" data-a="ai-audio-stop" disabled>■ Parar áudio</button>
+                        <button type="button" data-a="ai-audio-download">⬇ Baixar resumo em MP3</button>
                         <span class="psv-ai-audio-status" role="status" aria-live="polite"></span>
                     </div>
                 </section>
@@ -176,6 +177,7 @@
         });
         modal.querySelector('[data-a="ai-audio-play"]').addEventListener('click', speakSummary);
         modal.querySelector('[data-a="ai-audio-stop"]').addEventListener('click', stopSummaryAudio);
+        modal.querySelector('[data-a="ai-audio-download"]').addEventListener('click', downloadSummaryMp3);
         modal.querySelector('[data-a="qr-close"]').addEventListener('click', function () { modal.querySelector('.psv-qr-panel').hidden = true; });
         modal.querySelector('.psv-comments').addEventListener('click', handleCommentPagination);
         modal.querySelector('[data-a="find"]').addEventListener('click', searchText);
@@ -1329,6 +1331,7 @@
                 output.textContent = result.answer || 'Não foi possível gerar uma resposta.';
                 if ('summary' === action && result.answer) {
                     audioControls.hidden = false;
+                    panel.querySelector('[data-a="ai-audio-download"]').disabled = false;
                     panel.querySelector('[data-a="ai-audio-play"]').disabled = !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window);
                     panel.querySelector('.psv-ai-audio-status').textContent =
                         ('speechSynthesis' in window) ? 'O áudio será reproduzido pela voz disponível no seu navegador.' : 'Seu navegador não oferece reprodução de voz.';
@@ -1339,6 +1342,71 @@
                 output.textContent = error.message || 'Erro ao consultar o assistente.';
                 audioControls.hidden = true;
             }
+        }
+    }
+
+    async function downloadSummaryMp3() {
+        const modal = getModal();
+        const output = modal.querySelector('.psv-ai-answer');
+        const button = modal.querySelector('[data-a="ai-audio-download"]');
+        const status = modal.querySelector('.psv-ai-audio-status');
+        const text = output.textContent.trim();
+        const currentSession = sessionId;
+
+        if (!text) {
+            status.textContent = 'Gere primeiro o resumo do documento.';
+            return;
+        }
+
+        button.disabled = true;
+        status.textContent = 'Gerando arquivo MP3…';
+        try {
+            let response = await fetch(config.restUrl + 'ai-audio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': config.nonce || '' },
+                body: JSON.stringify({ text: text })
+            });
+            let result = await parseApiResponse(response);
+
+            if (response.status === 403) {
+                await refreshRestNonce();
+                response = await fetch(config.restUrl + 'ai-audio', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': config.nonce || '' },
+                    body: JSON.stringify({ text: text })
+                });
+                result = await parseApiResponse(response);
+            }
+
+            if (!response.ok || !result.audio) {
+                throw new Error(apiErrorMessage(response.status, result));
+            }
+            if (currentSession !== sessionId) return;
+
+            const binary = window.atob(result.audio);
+            const bytes = new Uint8Array(binary.length);
+            for (let index = 0; index < binary.length; index += 1) {
+                bytes[index] = binary.charCodeAt(index);
+            }
+            const blob = new Blob([bytes], { type: result.mime_type || 'audio/mpeg' });
+            const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const baseName = (activeDocument && activeDocument.title ? activeDocument.title : 'resumo-documento')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+            link.href = objectUrl;
+            link.download = (baseName || 'resumo-documento') + '-resumo.mp3';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 60000);
+            status.textContent = 'MP3 gerado. O download foi iniciado.';
+        } catch (error) {
+            if (currentSession === sessionId) {
+                status.textContent = error.message || 'Não foi possível gerar o arquivo MP3.';
+            }
+        } finally {
+            button.disabled = false;
         }
     }
 
