@@ -195,7 +195,7 @@ Consulte o arquivo [readme.txt](readme.txt) para informações adicionais de ins
 
 ## Resumo em áudio
 
-O assistente de IA pode gerar um resumo textual do PDF. Após a geração, o leitor oferece os controles **Ouvir resumo** e **Parar áudio**, usando a API de síntese de voz do navegador (`SpeechSynthesis`) com idioma `pt-BR` quando disponível. A reprodução ocorre no próprio navegador: o plugin não envia o resumo a um serviço de voz, não cria arquivo MP3 para download e depende das vozes instaladas/disponibilizadas pelo navegador e sistema operacional.
+O assistente de IA pode gerar um resumo textual do PDF. Após a geração, o leitor oferece **Ouvir resumo** e **Parar áudio**, usando a síntese de voz do navegador em `pt-BR`, além de **Baixar resumo em MP3**. A geração do arquivo usa a API OpenAI Text-to-Speech (`tts-1`, voz `alloy`) por uma rota REST protegida por nonce; a chave permanece no servidor. O MP3 é entregue ao navegador para download e não é armazenado permanentemente no WordPress. É necessário configurar uma chave OpenAI com acesso à API de áudio, e o uso pode gerar custos.
 
 ## Privacidade e serviços externos
 
