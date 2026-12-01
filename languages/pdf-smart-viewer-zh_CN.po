@@ -174,3 +174,303 @@ msgstr "管理"
 msgid "Nenhum PDF encontrado."
 msgstr "未找到 PDF 文件。"
 
+
+msgid "Visualizador PDF"
+msgstr "PDF 查看器"
+
+msgid "Documento PDF"
+msgstr "PDF 文档"
+
+msgid "Página anterior"
+msgstr "上一页"
+
+msgid "Próxima página"
+msgstr "下一页"
+
+msgid "Diminuir zoom"
+msgstr "缩小"
+
+msgid "Aumentar zoom"
+msgstr "放大"
+
+msgid "Ajustar"
+msgstr "适合页面"
+
+msgid "Buscar"
+msgstr "搜索"
+
+msgid "Favoritar"
+msgstr "收藏"
+
+msgid "Anotação"
+msgstr "批注"
+
+msgid "Compartilhar página"
+msgstr "分享页面"
+
+msgid "Abrir PDF"
+msgstr "打开 PDF"
+
+msgid "Baixar"
+msgstr "下载"
+
+msgid "Exportar DOCX"
+msgstr "导出 DOCX"
+
+msgid "Modo escuro"
+msgstr "深色模式"
+
+msgid "Contraste"
+msgstr "对比度"
+
+msgid "Modo de leitura"
+msgstr "阅读模式"
+
+msgid "Resumir com IA"
+msgstr "AI 摘要"
+
+msgid "Perguntar à IA"
+msgstr "向 AI 提问"
+
+msgid "Explicar termo"
+msgstr "解释术语"
+
+msgid "Tela cheia"
+msgstr "全屏"
+
+msgid "Fechar"
+msgstr "关闭"
+
+msgid "Pesquisar no PDF"
+msgstr "在 PDF 中搜索"
+
+msgid "Próxima ocorrência"
+msgstr "下一个匹配项"
+
+msgid "Páginas"
+msgstr "页面"
+
+msgid "Sumário do documento"
+msgstr "文档大纲"
+
+msgid "Verificando marcadores…"
+msgstr "正在检查书签…"
+
+msgid "Favoritos pessoais"
+msgstr "个人收藏"
+
+msgid "Carregando PDF…"
+msgstr "正在加载 PDF…"
+
+msgid "Anterior"
+msgstr "上一项"
+
+msgid "Próxima"
+msgstr "下一项"
+
+msgid "Respondendo a"
+msgstr "回复给"
+
+msgid "Cancelar"
+msgstr "取消"
+
+msgid "Nome"
+msgstr "姓名"
+
+msgid "E-mail"
+msgstr "电子邮件"
+
+msgid "Comentário"
+msgstr "评论"
+
+msgid "Enviar comentário"
+msgstr "提交评论"
+
+msgid "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+msgstr "评论和回复将在审核后显示。您的电子邮件不会公开。"
+
+msgid "Assistente do documento"
+msgstr "文档助手"
+
+msgid "Fechar assistente"
+msgstr "关闭助手"
+
+msgid "Pergunta ou termo para explicar"
+msgstr "要解释的问题或术语"
+
+msgid "Enviar pergunta"
+msgstr "发送问题"
+
+msgid "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+msgstr "PDF 文本将发送至管理员配置的 AI 服务以生成答复。"
+
+msgid "Ouvir resumo"
+msgstr "收听摘要"
+
+msgid "Parar áudio"
+msgstr "停止音频"
+
+msgid "Baixar resumo em MP3"
+msgstr "下载 MP3 摘要"
+
+msgid "QR Code para acessar este documento"
+msgstr "访问此文档的二维码"
+
+msgid "Fechar QR Code"
+msgstr "关闭二维码"
+
+msgid "QR Code de acesso ao documento"
+msgstr "文档访问二维码"
+
+msgid "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+msgstr "二维码由外部服务生成。文档地址将发送给该服务。"
+
+msgid "Abrir imagem do QR Code para salvar"
+msgstr "打开二维码图片以保存"
+
+msgid "Anotação particular desta página"
+msgstr "此页面的私人批注"
+
+msgid "Salvar anotação"
+msgstr "保存批注"
+
+msgid "Protocolo de PDF inválido."
+msgstr "PDF 协议无效。"
+
+msgid "Preparando documento…"
+msgstr "正在准备文档…"
+
+msgid "Não foi possível preparar o endereço do PDF."
+msgstr "无法准备 PDF 地址。"
+
+msgid "PDF.js não foi carregado."
+msgstr "PDF.js 未能加载。"
+
+msgid "Erro ao abrir PDF."
+msgstr "打开 PDF 时出错。"
+
+msgid "Erro ao renderizar página."
+msgstr "页面渲染出错。"
+
+msgid "Anotação salva neste navegador."
+msgstr "批注已保存在此浏览器中。"
+
+msgid "Carregando comentários…"
+msgstr "正在加载评论…"
+
+msgid "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+msgstr "WordPress 加载评论时返回了意外响应。"
+
+msgid "Nenhum comentário publicado nesta página."
+msgstr "此页面尚无已发布的评论。"
+
+msgid "O WordPress retornou uma resposta inválida. Verifique a API REST."
+msgstr "WordPress 返回了无效响应。请检查 REST API。"
+
+msgid "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+msgstr "无法刷新安全令牌。请检查网络连接后重试。"
+
+msgid "Abra um documento antes de enviar comentários."
+msgstr "请先打开文档再提交评论。"
+
+msgid "Comentário enviado para moderação."
+msgstr "评论已提交审核。"
+
+msgid "Pesquisando…"
+msgstr "正在搜索…"
+
+msgid "Ocorrência encontrada na página "
+msgstr "在页面找到匹配项 "
+
+msgid "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+msgstr "没有更多匹配项。下次搜索时将重新开始。"
+
+msgid "Abra um PDF antes de exportar."
+msgstr "请先打开 PDF 再导出。"
+
+msgid "Preparando DOCX…"
+msgstr "正在准备 DOCX…"
+
+msgid "A exportação foi interrompida porque o documento foi fechado."
+msgstr "由于文档已关闭，导出已中断。"
+
+msgid "Não foi possível exportar o PDF para DOCX."
+msgstr "无法将 PDF 导出为 DOCX。"
+
+msgid "Este PDF não possui marcadores internos."
+msgstr "此 PDF 不包含内置书签。"
+
+msgid "Seção sem título"
+msgstr "无标题章节"
+
+msgid "Não foi possível abrir este marcador."
+msgstr "无法打开此书签。"
+
+msgid "Não foi possível carregar o sumário deste PDF."
+msgstr "无法加载此 PDF 的大纲。"
+
+msgid "Nenhum PDF está aberto."
+msgstr "当前没有打开 PDF。"
+
+msgid "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+msgstr "无法提取文本。扫描版 PDF 可能需要 OCR。"
+
+msgid "Lendo o documento e preparando a resposta…"
+msgstr "正在读取文档并准备答复…"
+
+msgid "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+msgstr "安全令牌已更新。请再次点击以重试请求。"
+
+msgid "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+msgstr "MP3 下载已禁用。管理员必须配置 OpenAI TTS 或 Gemini TTS 密钥。"
+
+msgid "Gere primeiro o resumo do documento."
+msgstr "请先生成文档摘要。"
+
+msgid "Gerando arquivo MP3…"
+msgstr "正在生成 MP3 文件…"
+
+msgid "MP3 gerado. O download foi iniciado."
+msgstr "MP3 已生成，下载已开始。"
+
+msgid "Não foi possível reproduzir o resumo neste navegador."
+msgstr "无法在此浏览器中播放摘要。"
+
+msgid "Reproduzindo resumo em áudio…"
+msgstr "正在播放音频摘要…"
+
+msgid "Reprodução concluída."
+msgstr "播放完毕。"
+
+msgid "O navegador não conseguiu reproduzir o áudio."
+msgstr "浏览器无法播放音频。"
+
+msgid "Não foi possível carregar a autenticação do Google."
+msgstr "无法加载 Google 身份验证。"
+
+msgid "Configure o Client ID do Google no painel."
+msgstr "请在控制面板中配置 Google Client ID。"
+
+msgid "O serviço de autenticação do Google não está disponível."
+msgstr "Google 身份验证服务不可用。"
+
+msgid "Autorização Google não concluída."
+msgstr "Google 授权未完成。"
+
+msgid "PDF indisponível ou bloqueado por CORS."
+msgstr "PDF 不可用或被 CORS 阻止。"
+
+msgid "Falha ao enviar."
+msgstr "发送失败。"
+
+msgid "Documento salvo no Google Drive."
+msgstr "文档已保存到 Google 云端硬盘。"
+
+msgid "Não foi possível iniciar a integração com o Google Drive."
+msgstr "无法启动 Google Drive 集成。"
+
+msgid "Link da página copiado."
+msgstr "页面链接已复制。"
+
+msgid "Digite sua pergunta sobre o documento…"
+msgstr "请输入关于文档的问题…"
