@@ -316,7 +316,7 @@ final class PSV_Core {
         $atts = shortcode_atts(array(
             'id' => 0,
             'url' => '',
-            'title' => 'Visualizar PDF',
+            'title' => __('Visualizar PDF', 'pdf-smart-viewer'),
             'button' => 'yes',
             'comments' => 'yes',
             'download' => 'yes',
@@ -380,7 +380,7 @@ final class PSV_Core {
 
     /** Render a QR image for a public PDF attachment. */
     public function qrcode_shortcode($atts) {
-        $atts = shortcode_atts(array('id' => 0, 'size' => 240, 'align' => 'center', 'alt' => 'QR Code do documento'), (array) $atts, 'psv_qrcode');
+        $atts = shortcode_atts(array('id' => 0, 'size' => 240, 'align' => 'center', 'alt' => __('QR Code do documento', 'pdf-smart-viewer')), (array) $atts, 'psv_qrcode');
         $id = absint($atts['id']);
         $url = $id ? wp_get_attachment_url($id) : '';
         if (!$url || get_post_mime_type($id) !== 'application/pdf') { return ''; }
@@ -417,7 +417,7 @@ final class PSV_Core {
         wp_register_script(
             'psv-block',
             PSV_URL . 'assets/js/block.js',
-            array('wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor'),
+            array('wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n'),
             PSV_VERSION,
             true
         );
