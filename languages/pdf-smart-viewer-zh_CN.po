@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.12.0\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -792,3 +792,66 @@ msgstr "无法打开此 PDF。请检查地址和权限。"
 
 msgid "PDF inválido."
 msgstr "无效的 PDF。"
+
+msgid "PDF selecionado na biblioteca de mídia."
+msgstr "已从媒体库选择 PDF。"
+
+msgid "Trocar PDF"
+msgstr "更换 PDF"
+
+msgid "Remover PDF"
+msgstr "移除 PDF"
+
+msgid "URL do PDF (alternativa)"
+msgstr "PDF URL（备用）"
+
+msgid "Use um endereço público se o PDF não estiver na biblioteca de mídia."
+msgstr "如果 PDF 不在媒体库中，请使用公开 URL。"
+
+msgid "Texto do botão ou link"
+msgstr "按钮或链接文字"
+
+msgid "Apresentação"
+msgstr "显示方式"
+
+msgid "Botão de abertura"
+msgstr "打开按钮"
+
+msgid "Link de texto"
+msgstr "文本链接"
+
+msgid "Recursos do visualizador"
+msgstr "查看器功能"
+
+msgid "Comentários e respostas"
+msgstr "评论和回复"
+
+msgid "Permitir download"
+msgstr "允许下载"
+
+msgid "Assistente de IA (resumo e perguntas)"
+msgstr "AI 助手（摘要和提问）"
+
+msgid "Exibir QR Code"
+msgstr "显示二维码"
+
+msgid "Altura do visualizador (px)"
+msgstr "查看器高度（px）"
+
+msgid "Largura total"
+msgstr "全宽"
+
+msgid "Documento configurado. As opções serão aplicadas na visualização da página."
+msgstr "文档已配置。这些选项将在页面显示时生效。"
+
+msgid "Selecione um PDF ou informe uma URL nas configurações do bloco."
+msgstr "请在区块设置中选择 PDF 或输入 URL。"
+
+msgid "Exibição:"
+msgstr "显示："
+
+msgid "Botão"
+msgstr "按钮"
+
+msgid "Link"
+msgstr "链接"
