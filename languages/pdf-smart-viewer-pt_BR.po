@@ -183,3 +183,303 @@ msgstr "Gerenciar"
 msgid "Nenhum PDF encontrado."
 msgstr "Nenhum PDF encontrado."
 
+
+msgid "Visualizador PDF"
+msgstr "Visualizador PDF"
+
+msgid "Documento PDF"
+msgstr "Documento PDF"
+
+msgid "Página anterior"
+msgstr "Página anterior"
+
+msgid "Próxima página"
+msgstr "Próxima página"
+
+msgid "Diminuir zoom"
+msgstr "Diminuir zoom"
+
+msgid "Aumentar zoom"
+msgstr "Aumentar zoom"
+
+msgid "Ajustar"
+msgstr "Ajustar"
+
+msgid "Buscar"
+msgstr "Buscar"
+
+msgid "Favoritar"
+msgstr "Favoritar"
+
+msgid "Anotação"
+msgstr "Anotação"
+
+msgid "Compartilhar página"
+msgstr "Compartilhar página"
+
+msgid "Abrir PDF"
+msgstr "Abrir PDF"
+
+msgid "Baixar"
+msgstr "Baixar"
+
+msgid "Exportar DOCX"
+msgstr "Exportar DOCX"
+
+msgid "Modo escuro"
+msgstr "Modo escuro"
+
+msgid "Contraste"
+msgstr "Contraste"
+
+msgid "Modo de leitura"
+msgstr "Modo de leitura"
+
+msgid "Resumir com IA"
+msgstr "Resumir com IA"
+
+msgid "Perguntar à IA"
+msgstr "Perguntar à IA"
+
+msgid "Explicar termo"
+msgstr "Explicar termo"
+
+msgid "Tela cheia"
+msgstr "Tela cheia"
+
+msgid "Fechar"
+msgstr "Fechar"
+
+msgid "Pesquisar no PDF"
+msgstr "Pesquisar no PDF"
+
+msgid "Próxima ocorrência"
+msgstr "Próxima ocorrência"
+
+msgid "Páginas"
+msgstr "Páginas"
+
+msgid "Sumário do documento"
+msgstr "Sumário do documento"
+
+msgid "Verificando marcadores…"
+msgstr "Verificando marcadores…"
+
+msgid "Favoritos pessoais"
+msgstr "Favoritos pessoais"
+
+msgid "Carregando PDF…"
+msgstr "Carregando PDF…"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Próxima"
+msgstr "Próxima"
+
+msgid "Respondendo a"
+msgstr "Respondendo a"
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Nome"
+msgstr "Nome"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Comentário"
+msgstr "Comentário"
+
+msgid "Enviar comentário"
+msgstr "Enviar comentário"
+
+msgid "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+msgstr "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+
+msgid "Assistente do documento"
+msgstr "Assistente do documento"
+
+msgid "Fechar assistente"
+msgstr "Fechar assistente"
+
+msgid "Pergunta ou termo para explicar"
+msgstr "Pergunta ou termo para explicar"
+
+msgid "Enviar pergunta"
+msgstr "Enviar pergunta"
+
+msgid "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+msgstr "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+
+msgid "Ouvir resumo"
+msgstr "Ouvir resumo"
+
+msgid "Parar áudio"
+msgstr "Parar áudio"
+
+msgid "Baixar resumo em MP3"
+msgstr "Baixar resumo em MP3"
+
+msgid "QR Code para acessar este documento"
+msgstr "QR Code para acessar este documento"
+
+msgid "Fechar QR Code"
+msgstr "Fechar QR Code"
+
+msgid "QR Code de acesso ao documento"
+msgstr "QR Code de acesso ao documento"
+
+msgid "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+msgstr "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+
+msgid "Abrir imagem do QR Code para salvar"
+msgstr "Abrir imagem do QR Code para salvar"
+
+msgid "Anotação particular desta página"
+msgstr "Anotação particular desta página"
+
+msgid "Salvar anotação"
+msgstr "Salvar anotação"
+
+msgid "Protocolo de PDF inválido."
+msgstr "Protocolo de PDF inválido."
+
+msgid "Preparando documento…"
+msgstr "Preparando documento…"
+
+msgid "Não foi possível preparar o endereço do PDF."
+msgstr "Não foi possível preparar o endereço do PDF."
+
+msgid "PDF.js não foi carregado."
+msgstr "PDF.js não foi carregado."
+
+msgid "Erro ao abrir PDF."
+msgstr "Erro ao abrir PDF."
+
+msgid "Erro ao renderizar página."
+msgstr "Erro ao renderizar página."
+
+msgid "Anotação salva neste navegador."
+msgstr "Anotação salva neste navegador."
+
+msgid "Carregando comentários…"
+msgstr "Carregando comentários…"
+
+msgid "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+msgstr "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+
+msgid "Nenhum comentário publicado nesta página."
+msgstr "Nenhum comentário publicado nesta página."
+
+msgid "O WordPress retornou uma resposta inválida. Verifique a API REST."
+msgstr "O WordPress retornou uma resposta inválida. Verifique a API REST."
+
+msgid "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+msgstr "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+
+msgid "Abra um documento antes de enviar comentários."
+msgstr "Abra um documento antes de enviar comentários."
+
+msgid "Comentário enviado para moderação."
+msgstr "Comentário enviado para moderação."
+
+msgid "Pesquisando…"
+msgstr "Pesquisando…"
+
+msgid "Ocorrência encontrada na página "
+msgstr "Ocorrência encontrada na página "
+
+msgid "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+msgstr "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+
+msgid "Abra um PDF antes de exportar."
+msgstr "Abra um PDF antes de exportar."
+
+msgid "Preparando DOCX…"
+msgstr "Preparando DOCX…"
+
+msgid "A exportação foi interrompida porque o documento foi fechado."
+msgstr "A exportação foi interrompida porque o documento foi fechado."
+
+msgid "Não foi possível exportar o PDF para DOCX."
+msgstr "Não foi possível exportar o PDF para DOCX."
+
+msgid "Este PDF não possui marcadores internos."
+msgstr "Este PDF não possui marcadores internos."
+
+msgid "Seção sem título"
+msgstr "Seção sem título"
+
+msgid "Não foi possível abrir este marcador."
+msgstr "Não foi possível abrir este marcador."
+
+msgid "Não foi possível carregar o sumário deste PDF."
+msgstr "Não foi possível carregar o sumário deste PDF."
+
+msgid "Nenhum PDF está aberto."
+msgstr "Nenhum PDF está aberto."
+
+msgid "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+msgstr "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+
+msgid "Lendo o documento e preparando a resposta…"
+msgstr "Lendo o documento e preparando a resposta…"
+
+msgid "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+msgstr "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+
+msgid "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+msgstr "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+
+msgid "Gere primeiro o resumo do documento."
+msgstr "Gere primeiro o resumo do documento."
+
+msgid "Gerando arquivo MP3…"
+msgstr "Gerando arquivo MP3…"
+
+msgid "MP3 gerado. O download foi iniciado."
+msgstr "MP3 gerado. O download foi iniciado."
+
+msgid "Não foi possível reproduzir o resumo neste navegador."
+msgstr "Não foi possível reproduzir o resumo neste navegador."
+
+msgid "Reproduzindo resumo em áudio…"
+msgstr "Reproduzindo resumo em áudio…"
+
+msgid "Reprodução concluída."
+msgstr "Reprodução concluída."
+
+msgid "O navegador não conseguiu reproduzir o áudio."
+msgstr "O navegador não conseguiu reproduzir o áudio."
+
+msgid "Não foi possível carregar a autenticação do Google."
+msgstr "Não foi possível carregar a autenticação do Google."
+
+msgid "Configure o Client ID do Google no painel."
+msgstr "Configure o Client ID do Google no painel."
+
+msgid "O serviço de autenticação do Google não está disponível."
+msgstr "O serviço de autenticação do Google não está disponível."
+
+msgid "Autorização Google não concluída."
+msgstr "Autorização Google não concluída."
+
+msgid "PDF indisponível ou bloqueado por CORS."
+msgstr "PDF indisponível ou bloqueado por CORS."
+
+msgid "Falha ao enviar."
+msgstr "Falha ao enviar."
+
+msgid "Documento salvo no Google Drive."
+msgstr "Documento salvo no Google Drive."
+
+msgid "Não foi possível iniciar a integração com o Google Drive."
+msgstr "Não foi possível iniciar a integração com o Google Drive."
+
+msgid "Link da página copiado."
+msgstr "Link da página copiado."
+
+msgid "Digite sua pergunta sobre o documento…"
+msgstr "Digite sua pergunta sobre o documento…"
