@@ -663,3 +663,69 @@ msgstr "审核状态"
 
 msgid "Date"
 msgstr "日期"
+
+msgid "Visualizar PDF"
+msgstr "查看 PDF"
+
+msgid "Configurações"
+msgstr "设置"
+
+msgid "Configure a URL do PDF."
+msgstr "配置 PDF URL。"
+
+msgid "Botão:"
+msgstr "按钮："
+
+msgid "Lightbox"
+msgstr "灯箱"
+
+msgid "Link para PDF"
+msgstr "PDF 链接"
+
+msgid "Automático"
+msgstr "自动"
+
+msgid "Claro"
+msgstr "浅色"
+
+msgid "Escuro"
+msgstr "深色"
+
+msgid "Exibir"
+msgstr "显示"
+
+msgid "Ocultar"
+msgstr "隐藏"
+
+msgid "Baixar PNG"
+msgstr "下载 PNG"
+
+msgid "Abrir / baixar SVG"
+msgstr "打开 / 下载 SVG"
+
+msgid "Copiar link de compartilhamento"
+msgstr "复制分享链接"
+
+msgid "Imprimir QR Code"
+msgstr "打印二维码"
+
+msgid "Copiar shortcode do QR"
+msgstr "复制二维码短代码"
+
+msgid "Selecionar PDF"
+msgstr "选择 PDF"
+
+msgid "Usar PDF"
+msgstr "使用 PDF"
+
+msgid "Selecione um PDF."
+msgstr "请选择 PDF。"
+
+msgid "Copie o link"
+msgstr "复制链接"
+
+msgid "Copie o link:"
+msgstr "复制链接："
+
+msgid "Página "
+msgstr "页面 "
