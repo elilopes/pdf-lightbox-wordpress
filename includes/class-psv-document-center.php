@@ -109,6 +109,7 @@ final class PSV_Document_Center {
         <hr>
         <h2><?php esc_html_e('Configuração de voz para resumo em MP3','pdf-smart-viewer'); ?></h2>
         <p><?php esc_html_e('Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador.','pdf-smart-viewer'); ?></p>
+        <p class="description notice notice-info" style="padding:10px 12px;border-left:4px solid #72aee6;background:#f0f6fc"><?php esc_html_e('A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado.', 'pdf-smart-viewer'); ?></p>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="psv_save_tts_settings"><?php wp_nonce_field('psv_save_tts_settings'); ?>
             <table class="form-table"><tbody>
