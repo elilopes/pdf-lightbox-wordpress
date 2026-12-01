@@ -55,6 +55,12 @@ class PSV_REST {
             'permission_callback' => '__return_true',
         ));
 
+        register_rest_route('psv/v1', '/ai-audio', array(
+            'methods' => WP_REST_Server::CREATABLE,
+            'callback' => array($this, 'generate_summary_audio'),
+            'permission_callback' => '__return_true',
+        ));
+
         register_rest_route('psv/v1', '/document', array(
             'methods' => WP_REST_Server::READABLE,
             'callback' => array($this, 'get_document'),
@@ -166,6 +172,72 @@ class PSV_REST {
         $result = sanitize_textarea_field($body['choices'][0]['message']['content']);
         $rest_response = new WP_REST_Response(array('answer' => $result));
         $rest_response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        return $rest_response;
+    }
+
+    /**
+     * Generate an MP3 from the AI summary using the server-side OpenAI key.
+     * Audio is returned as base64 and is not persisted on the WordPress server.
+     */
+    public function generate_summary_audio($request) {
+        $nonce = $request->get_header('X-WP-Nonce');
+        if (!$nonce || !wp_verify_nonce(sanitize_text_field($nonce), 'wp_rest')) {
+            return new WP_Error('psv_nonce', __('Código de segurança inválido. Atualize a página e tente novamente.', 'pdf-smart-viewer'), array('status' => 403));
+        }
+
+        $options = get_option('psv_settings', array());
+        $api_key = isset($options['openai_api_key']) ? trim((string) $options['openai_api_key']) : '';
+        if ('' === $api_key) {
+            return new WP_Error('psv_audio_disabled', __('A geração de MP3 exige uma chave da API OpenAI configurada pelo administrador.', 'pdf-smart-viewer'), array('status' => 503));
+        }
+
+        $ip = sanitize_text_field(wp_unslash(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown'));
+        $rate_key = 'psv_audio_rate_' . md5($ip);
+        if (get_transient($rate_key)) {
+            return new WP_Error('psv_audio_rate', __('Aguarde um minuto antes de gerar outro arquivo de áudio.', 'pdf-smart-viewer'), array('status' => 429));
+        }
+
+        $data = $request->get_json_params();
+        $text = (is_array($data) && isset($data['text']) && is_scalar($data['text']))
+            ? sanitize_textarea_field((string) $data['text'])
+            : '';
+        if ('' === $text || strlen($text) > 4000) {
+            return new WP_Error('psv_audio_invalid', __('O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3.', 'pdf-smart-viewer'), array('status' => 400));
+        }
+
+        set_transient($rate_key, 1, MINUTE_IN_SECONDS);
+        $response = wp_remote_post('https://api.openai.com/v1/audio/speech', array(
+            'timeout' => 90,
+            'headers' => array(
+                'Authorization' => 'Bearer ' . $api_key,
+                'Content-Type' => 'application/json',
+            ),
+            'body' => wp_json_encode(array(
+                'model' => 'tts-1',
+                'voice' => 'alloy',
+                'input' => $text,
+                'response_format' => 'mp3',
+                'speed' => 1.0,
+            )),
+        ));
+
+        if (is_wp_error($response)) {
+            return new WP_Error('psv_audio_connection', __('Não foi possível conectar ao serviço de geração de áudio.', 'pdf-smart-viewer'), array('status' => 502));
+        }
+
+        $status = (int) wp_remote_retrieve_response_code($response);
+        $audio = wp_remote_retrieve_body($response);
+        if ($status < 200 || $status >= 300 || '' === $audio) {
+            error_log('[PDF Smart Viewer] OpenAI TTS returned HTTP ' . $status);
+            return new WP_Error('psv_audio_provider', __('O serviço de áudio não conseguiu gerar o MP3. Tente novamente mais tarde.', 'pdf-smart-viewer'), array('status' => 502));
+        }
+
+        $rest_response = new WP_REST_Response(array(
+            'audio' => base64_encode($audio),
+            'mime_type' => 'audio/mpeg',
+        ));
+        $rest_response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        $rest_response->header('Pragma', 'no-cache');
         return $rest_response;
     }
 
