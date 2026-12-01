@@ -136,7 +136,7 @@
                     <div class="psv-ai-audio" hidden>
                         <button type="button" data-a="ai-audio-play">▶ Ouvir resumo</button>
                         <button type="button" data-a="ai-audio-stop" disabled>■ Parar áudio</button>
-                        <button type="button" data-a="ai-audio-download">⬇ Baixar resumo em MP3</button>
+                        <button type="button" data-a="ai-audio-download" ${config.mp3Enabled ? '' : 'hidden'}>⬇ Baixar resumo em MP3</button>
                         <span class="psv-ai-audio-status" role="status" aria-live="polite"></span>
                     </div>
                 </section>
@@ -1353,6 +1353,10 @@
         const text = output.textContent.trim();
         const currentSession = sessionId;
 
+        if (!config.mp3Enabled) {
+            status.textContent = 'Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS.';
+            return;
+        }
         if (!text) {
             status.textContent = 'Gere primeiro o resumo do documento.';
             return;
