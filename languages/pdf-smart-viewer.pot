@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.12.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
@@ -790,3 +790,66 @@ msgstr ""
 msgid "PDF inválido."
 msgstr ""
 
+
+msgid "PDF selecionado na biblioteca de mídia."
+msgstr ""
+
+msgid "Trocar PDF"
+msgstr ""
+
+msgid "Remover PDF"
+msgstr ""
+
+msgid "URL do PDF (alternativa)"
+msgstr ""
+
+msgid "Use um endereço público se o PDF não estiver na biblioteca de mídia."
+msgstr ""
+
+msgid "Texto do botão ou link"
+msgstr ""
+
+msgid "Apresentação"
+msgstr ""
+
+msgid "Botão de abertura"
+msgstr ""
+
+msgid "Link de texto"
+msgstr ""
+
+msgid "Recursos do visualizador"
+msgstr ""
+
+msgid "Comentários e respostas"
+msgstr ""
+
+msgid "Permitir download"
+msgstr ""
+
+msgid "Assistente de IA (resumo e perguntas)"
+msgstr ""
+
+msgid "Exibir QR Code"
+msgstr ""
+
+msgid "Altura do visualizador (px)"
+msgstr ""
+
+msgid "Largura total"
+msgstr ""
+
+msgid "Documento configurado. As opções serão aplicadas na visualização da página."
+msgstr ""
+
+msgid "Selecione um PDF ou informe uma URL nas configurações do bloco."
+msgstr ""
+
+msgid "Exibição:"
+msgstr ""
+
+msgid "Botão"
+msgstr ""
+
+msgid "Link"
+msgstr ""
