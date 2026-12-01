@@ -729,3 +729,27 @@ msgstr "लिंक कॉपी करें:"
 
 msgid "Página "
 msgstr "पृष्ठ "
+
+msgid "Page"
+msgstr "पृष्ठ"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Comment"
+msgstr "टिप्पणी"
+
+msgid "Opcional"
+msgstr "वैकल्पिक"
+
+msgid "caminho absoluto opcional"
+msgstr "वैकल्पिक पूर्ण पथ"
+
+msgid "Não foi possível atualizar as respostas vinculadas aos comentários."
+msgstr "टिप्पणियों से जुड़े जवाब अपडेट नहीं किए जा सके।"
+
+msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
+msgstr "इस ईमेल पते से जुड़ी सभी टिप्पणियाँ हटाई नहीं जा सकीं।"
