@@ -16,11 +16,11 @@ class PSV_Elementor {
     }
 
     public function register($manager) {
-        if (!did_action('elementor/loaded') || !class_exists('\\Elementor\\Widget_Base')) {
+        if (!did_action('elementor/loaded') || !class_exists('\Elementor\Widget_Base')) {
             return;
         }
 
-        $manager->register(new class extends \\Elementor\\Widget_Base {
+        $manager->register(new class extends \Elementor\Widget_Base {
             public function get_name() {
                 return 'psv_pdf_viewer';
             }
@@ -40,29 +40,29 @@ class PSV_Elementor {
             protected function register_controls() {
                 $this->start_controls_section('psv_document', array(
                     'label' => esc_html__('Documento', 'pdf-smart-viewer'),
-                    'tab' => \\Elementor\\Controls_Manager::TAB_CONTENT,
+                    'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 ));
                 $this->add_control('pdf_media', array(
                     'label' => esc_html__('Selecionar PDF da biblioteca', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::MEDIA,
+                    'type' => \Elementor\Controls_Manager::MEDIA,
                     'media_types' => array('application/pdf'),
                 ));
                 $this->add_control('url', array(
                     'label' => esc_html__('URL do PDF (alternativa)', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::URL,
+                    'type' => \Elementor\Controls_Manager::URL,
                     'placeholder' => 'https://exemplo.com/documento.pdf',
                     'show_external' => false,
                     'dynamic' => array('active' => true),
                 ));
                 $this->add_control('title', array(
                     'label' => esc_html__('Texto do botão ou link', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::TEXT,
+                    'type' => \Elementor\Controls_Manager::TEXT,
                     'default' => esc_html__('Visualizar PDF', 'pdf-smart-viewer'),
                     'dynamic' => array('active' => true),
                 ));
                 $this->add_control('button', array(
                     'label' => esc_html__('Apresentação', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::SELECT,
+                    'type' => \Elementor\Controls_Manager::SELECT,
                     'default' => 'yes',
                     'options' => array(
                         'yes' => esc_html__('Botão de abertura', 'pdf-smart-viewer'),
@@ -73,7 +73,7 @@ class PSV_Elementor {
 
                 $this->start_controls_section('psv_features', array(
                     'label' => esc_html__('Recursos do visualizador', 'pdf-smart-viewer'),
-                    'tab' => \\Elementor\\Controls_Manager::TAB_CONTENT,
+                    'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 ));
                 foreach (array(
                     'comments' => esc_html__('Comentários e respostas', 'pdf-smart-viewer'),
@@ -83,7 +83,7 @@ class PSV_Elementor {
                 ) as $key => $label) {
                     $this->add_control($key, array(
                         'label' => $label,
-                        'type' => \\Elementor\\Controls_Manager::SWITCHER,
+                        'type' => \Elementor\Controls_Manager::SWITCHER,
                         'label_on' => esc_html__('Exibir', 'pdf-smart-viewer'),
                         'label_off' => esc_html__('Ocultar', 'pdf-smart-viewer'),
                         'return_value' => 'yes',
@@ -94,11 +94,11 @@ class PSV_Elementor {
 
                 $this->start_controls_section('psv_dimensions', array(
                     'label' => esc_html__('Dimensões', 'pdf-smart-viewer'),
-                    'tab' => \\Elementor\\Controls_Manager::TAB_CONTENT,
+                    'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
                 ));
                 $this->add_control('height', array(
                     'label' => esc_html__('Altura do visualizador (px)', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::NUMBER,
+                    'type' => \Elementor\Controls_Manager::NUMBER,
                     'min' => 300,
                     'max' => 2000,
                     'step' => 50,
@@ -106,7 +106,7 @@ class PSV_Elementor {
                 ));
                 $this->add_control('width', array(
                     'label' => esc_html__('Largura', 'pdf-smart-viewer'),
-                    'type' => \\Elementor\\Controls_Manager::SELECT,
+                    'type' => \Elementor\Controls_Manager::SELECT,
                     'default' => '100%',
                     'options' => array(
                         '100%' => esc_html__('Largura total', 'pdf-smart-viewer'),
