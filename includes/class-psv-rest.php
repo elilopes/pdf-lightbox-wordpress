@@ -191,12 +191,12 @@ class PSV_REST {
         $gemini_key = isset($settings['gemini_api_key']) ? trim((string) $settings['gemini_api_key']) : '';
         $provider = isset($settings['provider']) ? sanitize_key($settings['provider']) : 'auto';
 
-        if ('openai' === $provider) {
+        if ('openai' === $provider && '' !== $openai_key) {
             $selected_provider = 'openai';
-        } elseif ('gemini' === $provider) {
+        } elseif ('gemini' === $provider && '' !== $gemini_key) {
             $selected_provider = 'gemini';
         } else {
-            $selected_provider = '' !== $openai_key ? 'openai' : 'gemini';
+            $selected_provider = '' !== $openai_key ? 'openai' : ('' !== $gemini_key ? 'gemini' : '');
         }
         $api_key = 'openai' === $selected_provider ? $openai_key : $gemini_key;
         if ('' === $api_key) {
@@ -243,7 +243,7 @@ class PSV_REST {
                 return new WP_Error('psv_audio_provider', __('A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API.', 'pdf-smart-viewer'), array('status' => 502));
             }
         } else {
-            $url = add_query_arg('key', rawurlencode($api_key), 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent');
+            $url = add_query_arg('key', $api_key, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent');
             $response = wp_remote_post($url, array(
                 'timeout' => 90,
                 'headers' => array('Content-Type' => 'application/json'),
