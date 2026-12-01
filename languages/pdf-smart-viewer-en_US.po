@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer 1.9.0\\n"
+"Language: en_US\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Documentos, Shortcodes e QR Codes"
+msgstr "Documents, Shortcodes and QR Codes"
+
+msgid "Documentos e QR Codes"
+msgstr "Documents and QR Codes"
+
+msgid "Acesso negado."
+msgstr "Access denied."
+
+msgid "Selecione um PDF válido."
+msgstr "Select a valid PDF."
+
+msgid "Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code."
+msgstr "Configure PDF documents, generate shortcodes, and share access using QR codes."
+
+msgid "Configurações de áudio salvas."
+msgstr "Audio settings saved."
+
+msgid "Configuração de voz para resumo em MP3"
+msgstr "MP3 summary voice settings"
+
+msgid "Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador."
+msgstr "Configure an OpenAI Text-to-Speech or Gemini Text-to-Speech API key. The key is stored on the server only and is never sent to the browser."
+
+msgid "A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado."
+msgstr "Gemini MP3 audio generation uses FFmpeg. The server/site must therefore have `proc_open` enabled and FFmpeg with `libmp3lame` installed."
+
+msgid "OpenAI Text-to-Speech API Key"
+msgstr "OpenAI Text-to-Speech API Key"
+
+msgid "Google Gemini Text-to-Speech API Key"
+msgstr "Google Gemini Text-to-Speech API Key"
+
+msgid "Chave configurada — informe outra apenas para substituir"
+msgstr "Key configured — enter another only to replace it"
+
+msgid "Cole sua chave OpenAI"
+msgstr "Paste your OpenAI key"
+
+msgid "Cole sua chave Gemini"
+msgstr "Paste your Gemini key"
+
+msgid "Chave OpenAI configurada."
+msgstr "OpenAI key configured."
+
+msgid "Chave Gemini configurada."
+msgstr "Gemini key configured."
+
+msgid "Remover esta chave"
+msgstr "Remove this key"
+
+msgid "Provedor preferencial"
+msgstr "Preferred provider"
+
+msgid "Automático (OpenAI primeiro; Gemini como alternativa)"
+msgstr "Automatic (OpenAI first; Gemini as fallback)"
+
+msgid "Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático."
+msgstr "If only one key is configured, it will be used automatically. If both are configured, choose a provider or keep Automatic."
+
+msgid "Salvar configurações de áudio"
+msgstr "Save audio settings"
+
+msgid "Situação do MP3:"
+msgstr "MP3 status:"
+
+msgid "Ativo — provedor selecionado: %s"
+msgstr "Active — selected provider: %s"
+
+msgid "Desativado — nenhuma chave TTS configurada."
+msgstr "Disabled — no TTS key configured."
+
+msgid "Configurações salvas."
+msgstr "Settings saved."
+
+msgid "Selecionar documento PDF"
+msgstr "Select PDF document"
+
+msgid "Escolher na Biblioteca de Mídia"
+msgstr "Choose from Media Library"
+
+msgid "Nenhum PDF selecionado."
+msgstr "No PDF selected."
+
+msgid "Configurações do visualizador"
+msgstr "Viewer settings"
+
+msgid "Título"
+msgstr "Title"
+
+msgid "Dimensões"
+msgstr "Dimensions"
+
+msgid "Largura"
+msgstr "Width"
+
+msgid "Altura"
+msgstr "Height"
+
+msgid "Modo de visualização"
+msgstr "Display mode"
+
+msgid "Tema e sumário"
+msgstr "Theme and table of contents"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Sumário"
+msgstr "Table of contents"
+
+msgid "Preferências armazenadas por documento. Tema e sumário ainda dependem de suporte correspondente no visualizador."
+msgstr "Preferences are saved per document. Theme and table of contents still depend on corresponding viewer support."
+
+msgid "QR Code"
+msgstr "QR code"
+
+msgid "Tamanho da imagem"
+msgstr "Image size"
+
+msgid "Ferramentas"
+msgstr "Tools"
+
+msgid "Comentários"
+msgstr "Comments"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Assistente de IA"
+msgstr "AI assistant"
+
+msgid "Salvar configurações"
+msgstr "Save settings"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Copiar shortcode"
+msgstr "Copy shortcode"
+
+msgid "Prévia"
+msgstr "Preview"
+
+msgid "QR Code e compartilhamento"
+msgstr "QR code and sharing"
+
+msgid "O QR Code aponta para a URL pública do PDF. O endereço é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr "The QR code points to the public PDF URL. The address is sent to the external api.qrserver.com service to generate the image."
+
+msgid "QR Code do documento"
+msgstr "Document QR code"
+
+msgid "Inserir QR Code em páginas"
+msgstr "Insert QR code into pages"
+
+msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
+msgstr "Paste the shortcode below into pages, posts, Gutenberg, or Elementor."
+
+msgid "Link público:"
+msgstr "Public link:"
+
+msgid "Documentos cadastrados"
+msgstr "Registered documents"
+
+msgid "Documento"
+msgstr "Document"
+
+msgid "Ação"
+msgstr "Action"
+
+msgid "Gerenciar"
+msgstr "Manage"
+
+msgid "Nenhum PDF encontrado."
+msgstr "No PDF found."
+
