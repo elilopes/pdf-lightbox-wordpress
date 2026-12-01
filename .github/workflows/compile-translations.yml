@@ -1,0 +1,44 @@
+name: Compile plugin translations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'languages/*.po'
+      - '.github/workflows/compile-translations.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install GNU gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gettext
+
+      - name: Compile PO catalogs to MO files
+        run: |
+          set -eu
+          for catalog in languages/*.po; do
+            msgfmt --check --check-format "$catalog" --output-file="${catalog%.po}.mo"
+          done
+
+      - name: Commit compiled catalogs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add languages/*.mo
+          if ! git diff --cached --quiet; then
+            git commit -m "Compile WordPress translation catalogs"
+            git push origin main
+          fi
