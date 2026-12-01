@@ -214,3 +214,7 @@ Antes de publicar uma versão, teste a ativação, desativação e desinstalaç�
 ## Licença
 
 GPL-2.0-or-later. Consulte o arquivo [LICENSE](LICENSE).
+
+### Gutenberg e Elementor
+
+O bloco Gutenberg `PDF Smart Viewer` e o widget Elementor oferecem configuração do PDF pela Biblioteca de Mídia ou por URL pública, texto e formato de abertura (botão ou link), comentários e respostas, downloads, assistente de IA, QR Code, altura e largura. As opções são encaminhadas ao mesmo renderizador PHP do shortcode e passam pelas mesmas validações de URL, dimensões e atributos.
