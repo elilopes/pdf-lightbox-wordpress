@@ -1,10 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.9.0\n"
-"Language: \\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: PDF Smart Viewer 1.11.0\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
 
 msgid "Documentos, Shortcodes e QR Codes"
 msgstr ""
@@ -181,5 +179,593 @@ msgid "Gerenciar"
 msgstr ""
 
 msgid "Nenhum PDF encontrado."
+msgstr ""
+
+msgid "Visualizador PDF"
+msgstr ""
+
+msgid "Documento PDF"
+msgstr ""
+
+msgid "Página anterior"
+msgstr ""
+
+msgid "Próxima página"
+msgstr ""
+
+msgid "Diminuir zoom"
+msgstr ""
+
+msgid "Aumentar zoom"
+msgstr ""
+
+msgid "Ajustar"
+msgstr ""
+
+msgid "Buscar"
+msgstr ""
+
+msgid "Favoritar"
+msgstr ""
+
+msgid "Anotação"
+msgstr ""
+
+msgid "Compartilhar página"
+msgstr ""
+
+msgid "Abrir PDF"
+msgstr ""
+
+msgid "Baixar"
+msgstr ""
+
+msgid "Exportar DOCX"
+msgstr ""
+
+msgid "Modo escuro"
+msgstr ""
+
+msgid "Contraste"
+msgstr ""
+
+msgid "Modo de leitura"
+msgstr ""
+
+msgid "Resumir com IA"
+msgstr ""
+
+msgid "Perguntar à IA"
+msgstr ""
+
+msgid "Explicar termo"
+msgstr ""
+
+msgid "Tela cheia"
+msgstr ""
+
+msgid "Fechar"
+msgstr ""
+
+msgid "Pesquisar no PDF"
+msgstr ""
+
+msgid "Próxima ocorrência"
+msgstr ""
+
+msgid "Páginas"
+msgstr ""
+
+msgid "Sumário do documento"
+msgstr ""
+
+msgid "Verificando marcadores…"
+msgstr ""
+
+msgid "Favoritos pessoais"
+msgstr ""
+
+msgid "Carregando PDF…"
+msgstr ""
+
+msgid "Anterior"
+msgstr ""
+
+msgid "Próxima"
+msgstr ""
+
+msgid "Respondendo a"
+msgstr ""
+
+msgid "Cancelar"
+msgstr ""
+
+msgid "Nome"
+msgstr ""
+
+msgid "E-mail"
+msgstr ""
+
+msgid "Comentário"
+msgstr ""
+
+msgid "Enviar comentário"
+msgstr ""
+
+msgid "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+msgstr ""
+
+msgid "Assistente do documento"
+msgstr ""
+
+msgid "Fechar assistente"
+msgstr ""
+
+msgid "Pergunta ou termo para explicar"
+msgstr ""
+
+msgid "Enviar pergunta"
+msgstr ""
+
+msgid "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+msgstr ""
+
+msgid "Ouvir resumo"
+msgstr ""
+
+msgid "Parar áudio"
+msgstr ""
+
+msgid "Baixar resumo em MP3"
+msgstr ""
+
+msgid "QR Code para acessar este documento"
+msgstr ""
+
+msgid "Fechar QR Code"
+msgstr ""
+
+msgid "QR Code de acesso ao documento"
+msgstr ""
+
+msgid "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+msgstr ""
+
+msgid "Abrir imagem do QR Code para salvar"
+msgstr ""
+
+msgid "Anotação particular desta página"
+msgstr ""
+
+msgid "Salvar anotação"
+msgstr ""
+
+msgid "Protocolo de PDF inválido."
+msgstr ""
+
+msgid "Preparando documento…"
+msgstr ""
+
+msgid "Não foi possível preparar o endereço do PDF."
+msgstr ""
+
+msgid "PDF.js não foi carregado."
+msgstr ""
+
+msgid "Erro ao abrir PDF."
+msgstr ""
+
+msgid "Erro ao renderizar página."
+msgstr ""
+
+msgid "Anotação salva neste navegador."
+msgstr ""
+
+msgid "Carregando comentários…"
+msgstr ""
+
+msgid "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+msgstr ""
+
+msgid "Nenhum comentário publicado nesta página."
+msgstr ""
+
+msgid "O WordPress retornou uma resposta inválida. Verifique a API REST."
+msgstr ""
+
+msgid "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+msgstr ""
+
+msgid "Abra um documento antes de enviar comentários."
+msgstr ""
+
+msgid "Comentário enviado para moderação."
+msgstr ""
+
+msgid "Pesquisando…"
+msgstr ""
+
+msgid "Ocorrência encontrada na página "
+msgstr ""
+
+msgid "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+msgstr ""
+
+msgid "Abra um PDF antes de exportar."
+msgstr ""
+
+msgid "Preparando DOCX…"
+msgstr ""
+
+msgid "A exportação foi interrompida porque o documento foi fechado."
+msgstr ""
+
+msgid "Não foi possível exportar o PDF para DOCX."
+msgstr ""
+
+msgid "Este PDF não possui marcadores internos."
+msgstr ""
+
+msgid "Seção sem título"
+msgstr ""
+
+msgid "Não foi possível abrir este marcador."
+msgstr ""
+
+msgid "Não foi possível carregar o sumário deste PDF."
+msgstr ""
+
+msgid "Nenhum PDF está aberto."
+msgstr ""
+
+msgid "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+msgstr ""
+
+msgid "Lendo o documento e preparando a resposta…"
+msgstr ""
+
+msgid "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+msgstr ""
+
+msgid "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+msgstr ""
+
+msgid "Gere primeiro o resumo do documento."
+msgstr ""
+
+msgid "Gerando arquivo MP3…"
+msgstr ""
+
+msgid "MP3 gerado. O download foi iniciado."
+msgstr ""
+
+msgid "Não foi possível reproduzir o resumo neste navegador."
+msgstr ""
+
+msgid "Reproduzindo resumo em áudio…"
+msgstr ""
+
+msgid "Reprodução concluída."
+msgstr ""
+
+msgid "O navegador não conseguiu reproduzir o áudio."
+msgstr ""
+
+msgid "Não foi possível carregar a autenticação do Google."
+msgstr ""
+
+msgid "Configure o Client ID do Google no painel."
+msgstr ""
+
+msgid "O serviço de autenticação do Google não está disponível."
+msgstr ""
+
+msgid "Autorização Google não concluída."
+msgstr ""
+
+msgid "PDF indisponível ou bloqueado por CORS."
+msgstr ""
+
+msgid "Falha ao enviar."
+msgstr ""
+
+msgid "Documento salvo no Google Drive."
+msgstr ""
+
+msgid "Não foi possível iniciar a integração com o Google Drive."
+msgstr ""
+
+msgid "Link da página copiado."
+msgstr ""
+
+msgid "Digite sua pergunta sobre o documento…"
+msgstr ""
+
+msgid "Detecção automática"
+msgstr ""
+
+msgid "Abrir automaticamente no Lightbox links que apontam para arquivos .pdf"
+msgstr ""
+
+msgid "Links com a classe psv-ignore e links com target=\"_blank\" serão ignorados."
+msgstr ""
+
+msgid "Google OAuth Client ID"
+msgstr ""
+
+msgid "Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud."
+msgstr ""
+
+msgid "OCR de PDFs digitalizados"
+msgstr ""
+
+msgid "Configure Tesseract + Poppler. O idioma padrão é por+eng."
+msgstr ""
+
+msgid "Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF."
+msgstr ""
+
+msgid "Indexação de PDFs"
+msgstr ""
+
+msgid "Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente."
+msgstr ""
+
+msgid "Indexar PDFs pendentes"
+msgstr ""
+
+msgid "Gerador visual de shortcode"
+msgstr ""
+
+msgid "Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código."
+msgstr ""
+
+msgid "Selecionar PDF da biblioteca"
+msgstr ""
+
+msgid "Gerar shortcode"
+msgstr ""
+
+msgid "Integrações"
+msgstr ""
+
+msgid "Comentários dos PDFs"
+msgstr ""
+
+msgid "Comentários e respostas aguardam aprovação."
+msgstr ""
+
+msgid "Página"
+msgstr ""
+
+msgid "Autor"
+msgstr ""
+
+msgid "Ações"
+msgstr ""
+
+msgid "Resposta"
+msgstr ""
+
+msgid "Aprovar"
+msgstr ""
+
+msgid "Rejeitar"
+msgstr ""
+
+msgid "Excluir"
+msgstr ""
+
+msgid "Nenhum comentário."
+msgstr ""
+
+msgid "Endereço do PDF inválido."
+msgstr ""
+
+msgid "Código de segurança inválido. Atualize a página e tente novamente."
+msgstr ""
+
+msgid "O assistente de IA não está configurado pelo administrador."
+msgstr ""
+
+msgid "Aguarde um minuto antes de fazer outra solicitação ao assistente."
+msgstr ""
+
+msgid "Solicitação inválida."
+msgstr ""
+
+msgid "O conteúdo enviado é inválido ou excede o limite permitido."
+msgstr ""
+
+msgid "Informe uma pergunta ou termo com até 1.000 caracteres."
+msgstr ""
+
+msgid "Não foi possível conectar ao serviço de IA."
+msgstr ""
+
+msgid "O serviço de IA não conseguiu processar esta solicitação."
+msgstr ""
+
+msgid "A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer."
+msgstr ""
+
+msgid "O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3."
+msgstr ""
+
+msgid "Aguarde um minuto antes de gerar outro arquivo de áudio."
+msgstr ""
+
+msgid "Não foi possível conectar ao serviço OpenAI de áudio."
+msgstr ""
+
+msgid "A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API."
+msgstr ""
+
+msgid "Não foi possível conectar ao serviço Gemini de áudio."
+msgstr ""
+
+msgid "O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS."
+msgstr ""
+
+msgid "O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3."
+msgstr ""
+
+msgid "Não foi possível preparar os arquivos temporários de áudio."
+msgstr ""
+
+msgid "Não foi possível gravar o áudio temporário."
+msgstr ""
+
+msgid "Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3."
+msgstr ""
+
+msgid "Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor."
+msgstr ""
+
+msgid "Documento inválido."
+msgstr ""
+
+msgid "Não foi possível consultar os comentários."
+msgstr ""
+
+msgid "Não foi possível carregar os comentários."
+msgstr ""
+
+msgid "O código de segurança expirou. Estamos atualizando; tente enviar novamente."
+msgstr ""
+
+msgid "Aguarde 60 segundos antes de enviar outro comentário."
+msgstr ""
+
+msgid "Preencha corretamente todos os campos."
+msgstr ""
+
+msgid "Comentário original inválido."
+msgstr ""
+
+msgid "Erro ao registrar comentário."
+msgstr ""
+
+msgid "Comentário enviado e aguardando moderação."
+msgstr ""
+
+msgid "PDF Smart Viewer"
+msgstr ""
+
+msgid "URL do PDF"
+msgstr ""
+
+msgid "Texto do botão"
+msgstr ""
+
+msgid "PDF Smart Viewer comments"
+msgstr ""
+
+msgid "Document URL"
+msgstr ""
+
+msgid "Moderation status"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Visualizar PDF"
+msgstr ""
+
+msgid "Configurações"
+msgstr ""
+
+msgid "Configure a URL do PDF."
+msgstr ""
+
+msgid "Botão:"
+msgstr ""
+
+msgid "Lightbox"
+msgstr ""
+
+msgid "Link para PDF"
+msgstr ""
+
+msgid "Automático"
+msgstr ""
+
+msgid "Claro"
+msgstr ""
+
+msgid "Escuro"
+msgstr ""
+
+msgid "Exibir"
+msgstr ""
+
+msgid "Ocultar"
+msgstr ""
+
+msgid "Baixar PNG"
+msgstr ""
+
+msgid "Abrir / baixar SVG"
+msgstr ""
+
+msgid "Copiar link de compartilhamento"
+msgstr ""
+
+msgid "Imprimir QR Code"
+msgstr ""
+
+msgid "Copiar shortcode do QR"
+msgstr ""
+
+msgid "Selecionar PDF"
+msgstr ""
+
+msgid "Usar PDF"
+msgstr ""
+
+msgid "Selecione um PDF."
+msgstr ""
+
+msgid "Copie o link"
+msgstr ""
+
+msgid "Copie o link:"
+msgstr ""
+
+msgid "Página "
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Opcional"
+msgstr ""
+
+msgid "caminho absoluto opcional"
+msgstr ""
+
+msgid "Não foi possível atualizar as respostas vinculadas aos comentários."
+msgstr ""
+
+msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
+msgstr ""
+
+msgid "O PDF Smart Viewer armazena nome, endereço de e-mail, texto do comentário, URL do documento, número da página, situação da moderação e data de envio dos comentários. O e-mail é utilizado para moderação e não é exibido publicamente. Um registro temporário antispam, com duração de um minuto, é gerado a partir do endereço IP do visitante. Os comentários ficam armazenados no banco de dados deste site até que um administrador os exclua ou o responsável pelo site solicite sua remoção."
+msgstr ""
+
+msgid "Se a integração com o Google Drive estiver configurada, o visitante poderá optar por conectar-se ao Google e enviar o PDF selecionado para sua própria conta do Drive. A conexão é iniciada somente pelo visitante e está sujeita às políticas de privacidade do Google. Os arquivos PDF são processados no navegador; arquivos hospedados em outro domínio precisam permitir CORS."
+msgstr ""
+
+msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr ""
 
