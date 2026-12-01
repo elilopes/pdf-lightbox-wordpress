@@ -189,6 +189,10 @@ Consulte o arquivo [readme.txt](readme.txt) para informações adicionais de ins
 - `assets/css/viewer.css`: estilos do frontend.
 - `uninstall.php`: rotinas de limpeza durante a desinstalação.
 
+## Resumo em áudio
+
+O assistente de IA pode gerar um resumo textual do PDF. Após a geração, o leitor oferece os controles **Ouvir resumo** e **Parar áudio**, usando a API de síntese de voz do navegador (`SpeechSynthesis`) com idioma `pt-BR` quando disponível. A reprodução ocorre no próprio navegador: o plugin não envia o resumo a um serviço de voz, não cria arquivo MP3 para download e depende das vozes instaladas/disponibilizadas pelo navegador e sistema operacional.
+
 ## Privacidade e serviços externos
 
 Os recursos do visualizador podem se comunicar com serviços externos configurados, como Google Drive e a CDN do PDF.js. Revise as configurações do plugin e a política de privacidade do site antes de habilitar integrações externas. A indexação de textos dos PDFs extrai arquivos localmente no servidor WordPress e armazena o texto extraído no banco de dados do próprio site. Esse conteúdo passa a estar disponível para a pesquisa padrão do site.
