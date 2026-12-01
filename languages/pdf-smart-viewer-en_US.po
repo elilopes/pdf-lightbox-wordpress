@@ -672,3 +672,69 @@ msgstr "Moderation status"
 
 msgid "Date"
 msgstr "Date"
+
+msgid "Visualizar PDF"
+msgstr "View PDF"
+
+msgid "Configurações"
+msgstr "Settings"
+
+msgid "Configure a URL do PDF."
+msgstr "Configure the PDF URL."
+
+msgid "Botão:"
+msgstr "Button:"
+
+msgid "Lightbox"
+msgstr "Lightbox"
+
+msgid "Link para PDF"
+msgstr "PDF link"
+
+msgid "Automático"
+msgstr "Automatic"
+
+msgid "Claro"
+msgstr "Light"
+
+msgid "Escuro"
+msgstr "Dark"
+
+msgid "Exibir"
+msgstr "Show"
+
+msgid "Ocultar"
+msgstr "Hide"
+
+msgid "Baixar PNG"
+msgstr "Download PNG"
+
+msgid "Abrir / baixar SVG"
+msgstr "Open / download SVG"
+
+msgid "Copiar link de compartilhamento"
+msgstr "Copy sharing link"
+
+msgid "Imprimir QR Code"
+msgstr "Print QR code"
+
+msgid "Copiar shortcode do QR"
+msgstr "Copy QR shortcode"
+
+msgid "Selecionar PDF"
+msgstr "Select PDF"
+
+msgid "Usar PDF"
+msgstr "Use PDF"
+
+msgid "Selecione um PDF."
+msgstr "Select a PDF."
+
+msgid "Copie o link"
+msgstr "Copy the link"
+
+msgid "Copie o link:"
+msgstr "Copy the link:"
+
+msgid "Página "
+msgstr "Page "
