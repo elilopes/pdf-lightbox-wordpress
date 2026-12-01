@@ -771,3 +771,24 @@ msgstr "QR कोड सार्वजनिक PDF URL पर ले जात
 
 msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
 msgstr "नीचे दिया गया शॉर्टकोड पृष्ठों, पोस्ट, Gutenberg या Elementor में पेस्ट करें।"
+
+msgid "Chave configurada — informe outra para substituir"
+msgstr "कुंजी सेट है — बदलने के लिए दूसरी दर्ज करें"
+
+msgid "Shortcode:"
+msgstr "शॉर्टकोड:"
+
+msgid "Div HTML:"
+msgstr "HTML div:"
+
+msgid "O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site."
+msgstr "PDF सार्वजनिक रूप से उपलब्ध होना चाहिए और यदि यह किसी अन्य डोमेन पर होस्ट है, तो साइट डोमेन के लिए CORS की अनुमति होनी चाहिए।"
+
+msgid "Data"
+msgstr "तारीख"
+
+msgid "Não foi possível abrir este PDF. Verifique o endereço e as permissões."
+msgstr "यह PDF नहीं खुल सका। URL और अनुमतियाँ जांचें।"
+
+msgid "PDF inválido."
+msgstr "अमान्य PDF।"
