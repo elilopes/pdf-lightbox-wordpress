@@ -426,13 +426,29 @@ final class PSV_Core {
             'api_version' => 2,
             'editor_script' => 'psv-block',
             'render_callback' => function ($attributes) {
-                $url = isset($attributes['url']) ? PSV_Core::normalize_url($attributes['url']) : '';
-                $title = isset($attributes['title']) ? sanitize_text_field($attributes['title']) : 'Visualizar PDF';
-                return PSV_Core::instance()->shortcode(array('url' => $url, 'title' => $title));
+                $attributes = is_array($attributes) ? $attributes : array();
+                $attributes['id'] = isset($attributes['id']) ? absint($attributes['id']) : 0;
+                $attributes['url'] = isset($attributes['url']) ? PSV_Core::normalize_url($attributes['url']) : '';
+                $attributes['title'] = isset($attributes['title']) ? sanitize_text_field($attributes['title']) : __('Visualizar PDF', 'pdf-smart-viewer');
+                $attributes['button'] = isset($attributes['button']) && 'no' === $attributes['button'] ? 'no' : 'yes';
+                foreach (array('comments', 'download', 'ai', 'qrcode') as $feature) {
+                    $attributes[$feature] = isset($attributes[$feature]) && 'no' === $attributes[$feature] ? 'no' : 'yes';
+                }
+                $attributes['height'] = isset($attributes['height']) ? absint($attributes['height']) : 700;
+                $attributes['width'] = isset($attributes['width']) ? sanitize_text_field($attributes['width']) : '100%';
+                return PSV_Core::instance()->shortcode($attributes);
             },
             'attributes' => array(
+                'id' => array('type' => 'integer', 'default' => 0),
                 'url' => array('type' => 'string', 'default' => ''),
                 'title' => array('type' => 'string', 'default' => 'Visualizar PDF'),
+                'button' => array('type' => 'string', 'default' => 'yes'),
+                'comments' => array('type' => 'string', 'default' => 'yes'),
+                'download' => array('type' => 'string', 'default' => 'yes'),
+                'ai' => array('type' => 'string', 'default' => 'yes'),
+                'qrcode' => array('type' => 'string', 'default' => 'yes'),
+                'height' => array('type' => 'number', 'default' => 700),
+                'width' => array('type' => 'string', 'default' => '100%'),
             ),
         ));
     }
