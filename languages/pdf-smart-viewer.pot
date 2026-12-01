@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer 1.9.0\n"
+"Language: \\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Documentos, Shortcodes e QR Codes"
+msgstr ""
+
+msgid "Documentos e QR Codes"
+msgstr ""
+
+msgid "Acesso negado."
+msgstr ""
+
+msgid "Selecione um PDF válido."
+msgstr ""
+
+msgid "Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code."
+msgstr ""
+
+msgid "Configurações de áudio salvas."
+msgstr ""
+
+msgid "Configuração de voz para resumo em MP3"
+msgstr ""
+
+msgid "Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador."
+msgstr ""
+
+msgid "A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado."
+msgstr ""
+
+msgid "OpenAI Text-to-Speech API Key"
+msgstr ""
+
+msgid "Google Gemini Text-to-Speech API Key"
+msgstr ""
+
+msgid "Chave configurada — informe outra apenas para substituir"
+msgstr ""
+
+msgid "Cole sua chave OpenAI"
+msgstr ""
+
+msgid "Cole sua chave Gemini"
+msgstr ""
+
+msgid "Chave OpenAI configurada."
+msgstr ""
+
+msgid "Chave Gemini configurada."
+msgstr ""
+
+msgid "Remover esta chave"
+msgstr ""
+
+msgid "Provedor preferencial"
+msgstr ""
+
+msgid "Automático (OpenAI primeiro; Gemini como alternativa)"
+msgstr ""
+
+msgid "Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático."
+msgstr ""
+
+msgid "Salvar configurações de áudio"
+msgstr ""
+
+msgid "Situação do MP3:"
+msgstr ""
+
+msgid "Ativo — provedor selecionado: %s"
+msgstr ""
+
+msgid "Desativado — nenhuma chave TTS configurada."
+msgstr ""
+
+msgid "Configurações salvas."
+msgstr ""
+
+msgid "Selecionar documento PDF"
+msgstr ""
+
+msgid "Escolher na Biblioteca de Mídia"
+msgstr ""
+
+msgid "Nenhum PDF selecionado."
+msgstr ""
+
+msgid "Configurações do visualizador"
+msgstr ""
+
+msgid "Título"
+msgstr ""
+
+msgid "Dimensões"
+msgstr ""
+
+msgid "Largura"
+msgstr ""
+
+msgid "Altura"
+msgstr ""
+
+msgid "Modo de visualização"
+msgstr ""
+
+msgid "Tema e sumário"
+msgstr ""
+
+msgid "Tema"
+msgstr ""
+
+msgid "Sumário"
+msgstr ""
+
+msgid "Preferências armazenadas por documento. Tema e sumário ainda dependem de suporte correspondente no visualizador."
+msgstr ""
+
+msgid "QR Code"
+msgstr ""
+
+msgid "Tamanho da imagem"
+msgstr ""
+
+msgid "Ferramentas"
+msgstr ""
+
+msgid "Comentários"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Assistente de IA"
+msgstr ""
+
+msgid "Salvar configurações"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Copiar shortcode"
+msgstr ""
+
+msgid "Prévia"
+msgstr ""
+
+msgid "QR Code e compartilhamento"
+msgstr ""
+
+msgid "O QR Code aponta para a URL pública do PDF. O endereço é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr ""
+
+msgid "QR Code do documento"
+msgstr ""
+
+msgid "Inserir QR Code em páginas"
+msgstr ""
+
+msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
+msgstr ""
+
+msgid "Link público:"
+msgstr ""
+
+msgid "Documentos cadastrados"
+msgstr ""
+
+msgid "Documento"
+msgstr ""
+
+msgid "Ação"
+msgstr ""
+
+msgid "Gerenciar"
+msgstr ""
+
+msgid "Nenhum PDF encontrado."
+msgstr ""
+
