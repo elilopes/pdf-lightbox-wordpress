@@ -232,7 +232,7 @@
         const parsed = new URL(String(value || '').trim(), window.location.href);
 
         if (!['http:', 'https:'].includes(parsed.protocol)) {
-            throw new Error('Protocolo de PDF inválido.');
+            throw new Error(t("Protocolo de PDF inválido.")');
         }
 
         return parsed.href;
@@ -295,7 +295,7 @@
         openingModal.classList.add('is-open');
         document.body.classList.add('psv-lock');
         openingModal.querySelector('.psv-status').hidden = false;
-        openingModal.querySelector('.psv-status').textContent = 'Preparando documento…';
+        openingModal.querySelector('.psv-status').textContent = t("Preparando documento…")15485;
 
         let documentUrl;
 
@@ -311,7 +311,7 @@
             const modal = getModal();
             modal.classList.add('is-open');
             modal.querySelector('.psv-status').hidden = false;
-            modal.querySelector('.psv-status').textContent = 'Não foi possível preparar o endereço do PDF.';
+            modal.querySelector('.psv-status').textContent = t("Não foi possível preparar o endereço do PDF.")16033;
             return;
         }
 
@@ -337,7 +337,7 @@
         const commentsToggle = modal.querySelector('[data-a="comments"]');
         commentsPanel.hidden = true;
         commentsToggle.hidden = !data.comments;
-        commentsToggle.textContent = 'Comentários';
+        commentsToggle.textContent = t("Comentários")16999;
         commentsToggle.setAttribute('aria-expanded', 'false');
         commentPage = 1;
         commentTotalPages = 1;
@@ -367,7 +367,7 @@
         loadNote();
 
         if (!window.pdfjsLib) {
-            modal.querySelector('.psv-status').textContent = 'PDF.js não foi carregado.';
+            modal.querySelector('.psv-status').textContent = t("PDF.js não foi carregado.")18722;
             return;
         }
 
@@ -486,7 +486,7 @@
                 currentRender === renderId
             ) {
                 modal.querySelector('.psv-status').hidden = false;
-                modal.querySelector('.psv-status').textContent = 'Erro ao renderizar página.';
+                modal.querySelector('.psv-status').textContent = t("Erro ao renderizar página.")22637;
             }
         } finally {
             if (currentRender === renderId) {
@@ -685,7 +685,7 @@
         }
 
         writeStore('notes', notes);
-        panel.querySelector('span').textContent = 'Anotação salva neste navegador.';
+        panel.querySelector('span').textContent = t("Anotação salva neste navegador.")28922;
     }
 
     async function loadComments(expectedSession, requestedPage) {
@@ -693,7 +693,7 @@
         const list = modal.querySelector('.psv-comment-list');
         const pagination = modal.querySelector('.psv-comment-pagination');
         const pageToLoad = Math.max(1, Number(requestedPage) || 1);
-        list.textContent = 'Carregando comentários…';
+        list.textContent = t("Carregando comentários…")29297;
         pagination.hidden = true;
 
         try {
@@ -713,7 +713,7 @@
 
             const rows = result && Array.isArray(result.comments) ? result.comments : null;
             if (!rows) {
-                throw new Error('O WordPress retornou uma resposta inesperada ao carregar os comentários.');
+                throw new Error(t("O WordPress retornou uma resposta inesperada ao carregar os comentários.")');
             }
 
             commentPage = Number(result.page) || pageToLoad;
@@ -725,7 +725,7 @@
             });
 
             if (!roots.length) {
-                list.textContent = 'Nenhum comentário publicado nesta página.';
+                list.textContent = t("Nenhum comentário publicado nesta página.")30519;
             } else {
                 roots.forEach(function (row) {
                     const item = createElement('article', 'psv-comment');
@@ -776,7 +776,7 @@
             const previous = pagination.querySelector('[data-a="comments-prev"]');
             const next = pagination.querySelector('[data-a="comments-next"]');
             pagination.querySelector('span').textContent =
-                'Página ' + commentPage + ' de ' + commentTotalPages;
+                t("Página ")33339 + commentPage + ' de ' + commentTotalPages;
             previous.disabled = !result.has_previous;
             next.disabled = !result.has_more;
             pagination.hidden = commentTotalPages <= 1;
@@ -814,7 +814,7 @@
             if (!response.ok) {
                 return { message: 'O servidor retornou um erro HTTP ' + response.status + '.' };
             }
-            throw new Error('O WordPress retornou uma resposta inválida. Verifique a API REST.');
+            throw new Error(t("O WordPress retornou uma resposta inválida. Verifique a API REST.")');
         }
     }
 
@@ -874,7 +874,7 @@
         const result = await parseApiResponse(response);
 
         if (!response.ok || !result.nonce) {
-            throw new Error('Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente.');
+            throw new Error(t("Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente.")');
         }
 
         config.nonce = result.nonce;
@@ -912,7 +912,7 @@
         const currentSession = sessionId;
 
         if (!activeDocument) {
-            window.alert('Abra um documento antes de enviar comentários.');
+            window.alert(t("Abra um documento antes de enviar comentários.")');
             return;
         }
 
@@ -959,7 +959,7 @@
             return;
         }
 
-        output.textContent = 'Pesquisando…';
+        output.textContent = t("Pesquisando…")39689;
 
         const searchDocument = pdfDocument;
         const searchSession = sessionId;
@@ -1003,13 +1003,13 @@
                 };
                 pageNumber = candidatePage;
                 await renderPage();
-                output.textContent = 'Ocorrência encontrada na página ' + candidatePage + '.';
+                output.textContent = t("Ocorrência encontrada na página ")41355 + candidatePage + '.';
                 return;
             }
         }
 
         searchCursor = null;
-        output.textContent = 'Não há outras ocorrências. A busca será reiniciada na próxima tentativa.';
+        output.textContent = t("Não há outras ocorrências. A busca será reiniciada na próxima tentativa.")41520;
     }
 
     function escapeXml(value) {
@@ -1167,7 +1167,7 @@
 
     async function exportDocx() {
         if (!pdfDocument || !activeDocument) {
-            window.alert('Abra um PDF antes de exportar.');
+            window.alert(t("Abra um PDF antes de exportar.")');
             return;
         }
 
@@ -1175,7 +1175,7 @@
         const button = modal.querySelector('[data-a="docx"]');
         const originalLabel = button.textContent;
         button.disabled = true;
-        button.textContent = 'Preparando DOCX…';
+        button.textContent = t("Preparando DOCX…")49384;
 
         try {
             const sourceDocument = pdfDocument;
@@ -1184,7 +1184,7 @@
 
             for (let number = 1; number <= sourceDocument.numPages; number += 1) {
                 if (sourceSession !== sessionId || sourceDocument !== pdfDocument) {
-                    throw new Error('A exportação foi interrompida porque o documento foi fechado.');
+                    throw new Error(t("A exportação foi interrompida porque o documento foi fechado.")');
                 }
 
                 const page = await sourceDocument.getPage(number);
@@ -1283,12 +1283,12 @@
             };
             buildLevel(outlineItems, container);
         } catch (error) {
-            container.textContent = 'Não foi possível carregar o sumário deste PDF.';
+            container.textContent = t("Não foi possível carregar o sumário deste PDF.")54768;
         }
     }
 
     async function extractDocumentText(maxCharacters) {
-        if (!pdfDocument) throw new Error('Nenhum PDF está aberto.');
+        if (!pdfDocument) throw new Error(t("Nenhum PDF está aberto.")');
         const chunks = [];
         let total = 0;
         for (let page = 1; page <= pdfDocument.numPages && total < maxCharacters; page += 1) {
@@ -1299,7 +1299,7 @@
             chunks.push('Página ' + page + ': ' + text.slice(0, remaining));
             total += Math.min(text.length, remaining);
         }
-        if (!total) throw new Error('Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR.');
+        if (!total) throw new Error(t("Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR.")');
         return chunks.join('\n\n');
     }
 
@@ -1314,7 +1314,7 @@
             audioControls.hidden = true;
         }
         panel.hidden = false;
-        output.textContent = 'Lendo o documento e preparando a resposta…';
+        output.textContent = t("Lendo o documento e preparando a resposta…")56180;
         try {
             const text = await extractDocumentText(24000);
             const response = await fetch(config.restUrl + 'ai', {
@@ -1325,7 +1325,7 @@
             const result = await parseApiResponse(response);
             if (response.status === 403) {
                 await refreshRestNonce();
-                throw new Error('O código de segurança foi atualizado. Clique novamente para repetir a solicitação.');
+                throw new Error(t("O código de segurança foi atualizado. Clique novamente para repetir a solicitação.")');
             }
             if (!response.ok) throw new Error(apiErrorMessage(response.status, result));
             if (currentSession === sessionId) {
@@ -1355,16 +1355,16 @@
         const currentSession = sessionId;
 
         if (!config.mp3Enabled) {
-            status.textContent = 'Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS.';
+            status.textContent = t("Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS.")58496;
             return;
         }
         if (!text) {
-            status.textContent = 'Gere primeiro o resumo do documento.';
+            status.textContent = t("Gere primeiro o resumo do documento.")58682;
             return;
         }
 
         button.disabled = true;
-        status.textContent = 'Gerando arquivo MP3…';
+        status.textContent = t("Gerando arquivo MP3…")58814;
         try {
             let response = await fetch(config.restUrl + 'ai-audio', {
                 method: 'POST',
@@ -1405,7 +1405,7 @@
             link.click();
             link.remove();
             window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 60000);
-            status.textContent = 'MP3 gerado. O download foi iniciado.';
+            status.textContent = t("MP3 gerado. O download foi iniciado.")60869;
         } catch (error) {
             if (currentSession === sessionId) {
                 status.textContent = error.message || 'Não foi possível gerar o arquivo MP3.';
@@ -1420,7 +1420,7 @@
         const output = modal.querySelector('.psv-ai-answer');
         const text = output.textContent.trim();
         if (!text || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-            modal.querySelector('.psv-ai-audio-status').textContent = 'Não foi possível reproduzir o resumo neste navegador.';
+            modal.querySelector('.psv-ai-audio-status').textContent = t("Não foi possível reproduzir o resumo neste navegador.")61508;
             return;
         }
 
@@ -1432,17 +1432,17 @@
         utterance.onstart = function () {
             modal.querySelector('[data-a="ai-audio-play"]').disabled = true;
             modal.querySelector('[data-a="ai-audio-stop"]').disabled = false;
-            modal.querySelector('.psv-ai-audio-status').textContent = 'Reproduzindo resumo em áudio…';
+            modal.querySelector('.psv-ai-audio-status').textContent = t("Reproduzindo resumo em áudio…")62044;
         };
         utterance.onend = function () {
             modal.querySelector('[data-a="ai-audio-play"]').disabled = false;
             modal.querySelector('[data-a="ai-audio-stop"]').disabled = true;
-            modal.querySelector('.psv-ai-audio-status').textContent = 'Reprodução concluída.';
+            modal.querySelector('.psv-ai-audio-status').textContent = t("Reprodução concluída.")62353;
         };
         utterance.onerror = function () {
             modal.querySelector('[data-a="ai-audio-play"]').disabled = false;
             modal.querySelector('[data-a="ai-audio-stop"]').disabled = true;
-            modal.querySelector('.psv-ai-audio-status').textContent = 'O navegador não conseguiu reproduzir o áudio.';
+            modal.querySelector('.psv-ai-audio-status').textContent = t("O navegador não conseguiu reproduzir o áudio.")62656;
         };
         window.speechSynthesis.speak(utterance);
     }
@@ -1572,7 +1572,7 @@
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(shareUrl.href)
                         .then(function () {
-                            window.alert('Link da página copiado.');
+                            window.alert(t("Link da página copiado.")');
                         })
                         .catch(function () {
                             window.prompt('Copie o link:', shareUrl.href);
@@ -1678,7 +1678,7 @@
             script.dataset.psvGoogleIdentity = '1';
             script.onload = resolve;
             script.onerror = function () {
-                reject(new Error('Não foi possível carregar a autenticação do Google.'));
+                reject(new Error(t("Não foi possível carregar a autenticação do Google.")'));
             };
             document.head.appendChild(script);
         });
@@ -1686,7 +1686,7 @@
 
     async function saveToDrive() {
         if (!config.googleClientId) {
-            window.alert('Configure o Client ID do Google no painel.');
+            window.alert(t("Configure o Client ID do Google no painel.")');
             return;
         }
 
@@ -1696,7 +1696,7 @@
         try {
             await loadGoogleIdentity();
             if (!window.google?.accounts?.oauth2) {
-                throw new Error('O serviço de autenticação do Google não está disponível.');
+                throw new Error(t("O serviço de autenticação do Google não está disponível.")');
             }
 
             const tokenClient = window.google.accounts.oauth2.initTokenClient({
@@ -1706,7 +1706,7 @@
                 callback: async function (tokenResponse) {
                     if (tokenResponse.error || currentSession !== sessionId) {
                         if (tokenResponse.error) {
-                            window.alert('Autorização Google não concluída.');
+                            window.alert(t("Autorização Google não concluída.")');
                         }
                         return;
                     }
@@ -1714,7 +1714,7 @@
                     try {
                         const response = await fetch(documentToSave.url);
                         if (!response.ok) {
-                            throw new Error('PDF indisponível ou bloqueado por CORS.');
+                            throw new Error(t("PDF indisponível ou bloqueado por CORS.")');
                         }
 
                         const blob = await response.blob();
@@ -1752,7 +1752,7 @@
                         }
 
                         if (currentSession === sessionId) {
-                            window.alert('Documento salvo no Google Drive.');
+                            window.alert(t("Documento salvo no Google Drive.")');
                         }
                     } catch (error) {
                         if (currentSession === sessionId) {
