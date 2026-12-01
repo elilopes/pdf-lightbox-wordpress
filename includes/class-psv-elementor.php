@@ -47,7 +47,7 @@ class PSV_Elementor {
                 $this->add_control('title', array(
                     'label' => esc_html__('Texto do botão', 'pdf-smart-viewer'),
                     'type' => \Elementor\Controls_Manager::TEXT,
-                    'default' => 'Visualizar PDF',
+                    'default' => esc_html__('Visualizar PDF', 'pdf-smart-viewer'),
                 ));
                 $this->end_controls_section();
             }
@@ -55,7 +55,7 @@ class PSV_Elementor {
             protected function render() {
                 $settings = $this->get_settings_for_display();
                 $url = isset($settings['url']) ? PSV_Core::normalize_url($settings['url']) : '';
-                $title = isset($settings['title']) ? sanitize_text_field($settings['title']) : 'Visualizar PDF';
+                $title = isset($settings['title']) ? sanitize_text_field($settings['title']) : esc_html__('Visualizar PDF', 'pdf-smart-viewer');
                 echo PSV_Core::instance()->shortcode(array('url' => $url, 'title' => $title));
             }
         });
