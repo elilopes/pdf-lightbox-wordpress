@@ -663,3 +663,69 @@ msgstr "Статус модерации"
 
 msgid "Date"
 msgstr "Дата"
+
+msgid "Visualizar PDF"
+msgstr "PDF देखें"
+
+msgid "Configurações"
+msgstr "सेटिंग्स"
+
+msgid "Configure a URL do PDF."
+msgstr "PDF URL कॉन्फ़िगर करें।"
+
+msgid "Botão:"
+msgstr "बटन:"
+
+msgid "Lightbox"
+msgstr "लाइटबॉक्स"
+
+msgid "Link para PDF"
+msgstr "PDF लिंक"
+
+msgid "Automático"
+msgstr "स्वचालित"
+
+msgid "Claro"
+msgstr "हल्का"
+
+msgid "Escuro"
+msgstr "गहरा"
+
+msgid "Exibir"
+msgstr "दिखाएं"
+
+msgid "Ocultar"
+msgstr "छिपाएं"
+
+msgid "Baixar PNG"
+msgstr "PNG डाउनलोड करें"
+
+msgid "Abrir / baixar SVG"
+msgstr "SVG खोलें / डाउनलोड करें"
+
+msgid "Copiar link de compartilhamento"
+msgstr "साझा करने का लिंक कॉपी करें"
+
+msgid "Imprimir QR Code"
+msgstr "QR कोड प्रिंट करें"
+
+msgid "Copiar shortcode do QR"
+msgstr "QR शॉर्टकोड कॉपी करें"
+
+msgid "Selecionar PDF"
+msgstr "PDF चुनें"
+
+msgid "Usar PDF"
+msgstr "PDF उपयोग करें"
+
+msgid "Selecione um PDF."
+msgstr "PDF चुनें।"
+
+msgid "Copie o link"
+msgstr "लिंक कॉपी करें"
+
+msgid "Copie o link:"
+msgstr "लिंक कॉपी करें:"
+
+msgid "Página "
+msgstr "पृष्ठ "
