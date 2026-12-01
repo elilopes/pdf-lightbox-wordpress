@@ -174,3 +174,303 @@ msgstr "प्रबंधित करें"
 msgid "Nenhum PDF encontrado."
 msgstr "कोई PDF नहीं मिला।"
 
+
+msgid "Visualizador PDF"
+msgstr "PDF व्यूअर"
+
+msgid "Documento PDF"
+msgstr "PDF दस्तावेज़"
+
+msgid "Página anterior"
+msgstr "पिछला पृष्ठ"
+
+msgid "Próxima página"
+msgstr "अगला पृष्ठ"
+
+msgid "Diminuir zoom"
+msgstr "ज़ूम कम करें"
+
+msgid "Aumentar zoom"
+msgstr "ज़ूम बढ़ाएं"
+
+msgid "Ajustar"
+msgstr "По размеру"
+
+msgid "Buscar"
+msgstr "खोजें"
+
+msgid "Favoritar"
+msgstr "बुकमार्क करें"
+
+msgid "Anotação"
+msgstr "नोट"
+
+msgid "Compartilhar página"
+msgstr "पृष्ठ साझा करें"
+
+msgid "Abrir PDF"
+msgstr "PDF खोलें"
+
+msgid "Baixar"
+msgstr "डाउनलोड"
+
+msgid "Exportar DOCX"
+msgstr "DOCX निर्यात करें"
+
+msgid "Modo escuro"
+msgstr "डार्क मोड"
+
+msgid "Contraste"
+msgstr "कंट्रास्ट"
+
+msgid "Modo de leitura"
+msgstr "रीडिंग मोड"
+
+msgid "Resumir com IA"
+msgstr "AI से सारांश बनाएं"
+
+msgid "Perguntar à IA"
+msgstr "AI से पूछें"
+
+msgid "Explicar termo"
+msgstr "शब्द समझाएं"
+
+msgid "Tela cheia"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "Fechar"
+msgstr "बंद करें"
+
+msgid "Pesquisar no PDF"
+msgstr "PDF में खोजें"
+
+msgid "Próxima ocorrência"
+msgstr "अगली मिलान"
+
+msgid "Páginas"
+msgstr "पृष्ठ"
+
+msgid "Sumário do documento"
+msgstr "दस्तावेज़ की विषय-सूची"
+
+msgid "Verificando marcadores…"
+msgstr "बुकमार्क जाँचे जा रहे हैं…"
+
+msgid "Favoritos pessoais"
+msgstr "व्यक्तिगत बुकमार्क"
+
+msgid "Carregando PDF…"
+msgstr "PDF लोड हो रहा है…"
+
+msgid "Anterior"
+msgstr "पिछला"
+
+msgid "Próxima"
+msgstr "अगला"
+
+msgid "Respondendo a"
+msgstr "के जवाब में"
+
+msgid "Cancelar"
+msgstr "रद्द करें"
+
+msgid "Nome"
+msgstr "नाम"
+
+msgid "E-mail"
+msgstr "ईमेल"
+
+msgid "Comentário"
+msgstr "टिप्पणी"
+
+msgid "Enviar comentário"
+msgstr "टिप्पणी भेजें"
+
+msgid "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+msgstr "टिप्पणियाँ और जवाब समीक्षा के बाद दिखाई देंगे। आपका ईमेल प्रकाशित नहीं किया जाएगा।"
+
+msgid "Assistente do documento"
+msgstr "दस्तावेज़ सहायक"
+
+msgid "Fechar assistente"
+msgstr "सहायक बंद करें"
+
+msgid "Pergunta ou termo para explicar"
+msgstr "समझाने के लिए प्रश्न या शब्द"
+
+msgid "Enviar pergunta"
+msgstr "प्रश्न भेजें"
+
+msgid "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+msgstr "उत्तर तैयार करने के लिए PDF का पाठ व्यवस्थापक द्वारा कॉन्फ़िगर की गई AI सेवा को भेजा जाएगा।"
+
+msgid "Ouvir resumo"
+msgstr "सारांश सुनें"
+
+msgid "Parar áudio"
+msgstr "ऑडियो रोकें"
+
+msgid "Baixar resumo em MP3"
+msgstr "सारांश MP3 में डाउनलोड करें"
+
+msgid "QR Code para acessar este documento"
+msgstr "इस दस्तावेज़ तक पहुंचने के लिए QR कोड"
+
+msgid "Fechar QR Code"
+msgstr "QR कोड बंद करें"
+
+msgid "QR Code de acesso ao documento"
+msgstr "दस्तावेज़ तक पहुंच का QR कोड"
+
+msgid "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+msgstr "QR कोड एक बाहरी सेवा द्वारा बनाया जाता है। दस्तावेज़ का पता उस सेवा को भेजा जाएगा।"
+
+msgid "Abrir imagem do QR Code para salvar"
+msgstr "QR कोड छवि सहेजने के लिए खोलें"
+
+msgid "Anotação particular desta página"
+msgstr "इस पृष्ठ के लिए निजी नोट"
+
+msgid "Salvar anotação"
+msgstr "नोट सहेजें"
+
+msgid "Protocolo de PDF inválido."
+msgstr "अमान्य PDF प्रोटोकॉल।"
+
+msgid "Preparando documento…"
+msgstr "दस्तावेज़ तैयार हो रहा है…"
+
+msgid "Não foi possível preparar o endereço do PDF."
+msgstr "PDF पता तैयार नहीं किया जा सका।"
+
+msgid "PDF.js não foi carregado."
+msgstr "PDF.js लोड नहीं हो सका।"
+
+msgid "Erro ao abrir PDF."
+msgstr "PDF खोलने में त्रुटि।"
+
+msgid "Erro ao renderizar página."
+msgstr "पृष्ठ रेंडर करने में त्रुटि।"
+
+msgid "Anotação salva neste navegador."
+msgstr "नोट इस ब्राउज़र में सहेजा गया।"
+
+msgid "Carregando comentários…"
+msgstr "टिप्पणियाँ लोड हो रही हैं…"
+
+msgid "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+msgstr "टिप्पणियाँ लोड करते समय WordPress ने अप्रत्याशित प्रतिक्रिया दी।"
+
+msgid "Nenhum comentário publicado nesta página."
+msgstr "इस पृष्ठ पर कोई टिप्पणी प्रकाशित नहीं हुई है।"
+
+msgid "O WordPress retornou uma resposta inválida. Verifique a API REST."
+msgstr "WordPress ने अमान्य प्रतिक्रिया दी। REST API जांचें।"
+
+msgid "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+msgstr "सुरक्षा टोकन रीफ़्रेश नहीं किया जा सका। कनेक्शन जांचें और फिर प्रयास करें।"
+
+msgid "Abra um documento antes de enviar comentários."
+msgstr "टिप्पणी भेजने से पहले दस्तावेज़ खोलें।"
+
+msgid "Comentário enviado para moderação."
+msgstr "टिप्पणी समीक्षा के लिए भेज दी गई है।"
+
+msgid "Pesquisando…"
+msgstr "खोज रहे हैं…"
+
+msgid "Ocorrência encontrada na página "
+msgstr "पृष्ठ पर मिलान मिला "
+
+msgid "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+msgstr "और कोई मिलान नहीं है। अगली कोशिश में खोज फिर से शुरू होगी।"
+
+msgid "Abra um PDF antes de exportar."
+msgstr "निर्यात करने से पहले PDF खोलें।"
+
+msgid "Preparando DOCX…"
+msgstr "DOCX तैयार हो रहा है…"
+
+msgid "A exportação foi interrompida porque o documento foi fechado."
+msgstr "दस्तावेज़ बंद होने के कारण निर्यात रोक दिया गया।"
+
+msgid "Não foi possível exportar o PDF para DOCX."
+msgstr "PDF को DOCX में निर्यात नहीं किया जा सका।"
+
+msgid "Este PDF não possui marcadores internos."
+msgstr "इस PDF में अंतर्निहित बुकमार्क नहीं हैं।"
+
+msgid "Seção sem título"
+msgstr "बिना शीर्षक वाला अनुभाग"
+
+msgid "Não foi possível abrir este marcador."
+msgstr "यह बुकमार्क नहीं खोला जा सका।"
+
+msgid "Não foi possível carregar o sumário deste PDF."
+msgstr "इस PDF की विषय-सूची लोड नहीं हो सकी।"
+
+msgid "Nenhum PDF está aberto."
+msgstr "कोई PDF खुला नहीं है।"
+
+msgid "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+msgstr "पाठ निकाला नहीं जा सका। स्कैन किए गए PDF के लिए OCR की आवश्यकता हो सकती है।"
+
+msgid "Lendo o documento e preparando a resposta…"
+msgstr "दस्तावेज़ पढ़कर उत्तर तैयार किया जा रहा है…"
+
+msgid "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+msgstr "सुरक्षा टोकन अपडेट किया गया। अनुरोध दोहराने के लिए फिर क्लिक करें।"
+
+msgid "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+msgstr "MP3 डाउनलोड बंद है। व्यवस्थापक को OpenAI TTS या Gemini TTS कुंजी कॉन्फ़िगर करनी होगी।"
+
+msgid "Gere primeiro o resumo do documento."
+msgstr "पहले दस्तावेज़ का सारांश बनाएं।"
+
+msgid "Gerando arquivo MP3…"
+msgstr "MP3 फ़ाइल बनाई जा रही है…"
+
+msgid "MP3 gerado. O download foi iniciado."
+msgstr "MP3 तैयार है। डाउनलोड शुरू हो गया है।"
+
+msgid "Não foi possível reproduzir o resumo neste navegador."
+msgstr "इस ब्राउज़र में सारांश नहीं चलाया जा सका।"
+
+msgid "Reproduzindo resumo em áudio…"
+msgstr "ऑडियो सारांश चल रहा है…"
+
+msgid "Reprodução concluída."
+msgstr "प्लेबैक पूरा हुआ।"
+
+msgid "O navegador não conseguiu reproduzir o áudio."
+msgstr "ब्राउज़र ऑडियो नहीं चला सका।"
+
+msgid "Não foi possível carregar a autenticação do Google."
+msgstr "Google प्रमाणीकरण लोड नहीं हो सका।"
+
+msgid "Configure o Client ID do Google no painel."
+msgstr "डैशबोर्ड में Google Client ID कॉन्फ़िगर करें।"
+
+msgid "O serviço de autenticação do Google não está disponível."
+msgstr "Google प्रमाणीकरण सेवा उपलब्ध नहीं है।"
+
+msgid "Autorização Google não concluída."
+msgstr "Google प्राधिकरण पूरा नहीं हुआ।"
+
+msgid "PDF indisponível ou bloqueado por CORS."
+msgstr "PDF उपलब्ध नहीं है या CORS द्वारा अवरुद्ध है।"
+
+msgid "Falha ao enviar."
+msgstr "भेजने में विफल।"
+
+msgid "Documento salvo no Google Drive."
+msgstr "दस्तावेज़ Google Drive में सहेजा गया।"
+
+msgid "Não foi possível iniciar a integração com o Google Drive."
+msgstr "Google Drive एकीकरण शुरू नहीं किया जा सका।"
+
+msgid "Link da página copiado."
+msgstr "पृष्ठ लिंक कॉपी किया गया।"
+
+msgid "Digite sua pergunta sobre o documento…"
+msgstr "दस्तावेज़ के बारे में अपना प्रश्न लिखें…"
