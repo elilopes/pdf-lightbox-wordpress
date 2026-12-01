@@ -56,14 +56,14 @@
                     <div class="psv-tools">
                         <button type="button" data-a="prev" aria-label="${t("Página anterior")}">‹</button>
                         <span class="psv-page-label">1 / 1</span>
-                        <button type="button" data-a="next" aria-label="${t("${t("Próxima")} página")}">›</button>
+                        <button type="button" data-a="next" aria-label="${t("Próxima página")}">›</button>
                         <button type="button" data-a="minus" aria-label="${t("Diminuir zoom")}">−</button>
                         <button type="button" data-a="plus" aria-label="${t("Aumentar zoom")}">+</button>
                         <button type="button" data-a="fit">${t("Ajustar")}</button>
                         <button type="button" data-a="rotate">↻</button>
                         <button type="button" data-a="outline" aria-expanded="true">${t("Sumário")}</button>
                         <button type="button" data-a="search">${t("Buscar")}</button>
-                        <button type="button" data-a="comments" aria-expanded="false">${t("${t("Comentário")}s")}</button>
+                        <button type="button" data-a="comments" aria-expanded="false">${t("Comentários")}</button>
                         <button type="button" data-a="bookmark">☆ ${t("Favoritar")}</button>
                         <button type="button" data-a="note">${t("Anotação")}</button>
                         <button type="button" data-a="share">${t("Compartilhar página")}</button>
@@ -85,7 +85,7 @@
 
                 <div class="psv-searchbar" hidden>
                     <input type="search" placeholder="${t("Pesquisar no PDF")}" aria-label="${t("Pesquisar no PDF")}">
-                    <button type="button" data-a="find">${t("${t("Próxima")} ocorrência")}</button>
+                    <button type="button" data-a="find">${t("Próxima ocorrência")}</button>
                     <span aria-live="polite"></span>
                 </div>
 
@@ -93,7 +93,7 @@
                     <aside class="psv-sidebar">
                         <h3>${t("Páginas")}</h3>
                         <div class="psv-thumbs"></div>
-                        <h3>${t("Sumário")} do documento</h3>
+                        <h3>${t("Sumário do documento")}</h3>
                         <nav class="psv-outline" aria-label="${t("Sumário")} do documento"><p>${t("Verificando marcadores…")}</p></nav>
                         <h3>${t("Favoritos pessoais")}</h3>
                         <div class="psv-bookmarks"></div>
@@ -128,7 +128,7 @@
                 </div>
 
                 <section class="psv-ai-panel" hidden aria-label="${t("Assistente de IA")}">
-                    <div class="psv-ai-heading"><strong>${t("Assistente do documento")}</strong><button type="button" data-a="ai-close" aria-label="${t("Fechar")} assistente">×</button></div>
+                    <div class="psv-ai-heading"><strong>${t("Assistente do documento")}</strong><button type="button" data-a="ai-close" aria-label="${t("Fechar assistente")}">×</button></div>
                     <label for="psv-ai-question">${t("Pergunta ou termo para explicar")}</label>
                     <textarea id="psv-ai-question" rows="2" maxlength="1000"></textarea>
                     <button type="button" data-a="ai-submit">${t("Enviar pergunta")}</button>
@@ -137,20 +137,20 @@
                     <div class="psv-ai-audio" hidden>
                         <button type="button" data-a="ai-audio-play">▶ ${t("Ouvir resumo")}</button>
                         <button type="button" data-a="ai-audio-stop" disabled>■ ${t("Parar áudio")}</button>
-                        <button type="button" data-a="ai-audio-download" ${config.mp3Enabled ? '' : 'hidden'}>⬇ ${t("Baixar")} resumo em MP3</button>
+                        <button type="button" data-a="ai-audio-download" ${config.mp3Enabled ? '' : 'hidden'}>⬇ ${t("Baixar resumo em MP3")}</button>
                         <span class="psv-ai-audio-status" role="status" aria-live="polite"></span>
                     </div>
                 </section>
 
                 <section class="psv-qr-panel" hidden aria-label="${t("QR Code do documento")}">
-                    <div class="psv-ai-heading"><strong>${t("QR Code para acessar este documento")}</strong><button type="button" data-a="qr-close" aria-label="${t("Fechar")} QR Code">×</button></div>
+                    <div class="psv-ai-heading"><strong>${t("QR Code para acessar este documento")}</strong><button type="button" data-a="qr-close" aria-label="${t("Fechar QR Code")}">×</button></div>
                     <img class="psv-qr-image" alt="${t("QR Code de acesso ao documento")}" width="220" height="220">
                     <p>${t("O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço.")}</p>
                     <a class="psv-qr-open" target="_blank" rel="noopener noreferrer">${t("Abrir imagem do QR Code para salvar")}</a>
                 </section>
 
                 <div class="psv-note-panel" hidden>
-                    <label>${t("Anotação")} particular desta página<textarea></textarea></label>
+                    <label>${t("Anotação particular desta página")}<textarea></textarea></label>
                     <button type="button" data-a="save-note">${t("Salvar anotação")}</button>
                     <span aria-live="polite"></span>
                 </div>
