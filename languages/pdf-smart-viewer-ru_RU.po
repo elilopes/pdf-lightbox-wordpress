@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.12.0\n"
 "Language: ru_RU\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -792,3 +792,66 @@ msgstr "Не удалось открыть этот PDF. Проверьте ад
 
 msgid "PDF inválido."
 msgstr "Недействительный PDF."
+
+msgid "PDF selecionado na biblioteca de mídia."
+msgstr "PDF выбран из медиатеки."
+
+msgid "Trocar PDF"
+msgstr "Изменить PDF"
+
+msgid "Remover PDF"
+msgstr "Удалить PDF"
+
+msgid "URL do PDF (alternativa)"
+msgstr "URL PDF (альтернатива)"
+
+msgid "Use um endereço público se o PDF não estiver na biblioteca de mídia."
+msgstr "Укажите общедоступный URL, если PDF отсутствует в медиатеке."
+
+msgid "Texto do botão ou link"
+msgstr "Текст кнопки или ссылки"
+
+msgid "Apresentação"
+msgstr "Отображение"
+
+msgid "Botão de abertura"
+msgstr "Кнопка открытия"
+
+msgid "Link de texto"
+msgstr "Текстовая ссылка"
+
+msgid "Recursos do visualizador"
+msgstr "Функции просмотрщика"
+
+msgid "Comentários e respostas"
+msgstr "Комментарии и ответы"
+
+msgid "Permitir download"
+msgstr "Разрешить скачивание"
+
+msgid "Assistente de IA (resumo e perguntas)"
+msgstr "ИИ-помощник (краткое содержание и вопросы)"
+
+msgid "Exibir QR Code"
+msgstr "Показывать QR-код"
+
+msgid "Altura do visualizador (px)"
+msgstr "Высота просмотрщика (пикс.)"
+
+msgid "Largura total"
+msgstr "На всю ширину"
+
+msgid "Documento configurado. As opções serão aplicadas na visualização da página."
+msgstr "Документ настроен. Эти параметры будут применены при просмотре страницы."
+
+msgid "Selecione um PDF ou informe uma URL nas configurações do bloco."
+msgstr "Выберите PDF или укажите URL в настройках блока."
+
+msgid "Exibição:"
+msgstr "Отображение:"
+
+msgid "Botão"
+msgstr "Кнопка"
+
+msgid "Link"
+msgstr "Ссылка"
