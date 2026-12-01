@@ -146,6 +146,7 @@ final class PSV_Core {
             'strings' => array(
                 'loading' => __('Carregando PDF…', 'pdf-smart-viewer'),
                 'loadError' => __('Não foi possível abrir este PDF. Verifique o endereço e as permissões.', 'pdf-smart-viewer'),
+                'Página ' => __('Página ', 'pdf-smart-viewer'),
                 "Visualizador PDF" => __("Visualizador PDF", 'pdf-smart-viewer'),
                 "Documento PDF" => __("Documento PDF", 'pdf-smart-viewer'),
                 "Página anterior" => __("Página anterior", 'pdf-smart-viewer'),
