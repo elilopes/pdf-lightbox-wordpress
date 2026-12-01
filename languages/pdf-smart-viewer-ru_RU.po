@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer 1.9.0\\n"
+"Language: ru_RU\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Documentos, Shortcodes e QR Codes"
+msgstr "Документы, шорткоды и QR-коды"
+
+msgid "Documentos e QR Codes"
+msgstr "Документы и QR-коды"
+
+msgid "Acesso negado."
+msgstr "Доступ запрещён."
+
+msgid "Selecione um PDF válido."
+msgstr "Выберите действительный PDF-файл."
+
+msgid "Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code."
+msgstr "Настраивайте PDF-документы, создавайте шорткоды и предоставляйте доступ с помощью QR-кодов."
+
+msgid "Configurações de áudio salvas."
+msgstr "Настройки аудио сохранены."
+
+msgid "Configuração de voz para resumo em MP3"
+msgstr "Настройки озвучивания краткого содержания в MP3"
+
+msgid "Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador."
+msgstr "Укажите ключ API OpenAI Text-to-Speech или Gemini Text-to-Speech. Ключ хранится только на сервере и никогда не передаётся браузеру."
+
+msgid "A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado."
+msgstr "Для создания MP3-аудио Gemini используется FFmpeg. На сервере/сайте должна быть включена функция `proc_open` и установлен FFmpeg с `libmp3lame`."
+
+msgid "OpenAI Text-to-Speech API Key"
+msgstr "Ключ API OpenAI Text-to-Speech"
+
+msgid "Google Gemini Text-to-Speech API Key"
+msgstr "Ключ API Google Gemini Text-to-Speech"
+
+msgid "Chave configurada — informe outra apenas para substituir"
+msgstr "Ключ настроен — введите новый только для замены"
+
+msgid "Cole sua chave OpenAI"
+msgstr "Вставьте ключ OpenAI"
+
+msgid "Cole sua chave Gemini"
+msgstr "Вставьте ключ Gemini"
+
+msgid "Chave OpenAI configurada."
+msgstr "Ключ OpenAI настроен."
+
+msgid "Chave Gemini configurada."
+msgstr "Ключ Gemini настроен."
+
+msgid "Remover esta chave"
+msgstr "Удалить этот ключ"
+
+msgid "Provedor preferencial"
+msgstr "Предпочтительный провайдер"
+
+msgid "Automático (OpenAI primeiro; Gemini como alternativa)"
+msgstr "Автоматически (сначала OpenAI; Gemini как резервный вариант)"
+
+msgid "Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático."
+msgstr "Если настроен только один ключ, он будет использоваться автоматически. Если настроены оба ключа, выберите провайдера или оставьте автоматический режим."
+
+msgid "Salvar configurações de áudio"
+msgstr "Сохранить настройки аудио"
+
+msgid "Situação do MP3:"
+msgstr "Статус MP3:"
+
+msgid "Ativo — provedor selecionado: %s"
+msgstr "Активно — выбранный провайдер: %s"
+
+msgid "Desativado — nenhuma chave TTS configurada."
+msgstr "Отключено — ключ TTS не настроен."
+
+msgid "Configurações salvas."
+msgstr "Настройки сохранены."
+
+msgid "Selecionar documento PDF"
+msgstr "Выбрать PDF-документ"
+
+msgid "Escolher na Biblioteca de Mídia"
+msgstr "Выбрать в медиатеке"
+
+msgid "Nenhum PDF selecionado."
+msgstr "PDF не выбран."
+
+msgid "Configurações do visualizador"
+msgstr "Настройки просмотрщика"
+
+msgid "Título"
+msgstr "Заголовок"
+
+msgid "Dimensões"
+msgstr "Размеры"
+
+msgid "Largura"
+msgstr "Ширина"
+
+msgid "Altura"
+msgstr "Высота"
+
+msgid "Modo de visualização"
+msgstr "Режим отображения"
+
+msgid "Tema e sumário"
+msgstr "Тема и содержание"
+
+msgid "Tema"
+msgstr "Тема"
+
+msgid "Sumário"
+msgstr "Содержание"
+
+msgid "QR Code"
+msgstr "QR-код"
+
+msgid "Tamanho da imagem"
+msgstr "Размер изображения"
+
+msgid "Ferramentas"
+msgstr "Инструменты"
+
+msgid "Comentários"
+msgstr "Комментарии"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Assistente de IA"
+msgstr "ИИ-помощник"
+
+msgid "Salvar configurações"
+msgstr "Сохранить настройки"
+
+msgid "Shortcode"
+msgstr "Шорткод"
+
+msgid "Copiar shortcode"
+msgstr "Копировать шорткод"
+
+msgid "Prévia"
+msgstr "Предпросмотр"
+
+msgid "QR Code e compartilhamento"
+msgstr "QR-код и общий доступ"
+
+msgid "QR Code do documento"
+msgstr "QR-код документа"
+
+msgid "Inserir QR Code em páginas"
+msgstr "Добавить QR-код на страницы"
+
+msgid "Link público:"
+msgstr "Публичная ссылка:"
+
+msgid "Documentos cadastrados"
+msgstr "Добавленные документы"
+
+msgid "Documento"
+msgstr "Документ"
+
+msgid "Ação"
+msgstr "Действие"
+
+msgid "Gerenciar"
+msgstr "Управление"
+
+msgid "Nenhum PDF encontrado."
+msgstr "PDF-файлы не найдены."
+
