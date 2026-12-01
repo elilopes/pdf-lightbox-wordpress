@@ -5,9 +5,10 @@
     const InspectorControls = blockEditor.InspectorControls;
     const PanelBody = components.PanelBody;
     const TextControl = components.TextControl;
+    const __ = window.wp.i18n.__;
 
     blocks.registerBlockType('pdf-smart-viewer/viewer', {
-        title: 'PDF Smart Viewer',
+        title: __('PDF Smart Viewer', 'pdf-smart-viewer'),
         icon: 'media-document',
         category: 'widgets',
 
@@ -18,7 +19,7 @@
             },
             title: {
                 type: 'string',
-                default: 'Visualizar PDF'
+                default: __('Visualizar PDF', 'pdf-smart-viewer')
             }
         },
 
@@ -34,9 +35,9 @@
                     {},
                     createElement(
                         PanelBody,
-                        { title: 'Configurações', initialOpen: true },
+                        { title: __('Configurações', 'pdf-smart-viewer'), initialOpen: true },
                         createElement(TextControl, {
-                            label: 'URL do PDF',
+                            label: __('URL do PDF', 'pdf-smart-viewer'),
                             type: 'url',
                             value: url,
                             onChange: function (value) {
@@ -44,7 +45,7 @@
                             }
                         }),
                         createElement(TextControl, {
-                            label: 'Texto do botão',
+                            label: __('Texto do botão', 'pdf-smart-viewer'),
                             value: title,
                             onChange: function (value) {
                                 props.setAttributes({ title: value });
@@ -56,9 +57,9 @@
                     'p',
                     {},
                     'PDF Smart Viewer: ',
-                    url || 'Configure a URL do PDF.'
+                    url || __('Configure a URL do PDF.', 'pdf-smart-viewer')
                 ),
-                title ? createElement('p', {}, 'Botão: ' + title) : null
+                title ? createElement('p', {}, __('Botão:', 'pdf-smart-viewer') + ' ' + title) : null
             );
         },
 
