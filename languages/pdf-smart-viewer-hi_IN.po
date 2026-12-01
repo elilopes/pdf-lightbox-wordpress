@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.9.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
 "Language: hi_IN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
 
 msgid "Documentos, Shortcodes e QR Codes"
 msgstr "दस्तावेज़, शॉर्टकोड और QR कोड"
@@ -762,3 +762,12 @@ msgstr "यदि Google Drive एकीकरण कॉन्फ़िगर �
 
 msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr "यदि व्यवस्थापक ने AI सहायक सक्षम किया है, तो PDF से निकाला गया पाठ और आगंतुक का प्रश्न सारांश, स्पष्टीकरण या उत्तर बनाने के लिए OpenAI API को भेजा जाता है। इसका उपयोग साइट स्वामी द्वारा कॉन्फ़िगर की गई API कुंजी पर निर्भर करता है और प्रदाता की शर्तों व नीतियों के अधीन है। QR कोड का अनुरोध करने पर दस्तावेज़ का साझा पता छवि बनाने के लिए बाहरी api.qrserver.com सेवा को भेजा जाता है।"
+
+msgid "Preferências armazenadas por documento. Tema e sumário ainda dependem de suporte correspondente no visualizador."
+msgstr "प्राथमिकताएँ प्रत्येक दस्तावेज़ के लिए सहेजी जाती हैं। थीम और विषय-सूची व्यूअर के संबंधित समर्थन पर निर्भर करती हैं।"
+
+msgid "O QR Code aponta para a URL pública do PDF. O endereço é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr "QR कोड सार्वजनिक PDF URL पर ले जाता है। छवि बनाने के लिए पता बाहरी api.qrserver.com सेवा को भेजा जाता है।"
+
+msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
+msgstr "नीचे दिया गया शॉर्टकोड पृष्ठों, पोस्ट, Gutenberg या Elementor में पेस्ट करें।"
