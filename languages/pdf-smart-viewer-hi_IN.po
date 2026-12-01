@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.12.0\n"
 "Language: hi_IN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -792,3 +792,66 @@ msgstr "यह PDF नहीं खुल सका। URL और अनुम�
 
 msgid "PDF inválido."
 msgstr "अमान्य PDF।"
+
+msgid "PDF selecionado na biblioteca de mídia."
+msgstr "मीडिया लाइब्रेरी से PDF चुना गया।"
+
+msgid "Trocar PDF"
+msgstr "PDF बदलें"
+
+msgid "Remover PDF"
+msgstr "PDF हटाएँ"
+
+msgid "URL do PDF (alternativa)"
+msgstr "PDF URL (वैकल्पिक)"
+
+msgid "Use um endereço público se o PDF não estiver na biblioteca de mídia."
+msgstr "यदि PDF मीडिया लाइब्रेरी में नहीं है, तो सार्वजनिक URL का उपयोग करें।"
+
+msgid "Texto do botão ou link"
+msgstr "बटन या लिंक का पाठ"
+
+msgid "Apresentação"
+msgstr "प्रदर्शन"
+
+msgid "Botão de abertura"
+msgstr "खोलने का बटन"
+
+msgid "Link de texto"
+msgstr "टेक्स्ट लिंक"
+
+msgid "Recursos do visualizador"
+msgstr "व्यूअर सुविधाएँ"
+
+msgid "Comentários e respostas"
+msgstr "टिप्पणियाँ और उत्तर"
+
+msgid "Permitir download"
+msgstr "डाउनलोड की अनुमति दें"
+
+msgid "Assistente de IA (resumo e perguntas)"
+msgstr "AI सहायक (सारांश और प्रश्न)"
+
+msgid "Exibir QR Code"
+msgstr "QR कोड दिखाएँ"
+
+msgid "Altura do visualizador (px)"
+msgstr "व्यूअर की ऊँचाई (px)"
+
+msgid "Largura total"
+msgstr "पूरी चौड़ाई"
+
+msgid "Documento configurado. As opções serão aplicadas na visualização da página."
+msgstr "दस्तावेज़ कॉन्फ़िगर किया गया है। ये विकल्प पृष्ठ दृश्य में लागू होंगे।"
+
+msgid "Selecione um PDF ou informe uma URL nas configurações do bloco."
+msgstr "ब्लॉक सेटिंग में PDF चुनें या URL दर्ज करें।"
+
+msgid "Exibição:"
+msgstr "प्रदर्शन:"
+
+msgid "Botão"
+msgstr "बटन"
+
+msgid "Link"
+msgstr "लिंक"
