@@ -753,3 +753,12 @@ msgstr "无法更新与评论关联的回复。"
 
 msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
 msgstr "无法删除与此电子邮件地址关联的所有评论。"
+
+msgid "O PDF Smart Viewer armazena nome, endereço de e-mail, texto do comentário, URL do documento, número da página, situação da moderação e data de envio dos comentários. O e-mail é utilizado para moderação e não é exibido publicamente. Um registro temporário antispam, com duração de um minuto, é gerado a partir do endereço IP do visitante. Os comentários ficam armazenados no banco de dados deste site até que um administrador os exclua ou o responsável pelo site solicite sua remoção."
+msgstr "PDF Smart Viewer 会存储姓名、电子邮件地址、评论内容、文档 URL、页码、审核状态和评论提交日期。电子邮件仅用于审核，不会公开显示。系统会根据访客的 IP 地址生成一条有效期为一分钟的临时反垃圾记录。评论会保留在本站数据库中，直到管理员删除或网站负责人提出删除请求。"
+
+msgid "Se a integração com o Google Drive estiver configurada, o visitante poderá optar por conectar-se ao Google e enviar o PDF selecionado para sua própria conta do Drive. A conexão é iniciada somente pelo visitante e está sujeita às políticas de privacidade do Google. Os arquivos PDF são processados no navegador; arquivos hospedados em outro domínio precisam permitir CORS."
+msgstr "如果已配置 Google 云端硬盘集成，访客可以选择连接 Google，并将所选 PDF 上传到自己的云端硬盘帐户。连接仅由访客主动发起，并受 Google 隐私政策约束。PDF 文件在浏览器中处理；托管在其他域名上的文件必须允许 CORS。"
+
+msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr "如果管理员启用了 AI 助手，从 PDF 提取的文本和访客的问题将发送到 OpenAI API，以生成摘要、解释或答复。此功能取决于网站负责人配置的 API 密钥，并受服务提供商条款和政策约束。请求二维码时，文档分享地址会发送到外部 api.qrserver.com 服务以生成图像。"
