@@ -135,13 +135,7 @@ final class PSV_Core {
         $options = get_option('psv_settings', array());
         $tts_settings = get_option('psv_tts_settings', array());
         $tts_settings = is_array($tts_settings) ? $tts_settings : array();
-        $tts_provider = isset($tts_settings['provider']) ? $tts_settings['provider'] : 'auto';
-        $tts_has_openai = !empty($tts_settings['openai_api_key']);
-        $tts_has_gemini = !empty($tts_settings['gemini_api_key']);
-        $tts_enabled = ('openai' === $tts_provider && $tts_has_openai) ||
-            ('gemini' === $tts_provider && $tts_has_gemini) ||
-            ('auto' === $tts_provider && ($tts_has_openai || $tts_has_gemini)) ||
-            (!in_array($tts_provider, array('auto', 'openai', 'gemini'), true) && ($tts_has_openai || $tts_has_gemini));
+        $tts_enabled = !empty($tts_settings['openai_api_key']) || !empty($tts_settings['gemini_api_key']);
         wp_localize_script('psv-viewer', 'PSV_CONFIG', array(
             'restUrl' => esc_url_raw(rest_url('psv/v1/')),
             'nonce' => wp_create_nonce('wp_rest'),
