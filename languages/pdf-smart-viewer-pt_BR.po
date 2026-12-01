@@ -672,3 +672,69 @@ msgstr "Moderation status"
 
 msgid "Date"
 msgstr "Date"
+
+msgid "Visualizar PDF"
+msgstr "Открыть PDF"
+
+msgid "Configurações"
+msgstr "Настройки"
+
+msgid "Configure a URL do PDF."
+msgstr "Укажите URL PDF."
+
+msgid "Botão:"
+msgstr "Кнопка:"
+
+msgid "Lightbox"
+msgstr "Лайтбокс"
+
+msgid "Link para PDF"
+msgstr "Ссылка на PDF"
+
+msgid "Automático"
+msgstr "Автоматически"
+
+msgid "Claro"
+msgstr "Светлая"
+
+msgid "Escuro"
+msgstr "Тёмная"
+
+msgid "Exibir"
+msgstr "Показать"
+
+msgid "Ocultar"
+msgstr "Скрыть"
+
+msgid "Baixar PNG"
+msgstr "Скачать PNG"
+
+msgid "Abrir / baixar SVG"
+msgstr "Открыть / скачать SVG"
+
+msgid "Copiar link de compartilhamento"
+msgstr "Копировать ссылку для общего доступа"
+
+msgid "Imprimir QR Code"
+msgstr "Распечатать QR-код"
+
+msgid "Copiar shortcode do QR"
+msgstr "Копировать шорткод QR-кода"
+
+msgid "Selecionar PDF"
+msgstr "Выбрать PDF"
+
+msgid "Usar PDF"
+msgstr "Использовать PDF"
+
+msgid "Selecione um PDF."
+msgstr "Выберите PDF."
+
+msgid "Copie o link"
+msgstr "Скопируйте ссылку"
+
+msgid "Copie o link:"
+msgstr "Скопируйте ссылку:"
+
+msgid "Página "
+msgstr "Страница "
