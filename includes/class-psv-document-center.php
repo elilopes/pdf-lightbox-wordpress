@@ -10,7 +10,7 @@ final class PSV_Document_Center {
         add_action('admin_enqueue_scripts', array($this, 'assets'));
     }
     public function menu() {
-        add_menu_page(__('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'), __('Documentos e QR Codes','pdf-smart-viewer'), 'upload_files', 'psv-documents', array($this,'render'), 'dashicons-media-document', 59);
+        add_menu_page(__('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'), __('Documentos e QR Codes','pdf-smart-viewer'), 'manage_options', 'psv-documents', array($this,'render'), 'dashicons-media-document', 59);
     }
     public function assets($hook) { if ('toplevel_page_psv-documents' === $hook) { wp_enqueue_media(); } }
     private function qr_url($url,$size,$format='png') {
