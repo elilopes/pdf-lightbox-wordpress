@@ -771,3 +771,24 @@ msgstr "If Google Drive integration is configured, visitors may choose to connec
 
 msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr "If the AI assistant is enabled by the administrator, text extracted from the PDF and the visitor's question are sent to the OpenAI API to generate a summary, explanation, or answer. Use depends on an API key configured by the site owner and is subject to the provider's terms and policies. When a QR code is requested, the document's sharing address is sent to the external api.qrserver.com service to generate the image."
+
+msgid "Chave configurada — informe outra para substituir"
+msgstr "Key configured — enter another to replace it"
+
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+msgid "Div HTML:"
+msgstr "HTML div:"
+
+msgid "O PDF precisa ser acessível publicamente e, se estiver em outro domínio, permitir CORS para o domínio do site."
+msgstr "The PDF must be publicly accessible and, if hosted on another domain, allow CORS from the site domain."
+
+msgid "Data"
+msgstr "Date"
+
+msgid "Não foi possível abrir este PDF. Verifique o endereço e as permissões."
+msgstr "Could not open this PDF. Check the URL and permissions."
+
+msgid "PDF inválido."
+msgstr "Invalid PDF."
