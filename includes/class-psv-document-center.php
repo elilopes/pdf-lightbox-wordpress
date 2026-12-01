@@ -6,6 +6,7 @@ final class PSV_Document_Center {
     private function __construct() {
         add_action('admin_menu', array($this, 'menu'), 20);
         add_action('admin_post_psv_save_document_config', array($this, 'save'));
+        add_action('admin_post_psv_save_tts_settings', array($this, 'save_tts_settings'));
         add_action('admin_enqueue_scripts', array($this, 'assets'));
     }
     public function menu() {
@@ -39,6 +40,50 @@ final class PSV_Document_Center {
         update_post_meta($id,'_psv_document_config',$config);
         wp_safe_redirect(add_query_arg(array('page'=>'psv-documents','document'=>$id,'updated'=>'1'),admin_url('admin.php'))); exit;
     }
+    /**
+     * Save text-to-speech provider credentials. Blank fields retain existing keys
+     * unless the matching remove checkbox is explicitly selected.
+     */
+    public function save_tts_settings() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Acesso negado.', 'pdf-smart-viewer'));
+        }
+        check_admin_referer('psv_save_tts_settings');
+
+        $current = get_option('psv_tts_settings', array());
+        $current = is_array($current) ? $current : array();
+        $settings = array(
+            'openai_api_key' => isset($current['openai_api_key']) ? (string) $current['openai_api_key'] : '',
+            'gemini_api_key' => isset($current['gemini_api_key']) ? (string) $current['gemini_api_key'] : '',
+            'provider' => 'auto',
+        );
+
+        if (!empty($_POST['remove_openai_key'])) {
+            $settings['openai_api_key'] = '';
+        } elseif (isset($_POST['openai_api_key']) && is_scalar($_POST['openai_api_key'])) {
+            $new_key = trim(sanitize_text_field(wp_unslash((string) $_POST['openai_api_key'])));
+            if ('' !== $new_key) {
+                $settings['openai_api_key'] = $new_key;
+            }
+        }
+
+        if (!empty($_POST['remove_gemini_key'])) {
+            $settings['gemini_api_key'] = '';
+        } elseif (isset($_POST['gemini_api_key']) && is_scalar($_POST['gemini_api_key'])) {
+            $new_key = trim(sanitize_text_field(wp_unslash((string) $_POST['gemini_api_key'])));
+            if ('' !== $new_key) {
+                $settings['gemini_api_key'] = $new_key;
+            }
+        }
+
+        $provider = isset($_POST['provider']) ? sanitize_key(wp_unslash($_POST['provider'])) : 'auto';
+        $settings['provider'] = in_array($provider, array('auto', 'openai', 'gemini'), true) ? $provider : 'auto';
+        update_option('psv_tts_settings', $settings, false);
+
+        wp_safe_redirect(add_query_arg(array('page' => 'psv-documents', 'tts_updated' => '1'), admin_url('admin.php')));
+        exit;
+    }
+
     public function render() {
         if (!current_user_can('manage_options')) { return; }
         $id=isset($_GET['document'])?absint($_GET['document']):0;
@@ -52,6 +97,43 @@ final class PSV_Document_Center {
         <div class="wrap psv-document-center">
         <h1><?php esc_html_e('Documentos, Shortcodes e QR Codes','pdf-smart-viewer'); ?></h1>
         <p><?php esc_html_e('Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code.','pdf-smart-viewer'); ?></p>
+        <?php
+        $tts = get_option('psv_tts_settings', array());
+        $tts = is_array($tts) ? $tts : array();
+        $has_openai_tts = !empty($tts['openai_api_key']);
+        $has_gemini_tts = !empty($tts['gemini_api_key']);
+        $tts_provider = isset($tts['provider']) ? $tts['provider'] : 'auto';
+        $active_tts = ('openai' === $tts_provider && $has_openai_tts) ? 'OpenAI' : (('gemini' === $tts_provider && $has_gemini_tts) ? 'Gemini' : ($has_openai_tts ? 'OpenAI' : ($has_gemini_tts ? 'Gemini' : '')));
+        ?>
+        <?php if(isset($_GET['tts_updated'])): ?><div class="notice notice-success is-dismissible"><p><?php esc_html_e('Configurações de áudio salvas.','pdf-smart-viewer'); ?></p></div><?php endif; ?>
+        <hr>
+        <h2><?php esc_html_e('Configuração de voz para resumo em MP3','pdf-smart-viewer'); ?></h2>
+        <p><?php esc_html_e('Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador.','pdf-smart-viewer'); ?></p>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <input type="hidden" name="action" value="psv_save_tts_settings"><?php wp_nonce_field('psv_save_tts_settings'); ?>
+            <table class="form-table"><tbody>
+                <tr><th scope="row"><label for="psv-openai-tts-key"><?php esc_html_e('OpenAI Text-to-Speech API Key','pdf-smart-viewer'); ?></label></th><td>
+                    <input type="password" id="psv-openai-tts-key" name="openai_api_key" class="regular-text" value="" autocomplete="new-password" placeholder="<?php echo $has_openai_tts ? esc_attr__('Chave configurada — informe outra apenas para substituir','pdf-smart-viewer') : esc_attr__('Cole sua chave OpenAI','pdf-smart-viewer'); ?>">
+                    <?php if($has_openai_tts): ?><p class="description"><?php esc_html_e('Chave OpenAI configurada.','pdf-smart-viewer'); ?> <label><input type="checkbox" name="remove_openai_key" value="1"> <?php esc_html_e('Remover esta chave','pdf-smart-viewer'); ?></label></p><?php endif; ?>
+                </td></tr>
+                <tr><th scope="row"><label for="psv-gemini-tts-key"><?php esc_html_e('Google Gemini Text-to-Speech API Key','pdf-smart-viewer'); ?></label></th><td>
+                    <input type="password" id="psv-gemini-tts-key" name="gemini_api_key" class="regular-text" value="" autocomplete="new-password" placeholder="<?php echo $has_gemini_tts ? esc_attr__('Chave configurada — informe outra apenas para substituir','pdf-smart-viewer') : esc_attr__('Cole sua chave Gemini','pdf-smart-viewer'); ?>">
+                    <?php if($has_gemini_tts): ?><p class="description"><?php esc_html_e('Chave Gemini configurada.','pdf-smart-viewer'); ?> <label><input type="checkbox" name="remove_gemini_key" value="1"> <?php esc_html_e('Remover esta chave','pdf-smart-viewer'); ?></label></p><?php endif; ?>
+                </td></tr>
+                <tr><th scope="row"><label for="psv-tts-provider"><?php esc_html_e('Provedor preferencial','pdf-smart-viewer'); ?></label></th><td>
+                    <select name="provider" id="psv-tts-provider">
+                        <option value="auto" <?php selected($tts_provider,'auto'); ?>><?php esc_html_e('Automático (OpenAI primeiro; Gemini como alternativa)','pdf-smart-viewer'); ?></option>
+                        <option value="openai" <?php selected($tts_provider,'openai'); ?>>OpenAI</option>
+                        <option value="gemini" <?php selected($tts_provider,'gemini'); ?>>Google Gemini</option>
+                    </select>
+                    <p class="description"><?php esc_html_e('Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático.','pdf-smart-viewer'); ?></p>
+                </td></tr>
+            </tbody></table>
+            <p><button type="submit" class="button button-primary"><?php esc_html_e('Salvar configurações de áudio','pdf-smart-viewer'); ?></button></p>
+        </form>
+        <p><strong><?php esc_html_e('Situação do MP3:','pdf-smart-viewer'); ?></strong>
+        <?php if($active_tts): ?><span style="color:#008a20"><?php echo esc_html(sprintf(__('Ativo — provedor selecionado: %s','pdf-smart-viewer'),$active_tts)); ?></span><?php else: ?><span style="color:#b32d2e"><?php esc_html_e('Desativado — nenhuma chave TTS configurada.','pdf-smart-viewer'); ?></span><?php endif; ?></p>
+
         <?php if(isset($_GET['updated'])): ?><div class="notice notice-success is-dismissible"><p><?php esc_html_e('Configurações salvas.','pdf-smart-viewer'); ?></p></div><?php endif; ?>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="psv_save_document_config"><?php wp_nonce_field('psv_save_document_config'); ?>
