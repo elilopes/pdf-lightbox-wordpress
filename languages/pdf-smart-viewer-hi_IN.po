@@ -474,3 +474,192 @@ msgstr "पृष्ठ लिंक कॉपी किया गया।"
 
 msgid "Digite sua pergunta sobre o documento…"
 msgstr "दस्तावेज़ के बारे में अपना प्रश्न लिखें…"
+
+msgid "Detecção automática"
+msgstr "स्वचालित पहचान"
+
+msgid "Abrir automaticamente no Lightbox links que apontam para arquivos .pdf"
+msgstr ".pdf फ़ाइलों के लिंक को लाइटबॉक्स में अपने आप खोलें"
+
+msgid "Links com a classe psv-ignore e links com target=\"_blank\" serão ignorados."
+msgstr "psv-ignore क्लास और target=\"_blank\" वाले लिंक अनदेखे किए जाएंगे।"
+
+msgid "Google OAuth Client ID"
+msgstr "Google OAuth Client ID"
+
+msgid "Configure a Google Drive API e as origens JavaScript autorizadas no Google Cloud."
+msgstr "Google Cloud में Google Drive API और अधिकृत JavaScript origins कॉन्फ़िगर करें।"
+
+msgid "OCR de PDFs digitalizados"
+msgstr "स्कैन किए गए PDF के लिए OCR"
+
+msgid "Configure Tesseract + Poppler. O idioma padrão é por+eng."
+msgstr "Tesseract + Poppler कॉन्फ़िगर करें। डिफ़ॉल्ट भाषा por+eng है।"
+
+msgid "Requer PHP proc_open e traineddata dos idiomas. O OCR limita-se às primeiras 200 páginas por PDF."
+msgstr "इसके लिए PHP proc_open और भाषा traineddata फ़ाइलें आवश्यक हैं। OCR प्रति PDF केवल पहले 200 पृष्ठों तक सीमित है।"
+
+msgid "Indexação de PDFs"
+msgstr "PDF अनुक्रमण"
+
+msgid "Indexa PDFs existentes em lotes de um arquivo; novos anexos são agendados automaticamente."
+msgstr "मौजूदा PDF को एक बार में एक फ़ाइल के बैच में इंडेक्स करता है; नए अटैचमेंट अपने आप शेड्यूल होते हैं।"
+
+msgid "Indexar PDFs pendentes"
+msgstr "लंबित PDF इंडेक्स करें"
+
+msgid "Gerador visual de shortcode"
+msgstr "विज़ुअल शॉर्टकोड जनरेटर"
+
+msgid "Selecione um PDF da biblioteca de mídia e configure os recursos sem escrever código."
+msgstr "मीडिया लाइब्रेरी से PDF चुनें और कोड लिखे बिना सुविधाएं कॉन्फ़िगर करें।"
+
+msgid "Selecionar PDF da biblioteca"
+msgstr "लाइब्रेरी से PDF चुनें"
+
+msgid "Gerar shortcode"
+msgstr "शॉर्टकोड बनाएं"
+
+msgid "Integrações"
+msgstr "एकीकरण"
+
+msgid "Comentários dos PDFs"
+msgstr "PDF टिप्पणियाँ"
+
+msgid "Comentários e respostas aguardam aprovação."
+msgstr "टिप्पणियाँ और जवाब अनुमोदन की प्रतीक्षा करते हैं।"
+
+msgid "Página"
+msgstr "पृष्ठ"
+
+msgid "Autor"
+msgstr "लेखक"
+
+msgid "Ações"
+msgstr "कार्रवाइयाँ"
+
+msgid "Resposta"
+msgstr "जवाब"
+
+msgid "Aprovar"
+msgstr "स्वीकृत करें"
+
+msgid "Rejeitar"
+msgstr "अस्वीकार करें"
+
+msgid "Excluir"
+msgstr "हटाएं"
+
+msgid "Nenhum comentário."
+msgstr "कोई टिप्पणी नहीं।"
+
+msgid "Endereço do PDF inválido."
+msgstr "PDF पता अमान्य है।"
+
+msgid "Código de segurança inválido. Atualize a página e tente novamente."
+msgstr "सुरक्षा टोकन अमान्य है। पृष्ठ रीफ़्रेश करें और फिर प्रयास करें।"
+
+msgid "O assistente de IA não está configurado pelo administrador."
+msgstr "व्यवस्थापक ने AI सहायक कॉन्फ़िगर नहीं किया है।"
+
+msgid "Aguarde um minuto antes de fazer outra solicitação ao assistente."
+msgstr "सहायक को अगला अनुरोध भेजने से पहले एक मिनट प्रतीक्षा करें।"
+
+msgid "Solicitação inválida."
+msgstr "अमान्य अनुरोध।"
+
+msgid "O conteúdo enviado é inválido ou excede o limite permitido."
+msgstr "भेजी गई सामग्री अमान्य है या अनुमत सीमा से अधिक है।"
+
+msgid "Informe uma pergunta ou termo com até 1.000 caracteres."
+msgstr "1,000 वर्णों तक का प्रश्न या शब्द दर्ज करें।"
+
+msgid "Não foi possível conectar ao serviço de IA."
+msgstr "AI सेवा से कनेक्ट नहीं हो सका।"
+
+msgid "O serviço de IA não conseguiu processar esta solicitação."
+msgstr "AI सेवा इस अनुरोध को संसाधित नहीं कर सकी।"
+
+msgid "A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer."
+msgstr "MP3 निर्माण बंद है। PDF Smart Viewer व्यवस्थापक केंद्र में OpenAI TTS या Gemini TTS कुंजी कॉन्फ़िगर करें।"
+
+msgid "O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3."
+msgstr "सारांश खाली है या MP3 बनाने के लिए 4,000 वर्णों की सीमा से अधिक है।"
+
+msgid "Aguarde um minuto antes de gerar outro arquivo de áudio."
+msgstr "दूसरी ऑडियो फ़ाइल बनाने से पहले एक मिनट प्रतीक्षा करें।"
+
+msgid "Não foi possível conectar ao serviço OpenAI de áudio."
+msgstr "OpenAI ऑडियो सेवा से कनेक्ट नहीं हो सका।"
+
+msgid "A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API."
+msgstr "OpenAI MP3 नहीं बना सका। API कुंजी और क्रेडिट जांचें।"
+
+msgid "Não foi possível conectar ao serviço Gemini de áudio."
+msgstr "Gemini ऑडियो सेवा से कनेक्ट नहीं हो सका।"
+
+msgid "O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS."
+msgstr "Gemini ऑडियो नहीं बना सका। कुंजी और TTS मॉडल की उपलब्धता जांचें।"
+
+msgid "O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3."
+msgstr "Gemini ऑडियो को MP3 में बदलने के लिए सर्वर पर proc_open सक्षम और FFmpeg इंस्टॉल होना चाहिए।"
+
+msgid "Não foi possível preparar os arquivos temporários de áudio."
+msgstr "अस्थायी ऑडियो फ़ाइलें तैयार नहीं की जा सकीं।"
+
+msgid "Não foi possível gravar o áudio temporário."
+msgstr "अस्थायी ऑडियो नहीं लिखा जा सका।"
+
+msgid "Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3."
+msgstr "Gemini ऑडियो को MP3 में बदलने के लिए FFmpeg शुरू नहीं हो सका।"
+
+msgid "Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor."
+msgstr "Gemini ऑडियो को MP3 में नहीं बदला जा सका। जांचें कि सर्वर पर libmp3lame सहित FFmpeg इंस्टॉल है।"
+
+msgid "Documento inválido."
+msgstr "अमान्य दस्तावेज़।"
+
+msgid "Não foi possível consultar os comentários."
+msgstr "टिप्पणियाँ प्राप्त नहीं की जा सकीं।"
+
+msgid "Não foi possível carregar os comentários."
+msgstr "टिप्पणियाँ लोड नहीं हो सकीं।"
+
+msgid "O código de segurança expirou. Estamos atualizando; tente enviar novamente."
+msgstr "सुरक्षा टोकन समाप्त हो गया है। इसे रीफ़्रेश किया जा रहा है; फिर से भेजने का प्रयास करें।"
+
+msgid "Aguarde 60 segundos antes de enviar outro comentário."
+msgstr "दूसरी टिप्पणी भेजने से पहले 60 सेकंड प्रतीक्षा करें।"
+
+msgid "Preencha corretamente todos os campos."
+msgstr "कृपया सभी फ़ील्ड सही ढंग से भरें।"
+
+msgid "Comentário original inválido."
+msgstr "मूल टिप्पणी अमान्य है।"
+
+msgid "Erro ao registrar comentário."
+msgstr "टिप्पणी दर्ज करने में त्रुटि।"
+
+msgid "Comentário enviado e aguardando moderação."
+msgstr "टिप्पणी भेज दी गई है और समीक्षा की प्रतीक्षा में है।"
+
+msgid "PDF Smart Viewer"
+msgstr "PDF Smart Viewer"
+
+msgid "URL do PDF"
+msgstr "PDF URL"
+
+msgid "Texto do botão"
+msgstr "बटन टेक्स्ट"
+
+msgid "PDF Smart Viewer comments"
+msgstr "PDF Smart Viewer टिप्पणियाँ"
+
+msgid "Document URL"
+msgstr "दस्तावेज़ URL"
+
+msgid "Moderation status"
+msgstr "समीक्षा स्थिति"
+
+msgid "Date"
+msgstr "तारीख"
