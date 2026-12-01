@@ -185,16 +185,22 @@ class PSV_REST {
             return new WP_Error('psv_nonce', __('Código de segurança inválido. Atualize a página e tente novamente.', 'pdf-smart-viewer'), array('status' => 403));
         }
 
-        $options = get_option('psv_settings', array());
-        $api_key = isset($options['openai_api_key']) ? trim((string) $options['openai_api_key']) : '';
-        if ('' === $api_key) {
-            return new WP_Error('psv_audio_disabled', __('A geração de MP3 exige uma chave da API OpenAI configurada pelo administrador.', 'pdf-smart-viewer'), array('status' => 503));
-        }
+        $settings = get_option('psv_tts_settings', array());
+        $settings = is_array($settings) ? $settings : array();
+        $openai_key = isset($settings['openai_api_key']) ? trim((string) $settings['openai_api_key']) : '';
+        $gemini_key = isset($settings['gemini_api_key']) ? trim((string) $settings['gemini_api_key']) : '';
+        $provider = isset($settings['provider']) ? sanitize_key($settings['provider']) : 'auto';
 
-        $ip = sanitize_text_field(wp_unslash(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown'));
-        $rate_key = 'psv_audio_rate_' . md5($ip);
-        if (get_transient($rate_key)) {
-            return new WP_Error('psv_audio_rate', __('Aguarde um minuto antes de gerar outro arquivo de áudio.', 'pdf-smart-viewer'), array('status' => 429));
+        if ('openai' === $provider) {
+            $selected_provider = 'openai';
+        } elseif ('gemini' === $provider) {
+            $selected_provider = 'gemini';
+        } else {
+            $selected_provider = '' !== $openai_key ? 'openai' : 'gemini';
+        }
+        $api_key = 'openai' === $selected_provider ? $openai_key : $gemini_key;
+        if ('' === $api_key) {
+            return new WP_Error('psv_audio_disabled', __('A geração de MP3 está desativada. Configure uma chave OpenAI TTS ou Gemini TTS na central administrativa do PDF Smart Viewer.', 'pdf-smart-viewer'), array('status' => 503));
         }
 
         $data = $request->get_json_params();
@@ -205,40 +211,118 @@ class PSV_REST {
             return new WP_Error('psv_audio_invalid', __('O resumo está vazio ou excede o limite de 4.000 caracteres para geração do MP3.', 'pdf-smart-viewer'), array('status' => 400));
         }
 
+        $ip = sanitize_text_field(wp_unslash(isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown'));
+        $rate_key = 'psv_audio_rate_' . md5($ip);
+        if (get_transient($rate_key)) {
+            return new WP_Error('psv_audio_rate', __('Aguarde um minuto antes de gerar outro arquivo de áudio.', 'pdf-smart-viewer'), array('status' => 429));
+        }
         set_transient($rate_key, 1, MINUTE_IN_SECONDS);
-        $response = wp_remote_post('https://api.openai.com/v1/audio/speech', array(
-            'timeout' => 90,
-            'headers' => array(
-                'Authorization' => 'Bearer ' . $api_key,
-                'Content-Type' => 'application/json',
-            ),
-            'body' => wp_json_encode(array(
-                'model' => 'tts-1',
-                'voice' => 'alloy',
-                'input' => $text,
-                'response_format' => 'mp3',
-                'speed' => 1.0,
-            )),
-        ));
 
-        if (is_wp_error($response)) {
-            return new WP_Error('psv_audio_connection', __('Não foi possível conectar ao serviço de geração de áudio.', 'pdf-smart-viewer'), array('status' => 502));
+        if ('openai' === $selected_provider) {
+            $response = wp_remote_post('https://api.openai.com/v1/audio/speech', array(
+                'timeout' => 90,
+                'headers' => array(
+                    'Authorization' => 'Bearer ' . $api_key,
+                    'Content-Type' => 'application/json',
+                ),
+                'body' => wp_json_encode(array(
+                    'model' => 'tts-1',
+                    'voice' => 'alloy',
+                    'input' => $text,
+                    'response_format' => 'mp3',
+                    'speed' => 1.0,
+                )),
+            ));
+            if (is_wp_error($response)) {
+                return new WP_Error('psv_audio_connection', __('Não foi possível conectar ao serviço OpenAI de áudio.', 'pdf-smart-viewer'), array('status' => 502));
+            }
+            $status = (int) wp_remote_retrieve_response_code($response);
+            $audio = wp_remote_retrieve_body($response);
+            if ($status < 200 || $status >= 300 || '' === $audio) {
+                error_log('[PDF Smart Viewer] OpenAI TTS returned HTTP ' . $status);
+                return new WP_Error('psv_audio_provider', __('A OpenAI não conseguiu gerar o MP3. Verifique a chave e os créditos da API.', 'pdf-smart-viewer'), array('status' => 502));
+            }
+        } else {
+            $url = add_query_arg('key', rawurlencode($api_key), 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent');
+            $response = wp_remote_post($url, array(
+                'timeout' => 90,
+                'headers' => array('Content-Type' => 'application/json'),
+                'body' => wp_json_encode(array(
+                    'contents' => array(array('parts' => array(array('text' => 'Leia o texto a seguir em português brasileiro, com voz natural, ritmo claro e sem acrescentar comentários: ' . $text)))),
+                    'generationConfig' => array(
+                        'responseModalities' => array('AUDIO'),
+                        'speechConfig' => array('voiceConfig' => array('prebuiltVoiceConfig' => array('voiceName' => 'Kore'))),
+                    ),
+                )),
+            ));
+            if (is_wp_error($response)) {
+                return new WP_Error('psv_audio_connection', __('Não foi possível conectar ao serviço Gemini de áudio.', 'pdf-smart-viewer'), array('status' => 502));
+            }
+            $status = (int) wp_remote_retrieve_response_code($response);
+            $body = json_decode(wp_remote_retrieve_body($response), true);
+            $pcm = isset($body['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+                ? base64_decode($body['candidates'][0]['content']['parts'][0]['inlineData']['data'], true)
+                : false;
+            if ($status < 200 || $status >= 300 || false === $pcm || '' === $pcm) {
+                error_log('[PDF Smart Viewer] Gemini TTS returned HTTP ' . $status);
+                return new WP_Error('psv_audio_provider', __('O Gemini não conseguiu gerar o áudio. Verifique a chave e a disponibilidade do modelo TTS.', 'pdf-smart-viewer'), array('status' => 502));
+            }
+            $audio = $this->psv_convert_pcm_to_mp3($pcm);
+            if (is_wp_error($audio)) {
+                return $audio;
+            }
         }
 
-        $status = (int) wp_remote_retrieve_response_code($response);
-        $audio = wp_remote_retrieve_body($response);
-        if ($status < 200 || $status >= 300 || '' === $audio) {
-            error_log('[PDF Smart Viewer] OpenAI TTS returned HTTP ' . $status);
-            return new WP_Error('psv_audio_provider', __('O serviço de áudio não conseguiu gerar o MP3. Tente novamente mais tarde.', 'pdf-smart-viewer'), array('status' => 502));
-        }
-
-        $rest_response = new WP_REST_Response(array(
-            'audio' => base64_encode($audio),
-            'mime_type' => 'audio/mpeg',
-        ));
+        $rest_response = new WP_REST_Response(array('audio' => base64_encode($audio), 'mime_type' => 'audio/mpeg'));
         $rest_response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
         $rest_response->header('Pragma', 'no-cache');
         return $rest_response;
+    }
+
+    /**
+     * Gemini returns raw 24 kHz, 16-bit mono PCM. Convert it to MP3 with FFmpeg.
+     */
+    private function psv_convert_pcm_to_mp3($pcm) {
+        if (!function_exists('proc_open')) {
+            return new WP_Error('psv_audio_converter', __('O servidor precisa habilitar proc_open e instalar FFmpeg para converter o áudio Gemini em MP3.', 'pdf-smart-viewer'), array('status' => 503));
+        }
+        $input = wp_tempnam('psv-gemini-tts.pcm');
+        $output = wp_tempnam('psv-gemini-tts.mp3');
+        if (!$input || !$output) {
+            if ($input && file_exists($input)) { @unlink($input); }
+            if ($output && file_exists($output)) { @unlink($output); }
+            return new WP_Error('psv_audio_temp', __('Não foi possível preparar os arquivos temporários de áudio.', 'pdf-smart-viewer'), array('status' => 500));
+        }
+        $written = file_put_contents($input, $pcm, LOCK_EX);
+        if (false === $written || 0 === $written) {
+            @unlink($input);
+            @unlink($output);
+            return new WP_Error('psv_audio_temp', __('Não foi possível gravar o áudio temporário.', 'pdf-smart-viewer'), array('status' => 500));
+        }
+
+        $ffmpeg = apply_filters('psv_ffmpeg_path', 'ffmpeg');
+        $command = escapeshellarg($ffmpeg) . ' -nostdin -y -f s16le -ar 24000 -ac 1 -i ' .
+            escapeshellarg($input) . ' -codec:a libmp3lame -b:a 128k ' . escapeshellarg($output) . ' 2>&1';
+        $process = proc_open($command, array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
+        if (!is_resource($process)) {
+            @unlink($input);
+            @unlink($output);
+            return new WP_Error('psv_audio_converter', __('Não foi possível iniciar o FFmpeg para converter o áudio Gemini em MP3.', 'pdf-smart-viewer'), array('status' => 503));
+        }
+        fclose($pipes[0]);
+        $stdout = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $exit_code = proc_close($process);
+        $audio = (0 === $exit_code && file_exists($output)) ? file_get_contents($output) : false;
+        @unlink($input);
+        @unlink($output);
+        if (false === $audio || '' === $audio) {
+            error_log('[PDF Smart Viewer] FFmpeg Gemini TTS conversion failed: ' . sanitize_text_field((string) $stdout . ' ' . (string) $stderr));
+            return new WP_Error('psv_audio_converter', __('Não foi possível converter o áudio Gemini para MP3. Verifique se FFmpeg com libmp3lame está instalado no servidor.', 'pdf-smart-viewer'), array('status' => 503));
+        }
+        return $audio;
     }
 
     public function get_comments($request) {
