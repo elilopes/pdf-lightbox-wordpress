@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Smart Viewer 1.9.0\n"
+"Project-Id-Version: PDF Smart Viewer 1.11.0\n"
 "Language: ru_RU\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\\n"
 
 msgid "Documentos, Shortcodes e QR Codes"
 msgstr "Документы, шорткоды и QR-коды"
@@ -762,3 +762,12 @@ msgstr "Если настроена интеграция с Google Диском,
 
 msgid "Se o assistente de IA estiver habilitado pelo administrador, o texto extraído do PDF e a pergunta enviada pelo visitante serão encaminhados à API OpenAI para gerar resumo, explicação ou resposta. A utilização depende de uma chave configurada pelo responsável pelo site e está sujeita aos termos e políticas do provedor. Ao solicitar um QR Code, o endereço de compartilhamento do documento é enviado ao serviço externo api.qrserver.com para gerar a imagem."
 msgstr "Если администратор включил ИИ-помощника, извлечённый из PDF текст и вопрос посетителя отправляются в API OpenAI для создания краткого содержания, объяснения или ответа. Использование зависит от API-ключа, настроенного владельцем сайта, и регулируется условиями и политиками поставщика. При запросе QR-кода адрес документа отправляется внешнему сервису api.qrserver.com для создания изображения."
+
+msgid "Preferências armazenadas por documento. Tema e sumário ainda dependem de suporte correspondente no visualizador."
+msgstr "Настройки сохраняются для каждого документа. Тема и содержание зависят от соответствующей поддержки в просмотрщике."
+
+msgid "O QR Code aponta para a URL pública do PDF. O endereço é enviado ao serviço externo api.qrserver.com para gerar a imagem."
+msgstr "QR-код ведёт на общедоступный URL PDF. Адрес отправляется внешнему сервису api.qrserver.com для создания изображения."
+
+msgid "Cole o shortcode abaixo em páginas, posts, Gutenberg ou Elementor."
+msgstr "Вставьте приведённый ниже шорткод на страницы, в записи, Gutenberg или Elementor."
