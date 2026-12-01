@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PDF Smart Viewer 1.9.0\\n"
+"Language: hi_IN\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Documentos, Shortcodes e QR Codes"
+msgstr "दस्तावेज़, शॉर्टकोड और QR कोड"
+
+msgid "Documentos e QR Codes"
+msgstr "दस्तावेज़ और QR कोड"
+
+msgid "Acesso negado."
+msgstr "पहुंच अस्वीकृत।"
+
+msgid "Selecione um PDF válido."
+msgstr "एक मान्य PDF चुनें।"
+
+msgid "Configure documentos PDF, gere shortcodes e distribua o acesso por QR Code."
+msgstr "PDF दस्तावेज़ कॉन्फ़िगर करें, शॉर्टकोड बनाएं और QR कोड के माध्यम से पहुंच साझा करें।"
+
+msgid "Configurações de áudio salvas."
+msgstr "ऑडियो सेटिंग सहेजी गईं।"
+
+msgid "Configuração de voz para resumo em MP3"
+msgstr "MP3 सारांश के लिए वॉइस सेटिंग"
+
+msgid "Configure uma chave OpenAI Text-to-Speech ou Gemini Text-to-Speech. A chave é armazenada apenas no servidor e nunca é enviada ao navegador."
+msgstr "OpenAI Text-to-Speech या Gemini Text-to-Speech API कुंजी सेट करें। कुंजी केवल सर्वर पर संग्रहीत होती है और ब्राउज़र को कभी नहीं भेजी जाती।"
+
+msgid "A geração de áudio em MP3 do Gemini usa o FFmpeg, então é necessário o servidor/site ter o `proc_open` habilitado e o FFmpeg com `libmp3lame` instalado."
+msgstr "Gemini MP3 ऑडियो बनाने के लिए FFmpeg का उपयोग करता है। इसलिए सर्वर/साइट पर `proc_open` सक्षम होना और `libmp3lame` सहित FFmpeg इंस्टॉल होना आवश्यक है।"
+
+msgid "OpenAI Text-to-Speech API Key"
+msgstr "OpenAI Text-to-Speech API कुंजी"
+
+msgid "Google Gemini Text-to-Speech API Key"
+msgstr "Google Gemini Text-to-Speech API कुंजी"
+
+msgid "Chave configurada — informe outra apenas para substituir"
+msgstr "कुंजी सेट है — बदलने के लिए ही दूसरी कुंजी दर्ज करें"
+
+msgid "Cole sua chave OpenAI"
+msgstr "अपनी OpenAI कुंजी पेस्ट करें"
+
+msgid "Cole sua chave Gemini"
+msgstr "अपनी Gemini कुंजी पेस्ट करें"
+
+msgid "Chave OpenAI configurada."
+msgstr "OpenAI कुंजी कॉन्फ़िगर है।"
+
+msgid "Chave Gemini configurada."
+msgstr "Gemini कुंजी कॉन्फ़िगर है।"
+
+msgid "Remover esta chave"
+msgstr "यह कुंजी हटाएं"
+
+msgid "Provedor preferencial"
+msgstr "पसंदीदा प्रदाता"
+
+msgid "Automático (OpenAI primeiro; Gemini como alternativa)"
+msgstr "स्वचालित (पहले OpenAI; विकल्प के रूप में Gemini)"
+
+msgid "Se apenas uma chave estiver configurada, ela será utilizada automaticamente. Se as duas estiverem configuradas, escolha o provedor ou mantenha Automático."
+msgstr "यदि केवल एक कुंजी सेट है, तो उसका स्वचालित उपयोग होगा। दोनों कुंजियां सेट होने पर प्रदाता चुनें या स्वचालित विकल्प रखें।"
+
+msgid "Salvar configurações de áudio"
+msgstr "ऑडियो सेटिंग सहेजें"
+
+msgid "Situação do MP3:"
+msgstr "MP3 स्थिति:"
+
+msgid "Ativo — provedor selecionado: %s"
+msgstr "सक्रिय — चयनित प्रदाता: %s"
+
+msgid "Desativado — nenhuma chave TTS configurada."
+msgstr "निष्क्रिय — कोई TTS कुंजी सेट नहीं है।"
+
+msgid "Configurações salvas."
+msgstr "सेटिंग सहेजी गईं।"
+
+msgid "Selecionar documento PDF"
+msgstr "PDF दस्तावेज़ चुनें"
+
+msgid "Escolher na Biblioteca de Mídia"
+msgstr "मीडिया लाइब्रेरी से चुनें"
+
+msgid "Nenhum PDF selecionado."
+msgstr "कोई PDF चयनित नहीं है।"
+
+msgid "Configurações do visualizador"
+msgstr "व्यूअर सेटिंग"
+
+msgid "Título"
+msgstr "शीर्षक"
+
+msgid "Dimensões"
+msgstr "आकार"
+
+msgid "Largura"
+msgstr "चौड़ाई"
+
+msgid "Altura"
+msgstr "ऊंचाई"
+
+msgid "Modo de visualização"
+msgstr "प्रदर्शन मोड"
+
+msgid "Tema e sumário"
+msgstr "थीम और विषय-सूची"
+
+msgid "Tema"
+msgstr "थीम"
+
+msgid "Sumário"
+msgstr "विषय-सूची"
+
+msgid "QR Code"
+msgstr "QR कोड"
+
+msgid "Tamanho da imagem"
+msgstr "चित्र का आकार"
+
+msgid "Ferramentas"
+msgstr "टूल"
+
+msgid "Comentários"
+msgstr "टिप्पणियां"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "Assistente de IA"
+msgstr "AI सहायक"
+
+msgid "Salvar configurações"
+msgstr "सेटिंग सहेजें"
+
+msgid "Shortcode"
+msgstr "शॉर्टकोड"
+
+msgid "Copiar shortcode"
+msgstr "शॉर्टकोड कॉपी करें"
+
+msgid "Prévia"
+msgstr "पूर्वावलोकन"
+
+msgid "QR Code e compartilhamento"
+msgstr "QR कोड और साझा करना"
+
+msgid "QR Code do documento"
+msgstr "दस्तावेज़ का QR कोड"
+
+msgid "Inserir QR Code em páginas"
+msgstr "पृष्ठों में QR कोड जोड़ें"
+
+msgid "Link público:"
+msgstr "सार्वजनिक लिंक:"
+
+msgid "Documentos cadastrados"
+msgstr "पंजीकृत दस्तावेज़"
+
+msgid "Documento"
+msgstr "दस्तावेज़"
+
+msgid "Ação"
+msgstr "कार्रवाई"
+
+msgid "Gerenciar"
+msgstr "प्रबंधित करें"
+
+msgid "Nenhum PDF encontrado."
+msgstr "कोई PDF नहीं मिला।"
+
