@@ -133,6 +133,11 @@
                     <button type="button" data-a="ai-submit">Enviar pergunta</button>
                     <p class="psv-ai-disclaimer">O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta.</p>
                     <div class="psv-ai-answer" aria-live="polite"></div>
+                    <div class="psv-ai-audio" hidden>
+                        <button type="button" data-a="ai-audio-play">▶ Ouvir resumo</button>
+                        <button type="button" data-a="ai-audio-stop" disabled>■ Parar áudio</button>
+                        <span class="psv-ai-audio-status" role="status" aria-live="polite"></span>
+                    </div>
                 </section>
 
                 <section class="psv-qr-panel" hidden aria-label="QR Code do documento">
@@ -165,7 +170,12 @@
         });
 
         modal.querySelector('.psv-tools').addEventListener('click', handleToolbarAction);
-        modal.querySelector('[data-a="ai-close"]').addEventListener('click', function () { modal.querySelector('.psv-ai-panel').hidden = true; });
+        modal.querySelector('[data-a="ai-close"]').addEventListener('click', function () {
+            stopSummaryAudio();
+            modal.querySelector('.psv-ai-panel').hidden = true;
+        });
+        modal.querySelector('[data-a="ai-audio-play"]').addEventListener('click', speakSummary);
+        modal.querySelector('[data-a="ai-audio-stop"]').addEventListener('click', stopSummaryAudio);
         modal.querySelector('[data-a="qr-close"]').addEventListener('click', function () { modal.querySelector('.psv-qr-panel').hidden = true; });
         modal.querySelector('.psv-comments').addEventListener('click', handleCommentPagination);
         modal.querySelector('[data-a="find"]').addEventListener('click', searchText);
@@ -388,6 +398,7 @@
     }
 
     function closeViewer() {
+        stopSummaryAudio();
         cancelCurrentDocument();
         activeDocument = null;
         searchCursor = null;
@@ -1293,6 +1304,11 @@
         const panel = modal.querySelector('.psv-ai-panel');
         const output = modal.querySelector('.psv-ai-answer');
         const currentSession = sessionId;
+        const audioControls = panel.querySelector('.psv-ai-audio');
+        if ('summary' === action) {
+            stopSummaryAudio();
+            audioControls.hidden = true;
+        }
         panel.hidden = false;
         output.textContent = 'Lendo o documento e preparando a resposta…';
         try {
@@ -1308,9 +1324,65 @@
                 throw new Error('O código de segurança foi atualizado. Clique novamente para repetir a solicitação.');
             }
             if (!response.ok) throw new Error(apiErrorMessage(response.status, result));
-            if (currentSession === sessionId) output.textContent = result.answer || 'Não foi possível gerar uma resposta.';
+            if (currentSession === sessionId) {
+                output.textContent = result.answer || 'Não foi possível gerar uma resposta.';
+                if ('summary' === action && result.answer) {
+                    audioControls.hidden = false;
+                    panel.querySelector('[data-a="ai-audio-play"]').disabled = !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window);
+                    panel.querySelector('.psv-ai-audio-status').textContent =
+                        ('speechSynthesis' in window) ? 'O áudio será reproduzido pela voz disponível no seu navegador.' : 'Seu navegador não oferece reprodução de voz.';
+                }
+            }
         } catch (error) {
-            if (currentSession === sessionId) output.textContent = error.message || 'Erro ao consultar o assistente.';
+            if (currentSession === sessionId) {
+                output.textContent = error.message || 'Erro ao consultar o assistente.';
+                audioControls.hidden = true;
+            }
+        }
+    }
+
+    function speakSummary() {
+        const modal = getModal();
+        const output = modal.querySelector('.psv-ai-answer');
+        const text = output.textContent.trim();
+        if (!text || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+            modal.querySelector('.psv-ai-audio-status').textContent = 'Não foi possível reproduzir o resumo neste navegador.';
+            return;
+        }
+
+        stopSummaryAudio();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        utterance.onstart = function () {
+            modal.querySelector('[data-a="ai-audio-play"]').disabled = true;
+            modal.querySelector('[data-a="ai-audio-stop"]').disabled = false;
+            modal.querySelector('.psv-ai-audio-status').textContent = 'Reproduzindo resumo em áudio…';
+        };
+        utterance.onend = function () {
+            modal.querySelector('[data-a="ai-audio-play"]').disabled = false;
+            modal.querySelector('[data-a="ai-audio-stop"]').disabled = true;
+            modal.querySelector('.psv-ai-audio-status').textContent = 'Reprodução concluída.';
+        };
+        utterance.onerror = function () {
+            modal.querySelector('[data-a="ai-audio-play"]').disabled = false;
+            modal.querySelector('[data-a="ai-audio-stop"]').disabled = true;
+            modal.querySelector('.psv-ai-audio-status').textContent = 'O navegador não conseguiu reproduzir o áudio.';
+        };
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSummaryAudio() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        const modal = document.querySelector('.psv-modal');
+        if (modal) {
+            const play = modal.querySelector('[data-a="ai-audio-play"]');
+            const stop = modal.querySelector('[data-a="ai-audio-stop"]');
+            if (play) play.disabled = false;
+            if (stop) stop.disabled = true;
         }
     }
 
