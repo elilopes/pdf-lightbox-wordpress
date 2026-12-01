@@ -12,7 +12,7 @@
 
 PDF Smart Viewer is a WordPress plugin that opens PDF documents in a responsive Lightbox with page navigation, thumbnails, zoom, text search, comments, bookmarks, reading history, document outlines, accessibility options, Google Drive integration, and a visual shortcode builder.
 
-This repository currently contains the **1.5.0** codebase. PDF text indexing is implemented in `includes/class-psv-indexer.php`.
+This repository contains the current PDF Smart Viewer codebase. PDF text indexing is implemented in `includes/class-psv-indexer.php`.
 
 ## Requirements
 
@@ -21,6 +21,10 @@ This repository currently contains the **1.5.0** codebase. PDF text indexing is 
 - A publicly accessible PDF URL for browser-based viewing. Cross-origin PDFs must allow the site's origin through CORS.
 - Poppler (`pdftotext` and `pdftoppm`) and Tesseract OCR installed and executable on the server.
 - PHP `proc_open` enabled, plus Tesseract traineddata for the configured languages (default `por+eng`).
+
+## AI summary audio
+
+After generating a document summary with the configured OpenAI integration, visitors can either listen to it using their browser's speech synthesis or generate and download an MP3 file. MP3 generation uses OpenAI's `tts-1` text-to-speech API (voice `alloy`) through a nonce-protected WordPress REST endpoint. The API key remains server-side. Audio is returned to the browser for download and is not stored permanently on the WordPress server. The feature requires a valid OpenAI API key with access to text-to-speech; API usage may incur charges. A per-IP one-minute rate limit and a 4,000-character input limit are applied.
 
 ## PDF text indexing
 
@@ -83,7 +87,7 @@ See [readme.txt](readme.txt) for additional installation and usage information.
 - `includes/class-psv-core.php`: shortcodes, Gutenberg block, viewer assets, and PDF URL validation.
 - `includes/class-psv-indexer.php`: PDF extraction, Tesseract OCR fallback, hash checks, batch processing, metadata, and frontend search integration.
 - `includes/class-psv-admin.php`: settings, indexing controls and status, shortcode generator, and comment moderation.
-- `includes/class-psv-rest.php`: REST endpoints used by viewer features.
+- `includes/class-psv-rest.php`: REST endpoints used by viewer features, including AI text-to-speech MP3 generation.
 - `includes/class-psv-elementor.php`: Elementor widget integration.
 - `assets/js/viewer.js`: Lightbox interface and PDF interactions.
 - `assets/js/block.js`: Gutenberg editor controls.
