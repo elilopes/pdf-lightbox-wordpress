@@ -174,3 +174,303 @@ msgstr "Управление"
 msgid "Nenhum PDF encontrado."
 msgstr "PDF-файлы не найдены."
 
+
+msgid "Visualizador PDF"
+msgstr "Просмотрщик PDF"
+
+msgid "Documento PDF"
+msgstr "Документ PDF"
+
+msgid "Página anterior"
+msgstr "Предыдущая страница"
+
+msgid "Próxima página"
+msgstr "Следующая страница"
+
+msgid "Diminuir zoom"
+msgstr "Уменьшить масштаб"
+
+msgid "Aumentar zoom"
+msgstr "Увеличить масштаб"
+
+msgid "Ajustar"
+msgstr "По размеру"
+
+msgid "Buscar"
+msgstr "Поиск"
+
+msgid "Favoritar"
+msgstr "В закладки"
+
+msgid "Anotação"
+msgstr "Заметка"
+
+msgid "Compartilhar página"
+msgstr "Поделиться страницей"
+
+msgid "Abrir PDF"
+msgstr "Открыть PDF"
+
+msgid "Baixar"
+msgstr "Скачать"
+
+msgid "Exportar DOCX"
+msgstr "Экспорт DOCX"
+
+msgid "Modo escuro"
+msgstr "Тёмный режим"
+
+msgid "Contraste"
+msgstr "Контраст"
+
+msgid "Modo de leitura"
+msgstr "Режим чтения"
+
+msgid "Resumir com IA"
+msgstr "Краткое содержание с ИИ"
+
+msgid "Perguntar à IA"
+msgstr "Задать вопрос ИИ"
+
+msgid "Explicar termo"
+msgstr "Объяснить термин"
+
+msgid "Tela cheia"
+msgstr "Полный экран"
+
+msgid "Fechar"
+msgstr "Закрыть"
+
+msgid "Pesquisar no PDF"
+msgstr "Поиск в PDF"
+
+msgid "Próxima ocorrência"
+msgstr "Следующее совпадение"
+
+msgid "Páginas"
+msgstr "Страницы"
+
+msgid "Sumário do documento"
+msgstr "Структура документа"
+
+msgid "Verificando marcadores…"
+msgstr "Проверка закладок…"
+
+msgid "Favoritos pessoais"
+msgstr "Личные закладки"
+
+msgid "Carregando PDF…"
+msgstr "Загрузка PDF…"
+
+msgid "Anterior"
+msgstr "Назад"
+
+msgid "Próxima"
+msgstr "Далее"
+
+msgid "Respondendo a"
+msgstr "Ответ на комментарий"
+
+msgid "Cancelar"
+msgstr "Отмена"
+
+msgid "Nome"
+msgstr "Имя"
+
+msgid "E-mail"
+msgstr "Эл. почта"
+
+msgid "Comentário"
+msgstr "Комментарий"
+
+msgid "Enviar comentário"
+msgstr "Отправить комментарий"
+
+msgid "Comentários e respostas aparecem após moderação. Seu e-mail não será publicado."
+msgstr "Комментарии и ответы появятся после модерации. Ваш адрес электронной почты не будет опубликован."
+
+msgid "Assistente do documento"
+msgstr "Помощник по документу"
+
+msgid "Fechar assistente"
+msgstr "Закрыть помощника"
+
+msgid "Pergunta ou termo para explicar"
+msgstr "Вопрос или термин для объяснения"
+
+msgid "Enviar pergunta"
+msgstr "Отправить вопрос"
+
+msgid "O texto do PDF será enviado ao serviço de IA configurado pelo administrador para gerar a resposta."
+msgstr "Текст PDF будет отправлен в службу ИИ, настроенную администратором, для подготовки ответа."
+
+msgid "Ouvir resumo"
+msgstr "Прослушать краткое содержание"
+
+msgid "Parar áudio"
+msgstr "Остановить аудио"
+
+msgid "Baixar resumo em MP3"
+msgstr "Скачать краткое содержание в MP3"
+
+msgid "QR Code para acessar este documento"
+msgstr "QR-код для доступа к документу"
+
+msgid "Fechar QR Code"
+msgstr "Закрыть QR-код"
+
+msgid "QR Code de acesso ao documento"
+msgstr "QR-код для доступа к документу"
+
+msgid "O QR Code é gerado por um serviço externo. O endereço do documento será enviado a esse serviço."
+msgstr "QR-код создаётся внешним сервисом. Адрес документа будет передан этому сервису."
+
+msgid "Abrir imagem do QR Code para salvar"
+msgstr "Открыть изображение QR-кода для сохранения"
+
+msgid "Anotação particular desta página"
+msgstr "Личная заметка к этой странице"
+
+msgid "Salvar anotação"
+msgstr "Сохранить заметку"
+
+msgid "Protocolo de PDF inválido."
+msgstr "Недопустимый протокол PDF."
+
+msgid "Preparando documento…"
+msgstr "Подготовка документа…"
+
+msgid "Não foi possível preparar o endereço do PDF."
+msgstr "Не удалось подготовить адрес PDF."
+
+msgid "PDF.js não foi carregado."
+msgstr "Не удалось загрузить PDF.js."
+
+msgid "Erro ao abrir PDF."
+msgstr "Ошибка при открытии PDF."
+
+msgid "Erro ao renderizar página."
+msgstr "Ошибка отображения страницы."
+
+msgid "Anotação salva neste navegador."
+msgstr "Заметка сохранена в этом браузере."
+
+msgid "Carregando comentários…"
+msgstr "Загрузка комментариев…"
+
+msgid "O WordPress retornou uma resposta inesperada ao carregar os comentários."
+msgstr "WordPress вернул неожиданный ответ при загрузке комментариев."
+
+msgid "Nenhum comentário publicado nesta página."
+msgstr "На этой странице пока нет опубликованных комментариев."
+
+msgid "O WordPress retornou uma resposta inválida. Verifique a API REST."
+msgstr "WordPress вернул неверный ответ. Проверьте REST API."
+
+msgid "Não foi possível renovar o código de segurança. Verifique sua conexão e tente novamente."
+msgstr "Не удалось обновить токен безопасности. Проверьте подключение и повторите попытку."
+
+msgid "Abra um documento antes de enviar comentários."
+msgstr "Откройте документ перед отправкой комментариев."
+
+msgid "Comentário enviado para moderação."
+msgstr "Комментарий отправлен на модерацию."
+
+msgid "Pesquisando…"
+msgstr "Поиск…"
+
+msgid "Ocorrência encontrada na página "
+msgstr "Совпадение найдено на странице "
+
+msgid "Não há outras ocorrências. A busca será reiniciada na próxima tentativa."
+msgstr "Других совпадений нет. При следующей попытке поиск начнётся заново."
+
+msgid "Abra um PDF antes de exportar."
+msgstr "Откройте PDF перед экспортом."
+
+msgid "Preparando DOCX…"
+msgstr "Подготовка DOCX…"
+
+msgid "A exportação foi interrompida porque o documento foi fechado."
+msgstr "Экспорт прерван, поскольку документ был закрыт."
+
+msgid "Não foi possível exportar o PDF para DOCX."
+msgstr "Не удалось экспортировать PDF в DOCX."
+
+msgid "Este PDF não possui marcadores internos."
+msgstr "В этом PDF нет встроенных закладок."
+
+msgid "Seção sem título"
+msgstr "Раздел без названия"
+
+msgid "Não foi possível abrir este marcador."
+msgstr "Не удалось открыть эту закладку."
+
+msgid "Não foi possível carregar o sumário deste PDF."
+msgstr "Не удалось загрузить структуру этого PDF."
+
+msgid "Nenhum PDF está aberto."
+msgstr "PDF не открыт."
+
+msgid "Não foi possível extrair texto. PDFs digitalizados podem precisar de OCR."
+msgstr "Не удалось извлечь текст. Для сканированных PDF может потребоваться OCR."
+
+msgid "Lendo o documento e preparando a resposta…"
+msgstr "Чтение документа и подготовка ответа…"
+
+msgid "O código de segurança foi atualizado. Clique novamente para repetir a solicitação."
+msgstr "Токен безопасности обновлён. Нажмите ещё раз, чтобы повторить запрос."
+
+msgid "Download de MP3 desativado. O administrador precisa configurar uma chave OpenAI TTS ou Gemini TTS."
+msgstr "Загрузка MP3 отключена. Администратор должен настроить ключ OpenAI TTS или Gemini TTS."
+
+msgid "Gere primeiro o resumo do documento."
+msgstr "Сначала создайте краткое содержание документа."
+
+msgid "Gerando arquivo MP3…"
+msgstr "Создание MP3-файла…"
+
+msgid "MP3 gerado. O download foi iniciado."
+msgstr "MP3 создан. Загрузка началась."
+
+msgid "Não foi possível reproduzir o resumo neste navegador."
+msgstr "Не удалось воспроизвести краткое содержание в этом браузере."
+
+msgid "Reproduzindo resumo em áudio…"
+msgstr "Воспроизведение аудиосводки…"
+
+msgid "Reprodução concluída."
+msgstr "Воспроизведение завершено."
+
+msgid "O navegador não conseguiu reproduzir o áudio."
+msgstr "Браузеру не удалось воспроизвести аудио."
+
+msgid "Não foi possível carregar a autenticação do Google."
+msgstr "Не удалось загрузить аутентификацию Google."
+
+msgid "Configure o Client ID do Google no painel."
+msgstr "Настройте Client ID Google в панели управления."
+
+msgid "O serviço de autenticação do Google não está disponível."
+msgstr "Сервис аутентификации Google недоступен."
+
+msgid "Autorização Google não concluída."
+msgstr "Авторизация Google не завершена."
+
+msgid "PDF indisponível ou bloqueado por CORS."
+msgstr "PDF недоступен или заблокирован политикой CORS."
+
+msgid "Falha ao enviar."
+msgstr "Не удалось отправить."
+
+msgid "Documento salvo no Google Drive."
+msgstr "Документ сохранён на Google Диске."
+
+msgid "Não foi possível iniciar a integração com o Google Drive."
+msgstr "Не удалось запустить интеграцию с Google Диском."
+
+msgid "Link da página copiado."
+msgstr "Ссылка на страницу скопирована."
+
+msgid "Digite sua pergunta sobre o documento…"
+msgstr "Введите вопрос о документе…"
