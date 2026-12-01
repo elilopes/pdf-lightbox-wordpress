@@ -729,3 +729,27 @@ msgstr "Скопируйте ссылку:"
 
 msgid "Página "
 msgstr "Страница "
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Email"
+msgstr "Эл. почта"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Opcional"
+msgstr "Необязательно"
+
+msgid "caminho absoluto opcional"
+msgstr "необязательный абсолютный путь"
+
+msgid "Não foi possível atualizar as respostas vinculadas aos comentários."
+msgstr "Не удалось обновить ответы, связанные с комментариями."
+
+msgid "Não foi possível excluir todos os comentários deste endereço de e-mail."
+msgstr "Не удалось удалить все комментарии, связанные с этим адресом электронной почты."
