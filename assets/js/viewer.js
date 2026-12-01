@@ -47,7 +47,7 @@
         modal = createElement('div', 'psv-modal');
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
-        modal.setAttribute('aria-label', 'Visualizador PDF');
+        modal.setAttribute('aria-label', t('Visualizador PDF'));
 
         modal.innerHTML = `
             <div class="psv-dialog">
@@ -105,7 +105,7 @@
                     </main>
 
                     <aside class="psv-comments" hidden>
-                        <h3>${t("${t("Comentário")}s")}</h3>
+                        <h3>${t("Comentários")}</h3>
                         <div class="psv-comment-list"></div>
                         <div class="psv-comment-pagination" hidden>
                             <button type="button" data-a="comments-prev">${t("Anterior")}</button>
@@ -122,7 +122,7 @@
                             <label>${t("Comentário")}<textarea name="comment" required maxlength="5000"></textarea></label>
                             <input name="website" class="psv-honeypot" tabindex="-1" autocomplete="off">
                             <button type="submit">${t("Enviar comentário")}</button>
-                            <small>${t("${t("Comentário")}s")} e respostas aparecem após moderação. Seu e-mail não será publicado.</small>
+                            <small>${t("Comentários e respostas aparecem após moderação. Seu e-mail não será publicado.")}</small>
                         </form>
                     </aside>
                 </div>
