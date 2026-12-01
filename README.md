@@ -2,7 +2,7 @@
 
 ## Translations / Traduções
 
-The plugin text domain is `pdf-smart-viewer` and translation catalogs are stored in `languages/`. Catalogs are provided for English (United States, `en_US`), Brazilian Portuguese (`pt_BR`), Russian (`ru_RU`), Hindi (`hi_IN`, India), and Simplified Chinese (`zh_CN`). The current catalogs translate the Documents and QR Codes administration screen, including the Gemini/FFmpeg server requirement notice. The `.po` files are editable source catalogs; compile them to matching `.mo` files with GNU gettext or WP-CLI before WordPress can load the translations at runtime. Frontend JavaScript strings and remaining untranslated interface strings still need extraction and localization in a subsequent pass.
+The plugin text domain is `pdf-smart-viewer` and translation catalogs are stored in `languages/`. Catalogs are provided for English (United States, `en_US`), Brazilian Portuguese (`pt_BR`), Russian (`ru_RU`), Hindi (`hi_IN`, India), and Simplified Chinese (`zh_CN`). The catalogs cover the PDF viewer toolbar, navigation, comments, search, bookmarks, accessibility modes, AI assistant, audio/MP3 controls, QR-code panel, Gutenberg block, Elementor widget, document/shortcode administration, REST API messages, comment moderation, and privacy notices. GNU gettext `.mo` files are generated automatically from the `.po` catalogs by the GitHub Actions workflow in `.github/workflows/compile-translations.yml`; WordPress loads the compiled catalogs from `languages/`. The `.po` files remain the editable translation sources.
 
 **Documentation / Documentação**
 
