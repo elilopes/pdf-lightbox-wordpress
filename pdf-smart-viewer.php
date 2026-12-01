@@ -29,6 +29,10 @@ if (!defined('PSV_URL')) {
     define('PSV_URL', plugin_dir_url(__FILE__));
 }
 
+add_action('plugins_loaded', function () {
+    load_plugin_textdomain('pdf-smart-viewer', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}, 0);
+
 /**
  * Report initialization problems in wp-admin without taking down the public site.
  */
